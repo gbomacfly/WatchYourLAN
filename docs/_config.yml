@@ -1,4 +1,20 @@
 theme: jekyll-theme-cayman
-title: WatchYourLAN Documentation
+title: WatchYourLAN
 description: Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN
 show_downloads: false
+
+nav:
+  - title: Overview
+    url: /
+  - title: Installation
+    url: /INSTALLATION.html
+  - title: User Guide
+    url: /USER_GUIDE.html
+  - title: Configuration
+    url: /CONFIGURATION.html
+  - title: VLANs and arp-scan
+    url: /VLAN_ARP_SCAN.html
+  - title: API Reference
+    url: /API.html
+  - title: FAQ
+    url: /FAQ.html

@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Fork 2.12.0] - 2026-12-28
 ### Added
-- Custom MAC vendor names: map MAC prefixes to your own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...), on the Config page, with `mac_vendors` in the config file or with the `MAC_VENDORS` environment variable. See [FAQ.md](FAQ.md#allow-custom-mac-vendor-overrides) and upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185).
+- Custom MAC vendor names: map MAC prefixes to your own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...), on the Config page, with `mac_vendors` in the config file or with the `MAC_VENDORS` environment variable. See the [FAQ](https://gbomacfly.github.io/WatchYourLAN/FAQ.html#allow-custom-mac-vendor-overrides) and upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185).
 - Issue forms and a pull request template.
 
 ## [Fork 2.11.3] - 2026-12-28
