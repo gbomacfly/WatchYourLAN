@@ -62,7 +62,13 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 <details>
   <summary>Expand</summary>
 
-This fork publishes its own binary packages (`.deb`, `.rpm`, `.apk`, `.tar.gz`) via [GoReleaser](https://goreleaser.com/) on every tagged release - see the [Releases page](https://github.com/gbomacfly/WatchYourLAN/releases/latest). Verified working as of `v2.11.1`.
+This fork publishes its own binary packages (`.deb`, `.rpm`, `.apk`, `.tar.gz`) via [GoReleaser](https://goreleaser.com/) on every tagged release - see the [Releases page](https://github.com/gbomacfly/WatchYourLAN/releases/latest). The packages are built automatically; if one doesn't install or run properly on your system, please [open an issue](https://github.com/gbomacfly/WatchYourLAN/issues).
+
+With [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) (there are no macOS builds):
+
+```sh
+brew install gbomacfly/tap/watchyourlan
+```
 
 Supported architectures: `386`, `amd64`, `arm` (`v5`/`v6`/`v7`), `arm64`.
 Dependencies: `arp-scan`, `tzdata`.
