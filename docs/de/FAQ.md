@@ -14,7 +14,7 @@ INFO OUI vendor database updated path=/usr/share/arp-scan/ieee-oui.txt lines=385
 
 Fehlt die zweite Zeile, hat der Container wahrscheinlich keinen Internetzugang. Dann wird einfach die letzte vorhandene Datenbank weiterbenutzt.
 
-Wenn du eine eigene Datei verwenden willst, zum Beispiel ganz ohne Internet, sieh dir das auskommentierte Volume in der [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml) an.
+Wenn du eine eigene Datei verwenden willst, zum Beispiel ganz ohne Internet, sieh dir das auskommentierte Volume in der [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml) an. WatchYourLAN benutzt dann genau diese Datei und aktualisiert sie nicht. Im Log steht dazu `Using the mounted MAC vendor database, automatic updates are off`. Für automatische Aktualisierungen entfernst du das Volume wieder.
 
 Neue Herstellernamen erscheinen beim **nächsten Scan**, auch bei bereits bekannten Geräten. Du musst ein Gerät dafür nicht löschen.
 

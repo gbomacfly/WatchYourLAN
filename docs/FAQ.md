@@ -13,7 +13,7 @@ INFO OUI vendor database updated path=/usr/share/arp-scan/ieee-oui.txt lines=385
 
 If it's missing, the container likely has no outbound internet access - the last vendor database it had (baked into the image, or a previously downloaded one) keeps being used, nothing breaks.
 
-To pin your own file instead (e.g. fully offline setups), see the commented-out volume mount in [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml).
+To pin your own file instead (e.g. fully offline setups), see the commented-out volume mount in [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml). WatchYourLAN then uses exactly that file and does not update it. The log says `Using the mounted MAC vendor database, automatic updates are off`. To get automatic updates again, remove the volume.
 
 Once a fresher database is in place, updated vendor names show up on the **next scan** for both new and already-known hosts - you no longer need to delete a host to see its Hardware field refresh (that used to be required upstream, see below).
 

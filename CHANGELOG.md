@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.14.1] - 2026-12-28
+### Changed
+- If you mount your own `ieee-oui.txt` into the container, WatchYourLAN now recognizes it and logs that automatic vendor updates are off, instead of downloading the database and failing with "device or resource busy".
+
 ## [Fork 2.14.0] - 2026-12-28
 ### Added
 - Mobile layout: on narrow windows, the sidebar is now a menu that opens over the page, and the host list, history and device page fit the screen.

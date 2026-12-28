@@ -86,6 +86,13 @@ const awkScript = `
 // the arp-scan package, or whatever was fetched last time) untouched.
 func Update() {
 
+	// A single file mounted into the container can't be replaced, and whoever mounted it
+	// wants to use exactly that file.
+	if mountInfo, err := os.ReadFile("/proc/self/mountinfo"); err == nil && isMountPoint(string(mountInfo), targetPath) {
+		slog.Info("Using the mounted MAC vendor database, automatic updates are off", "path", targetPath)
+		return
+	}
+
 	slog.Info("Updating arp-scan MAC vendor database", "url", sourceURL)
 
 	tmpDir, err := os.MkdirTemp("", "wyl-oui-*")
@@ -166,6 +173,17 @@ func Update() {
 	slog.Info("OUI vendor database updated", "path", targetPath, "lines", lines)
 }
 
+// isMountPoint reports whether path itself is a mount point, given the content of
+// /proc/self/mountinfo. The mount point is the fifth field of each line.
+func isMountPoint(mountInfo, path string) bool {
+	for _, line := range strings.Split(mountInfo, "\n") {
+		if fields := strings.Fields(line); len(fields) > 4 && fields[4] == path {
+			return true
+		}
+	}
+	return false
+}
+
 func countLines(path string) (int, error) {
 	body, err := os.ReadFile(path)
 	if err != nil {
@@ -191,7 +209,11 @@ func copyFile(src, dst string) error {
 	if err := os.WriteFile(tmp, body, 0o644); err != nil {
 		return err
 	}
-	return os.Rename(tmp, dst)
+	if err := os.Rename(tmp, dst); err != nil {
+		os.Remove(tmp)
+		return err
+	}
+	return nil
 }
 
 // convertManuf mirrors awkScript above in Go, kept only so the conversion logic itself
