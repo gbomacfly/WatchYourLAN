@@ -37,12 +37,19 @@ export const apiTestNotify = async () => {
   await fetch(url);
 };
 
-export const apiEditHost = async (id:number, name:string, known:string) => {
+// Changes only the given fields and returns the updated host.
+export const apiUpdateHost = async (id:number, changes:{ Name?: string, Known?: number }) => {
 
-  const url = apiPath+'/api/edit/'+id+'/'+name+'/'+known;
-  const res = await (await fetch(url)).json();
+  const res = await fetch(apiPath+'/api/host/'+id, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(changes),
+  });
+  if (!res.ok) {
+    throw new Error("Updating host " + id + " failed: " + res.status);
+  }
 
-  return res;
+  return res.json();
 };
 
 export const apiSetTags = async (id:number, tags:string[]) => {

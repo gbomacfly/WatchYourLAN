@@ -4,6 +4,8 @@
 export const en = {
   // Navigation
   skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
   overview: "Overview",
   history: "History",
   config: "Configuration",
@@ -165,6 +167,8 @@ export type TextKey = keyof typeof en;
 
 export const de: Record<TextKey, string> = {
   skipToContent: "Zum Inhalt springen",
+  openMenu: "Menü öffnen",
+  closeMenu: "Menü schließen",
   overview: "Übersicht",
   history: "Verlauf",
   config: "Konfiguration",

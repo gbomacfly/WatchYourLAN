@@ -59,6 +59,10 @@ WatchYourLAN can tell you about new devices through [Shoutrrr](https://nicholas-
 
 If the vendor of a device is missing or not helpful, for example for virtual machines or homemade hardware, set your own under **Configuration > Scan settings > Custom MAC vendors**. The [FAQ](FAQ.md#allow-custom-mac-vendor-overrides) explains how.
 
+## On the phone
+
+On narrow screens, the button at the top left opens the menu with the pages, tags and color mode. The host list then only shows the most important columns. Open a device to see the rest.
+
 ## Language
 
 The web GUI is available in English and German. By default it follows your browser. To choose a language yourself, open **Configuration**, set **Language** and click **Save**.

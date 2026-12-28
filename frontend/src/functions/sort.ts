@@ -1,7 +1,10 @@
+import { createSignal } from "solid-js";
 import { bkpHosts, Host, setAllHosts } from "./exports";
 
 let down = false;
 let oldField = '';
+
+export const [sortAscending, setSortAscending] = createSignal(true);
 
 export function sortAtStart() {
   const field = localStorage.getItem("sortField") as keyof Host;
@@ -21,6 +24,7 @@ export function sortByAnyField(field: keyof Host) {
     down = !down;
   }
 
+  setSortAscending(down);
   localStorage.setItem("sortDown", down.toString());
   localStorage.setItem("sortField", field);
 

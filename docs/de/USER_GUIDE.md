@@ -60,6 +60,10 @@ WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://nicholas-fedor.githu
 
 Fehlt der Hersteller eines Geräts oder sagt er nichts aus, zum Beispiel bei virtuellen Maschinen oder Selbstgebautem, kannst du unter **Konfiguration > Scan-Einstellungen > Eigene MAC-Hersteller** einen eigenen festlegen. Wie das geht, steht in der [FAQ](FAQ.md#eigene-herstellernamen-festlegen).
 
+## Auf dem Handy
+
+Auf schmalen Bildschirmen öffnet der Knopf oben links das Menü mit den Seiten, Tags und dem Farbmodus. Die Geräteliste zeigt dann nur die wichtigsten Spalten. Den Rest siehst du auf der Geräteseite.
+
 ## Sprache
 
 Die Weboberfläche gibt es auf Deutsch und Englisch. Normalerweise richtet sie sich nach deinem Browser. Willst du die Sprache selbst festlegen, öffne **Konfiguration**, wähle sie bei **Sprache** aus und klicke auf **Speichern**.

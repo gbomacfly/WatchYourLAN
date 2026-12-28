@@ -1,7 +1,8 @@
 import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
-import { apiDelHost, apiEditHost, apiSetTags, apiWOL } from "../../functions/api";
+import { apiDelHost, apiSetTags, apiWOL } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass } from "../Config/formStyles";
+import { updateHost } from "../../functions/hosts";
 import { tags as allTags } from "../../functions/exports";
 
 import { debounce } from "@solid-primitives/scheduled";
@@ -244,25 +245,28 @@ function TagsEditor(_props: any) {
 
 function HostCard(_props: any) {
 
-  let name:string = "";
+  const [known, setKnown] = createSignal(false);
 
-  const debouncedApi = debounce(async (val: string) => {
-      await apiEditHost(_props.host.ID, val, "");
-    }, 300);
+  createEffect(() => {
+    setKnown(_props.host.Known === 1);
+  });
 
-  const handleInput = async (n: string) => {
-
-    name = n;
-    debouncedApi(n);
-  };
+  // The ID is passed along, so a name is still saved to the right device if the user moves
+  // on to the next one within the delay.
+  const saveName = debounce((id: number, val: string) => {
+    updateHost(id, { Name: val }).catch(err => console.error("Failed to save name", err));
+  }, 300);
 
   const handleToggle = async () => {
-
-    if (name == "") {
-      name = _props.host.Name;
+    const id = _props.host.ID;
+    try {
+      const updated = await updateHost(id, { Known: known() ? 0 : 1 });
+      if (_props.host.ID === id) {
+        setKnown(updated.Known === 1);
+      }
+    } catch (err) {
+      console.error("Failed to change known state", err);
     }
-
-    await apiEditHost(_props.host.ID, name, 'toggle');
   };
 
   const handleDel = async () => {
@@ -276,7 +280,6 @@ function HostCard(_props: any) {
     await apiWOL(_props.host.Mac);
   };
 
-  const known = () => _props.host.Known == 1;
   const online = () => _props.host.Now == 1;
 
   return (
@@ -290,7 +293,7 @@ function HostCard(_props: any) {
             aria-label={t("name")}
             class={inputClass + " text-right"}
             value={_props.host.Name}
-            onInput={e => handleInput(e.target.value)}
+            onInput={e => saveName(_props.host.ID, e.target.value)}
           ></input>
         </Row>
         <Row label={t("dnsName")}>{_props.host.DNS}</Row>

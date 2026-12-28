@@ -67,7 +67,7 @@ function Body() {
         <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
           <CardHead></CardHead>
         </div>
-        <div class="overflow-x-auto">
+        <div class="relative overflow-x-auto">
           <table class="min-w-full text-sm">
             <TableHead></TableHead>
             <tbody>

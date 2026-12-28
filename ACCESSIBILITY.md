@@ -36,17 +36,18 @@ has been done and what is known to be missing.
   and has a text summary for screen readers.
 - The tag field announces its suggestions and the highlighted entry
   (combobox pattern).
+- On narrow windows and at high zoom levels, the sidebar becomes a menu that
+  opens over the page. It can be closed with `Escape`, and the page behind it
+  can't be focused while it is open.
+- The host table announces which column it is sorted by.
 
-As of 2.13.1, axe-core 4 reports no WCAG 2.2 A/AA or best-practice violations
-on any page, in both themes, at desktop and phone width. Automated tools only
+As of 2.14.0, axe-core 4 reports no WCAG 2.2 A/AA or best-practice violations
+on any page, in both themes, at desktop, tablet and phone width. Automated tools only
 find part of all possible problems.
 
 ## Known gaps
 
 - No screen-reader testing (VoiceOver/NVDA/JAWS) has been done.
-- The sidebar has a fixed width, which leaves little room for the content on
-  phones and at high zoom levels.
-- The host table does not announce which column it is sorted by.
 - The progress of a running port scan is not announced, only its result.
 
 ## Reporting an accessibility issue

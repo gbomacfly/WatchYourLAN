@@ -1,7 +1,8 @@
 import { t } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
-import { apiEditHost } from "../../functions/api";
+import { columnClass } from "./columns";
+import { updateHost } from "../../functions/hosts";
 
 import { debounce } from "@solid-primitives/scheduled";
 
@@ -9,21 +10,24 @@ function TableRow(_props: any) {
 
   const [name, setName] = createSignal(_props.host.Name);
 
-  const online = _props.host.Now == 1;
+  const online = () => _props.host.Now === 1;
+  const known = () => _props.host.Known === 1;
 
-  let known:boolean;
-  _props.host.Known === 1 ? known = true : known = false;
-
-  const debouncedApi = debounce(async (val: string) => {
-    await apiEditHost(_props.host.ID, val, "");
+  const saveName = debounce((id: number, val: string) => {
+    updateHost(id, { Name: val }).catch(err => console.error("Failed to save name", err));
   }, 300);
 
-  const handleInput = async (n: string) => {
+  const handleInput = (n: string) => {
     setName(n);
-    debouncedApi(n);
+    saveName(_props.host.ID, n);
   };
+
   const handleToggle = async () => {
-    await apiEditHost(_props.host.ID, name(), "toggle");
+    try {
+      await updateHost(_props.host.ID, { Known: known() ? 0 : 1 });
+    } catch (err) {
+      console.error("Failed to change known state", err);
+    }
   };
 
   const handleCheck = (checked: boolean) => {
@@ -39,8 +43,8 @@ function TableRow(_props: any) {
 
   return (
     <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-      <td class="px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{_props.index}.</td>
-      <td class="px-3.5 py-2 whitespace-nowrap">
+      <td class={columnClass.index + " px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums"}>{_props.index}.</td>
+      <td class="px-2 sm:px-3.5 py-2 whitespace-nowrap">
         <div class="flex items-center gap-2.5">
           <Show when={editNames()}>
             <input
@@ -51,7 +55,7 @@ function TableRow(_props: any) {
               class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500 shrink-0"
             />
           </Show>
-          <span class={"w-2 h-2 rounded-full shrink-0 " + (online ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600")} title={online ? t("online") : t("offline")}></span>
+          <span role="img" aria-label={online() ? t("online") : t("offline")} class={"w-2 h-2 rounded-full shrink-0 " + (online() ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600")} title={online() ? t("online") : t("offline")}></span>
           <Show
             when={editNames()}
             fallback={
@@ -69,34 +73,34 @@ function TableRow(_props: any) {
           </Show>
         </div>
       </td>
-      <td class="px-3.5 py-2 text-slate-500 dark:text-slate-400">{_props.host.Iface}</td>
-      <td class="px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400">
+      <td class={columnClass.iface + " px-3.5 py-2 text-slate-500 dark:text-slate-400"}>{_props.host.Iface}</td>
+      <td class="px-2 sm:px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400">
         <a href={"http://" + _props.host.IP} target="_blank" class="hover:text-brand-600 dark:hover:text-brand-400">{_props.host.IP}</a>
       </td>
-      <td class="px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400 hidden md:table-cell">{_props.host.Mac}</td>
-      <td class="px-3.5 py-2 text-slate-500 dark:text-slate-400 hidden lg:table-cell max-w-[13rem] truncate" title={_props.host.Hw}>{_props.host.Hw}</td>
-      <td class="px-3.5 py-2 text-slate-500 dark:text-slate-400 hidden xl:table-cell">{_props.host.Date}</td>
-      <td class="px-3.5 py-2">
+      <td class={columnClass.mac + " px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400"}>{_props.host.Mac}</td>
+      <td class={columnClass.hardware + " px-3.5 py-2 text-slate-500 dark:text-slate-400 max-w-[13rem] truncate"} title={_props.host.Hw}>{_props.host.Hw}</td>
+      <td class={columnClass.date + " px-3.5 py-2 text-slate-500 dark:text-slate-400"}>{_props.host.Date}</td>
+      <td class="px-2 sm:px-3.5 py-2">
         <button
           type="button"
           role="switch"
-          aria-checked={known}
+          aria-checked={known()}
           onClick={handleToggle}
-          title={known ? t("markedKnown") : t("markedUnknown")}
-          class={"relative inline-flex h-5 w-9 items-center rounded-full transition-colors " + (known ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700")}
+          title={known() ? t("markedKnown") : t("markedUnknown")}
+          class={"relative inline-flex h-5 w-9 items-center rounded-full transition-colors " + (known() ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700")}
         >
-          <span class={"inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform " + (known ? "translate-x-[18px]" : "translate-x-1")}></span>
+          <span class={"inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform " + (known() ? "translate-x-[18px]" : "translate-x-1")}></span>
         </button>
       </td>
-      <td class="px-3.5 py-2">
+      <td class={columnClass.online + " px-3.5 py-2"}>
         <Show
-          when={online}
+          when={online()}
           fallback={<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">{t("offline")}</span>}
         >
           <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">{t("online")}</span>
         </Show>
       </td>
-      <td class="px-3.5 py-2 text-right">
+      <td class={columnClass.details + " px-3.5 py-2 text-right"}>
         <Show
           when={!editNames()}
         >

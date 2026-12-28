@@ -3,6 +3,7 @@ package api
 import (
 	"log/slog"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -118,6 +119,68 @@ func editHost(c *gin.Context) {
 	gdb.Update("now", host)
 
 	c.IndentedJSON(http.StatusOK, "OK")
+}
+
+// hostChanges is the body for updateHost. Fields that are not sent stay as they are.
+type hostChanges struct {
+	Name  *string
+	Known *int
+}
+
+// apply sets the given fields on host. It returns false, and changes nothing, if a value
+// is not allowed.
+func (h hostChanges) apply(host *models.Host) bool {
+	if h.Known != nil && *h.Known != 0 && *h.Known != 1 {
+		return false
+	}
+
+	if h.Name != nil {
+		host.Name = *h.Name
+	}
+	if h.Known != nil {
+		host.Known = *h.Known
+	}
+
+	return true
+}
+
+// updateHost godoc
+// @Summary      Update host
+// @Description  Change a host's name and/or known status (0 or 1). Fields that are not sent stay as they are
+// @Tags         hosts
+// @Accept       json
+// @Produce      json
+// @Param        id       path      string       true  "Host ID"
+// @Param        changes  body      hostChanges  true  "Fields to change"
+// @Success      200      {object}  models.Host
+// @Router       /host/{id} [post]
+func updateHost(c *gin.Context) {
+
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil || id <= 0 {
+		c.IndentedJSON(http.StatusBadRequest, "invalid host id")
+		return
+	}
+
+	var changes hostChanges
+	if err := c.ShouldBindJSON(&changes); check.IfError(err) {
+		c.IndentedJSON(http.StatusBadRequest, "invalid host payload")
+		return
+	}
+
+	host := gdb.SelectByID(id)
+	if host.ID != id { // zero value: nothing found, saving it would create a new host
+		c.IndentedJSON(http.StatusNotFound, "host not found")
+		return
+	}
+
+	if !changes.apply(&host) {
+		c.IndentedJSON(http.StatusBadRequest, "known must be 0 or 1")
+		return
+	}
+	gdb.Update("now", host)
+
+	c.IndentedJSON(http.StatusOK, host)
 }
 
 // setHostTags godoc

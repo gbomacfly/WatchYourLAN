@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.14.0] - 2026-12-28
+### Added
+- Mobile layout: on narrow windows, the sidebar is now a menu that opens over the page, and the host list, history and device page fit the screen.
+- API: `POST /api/host/:id` changes a host's name and/or known status.
+### Fixed
+- The "Known" switch did not move when it was clicked, and did nothing at all for devices without a name. It now works everywhere and updates the tiles and filters right away.
+- Device names containing characters such as `/` or `#` could not be saved, and a name could not be removed.
+- Going to the next device right after typing a name could rename the wrong device.
+- Host list: the column headers did not line up with their columns in windows narrower than 1280 pixels.
+
 ## [Fork 2.13.1] - 2026-12-28
 ### Changed
 - Accessibility: higher text contrast in both themes, a "Skip to content" link, headings on every page, underlined links in texts, and names for controls that had none. The tag suggestions are now announced by screen readers.

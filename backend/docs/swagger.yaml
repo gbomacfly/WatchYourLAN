@@ -1,5 +1,12 @@
 basePath: /api/
 definitions:
+  api.hostChanges:
+    properties:
+      known:
+        type: integer
+      name:
+        type: string
+    type: object
   models.Conf:
     properties:
       arpArgs:
@@ -328,6 +335,33 @@ paths:
           schema:
             $ref: '#/definitions/models.Host'
       summary: Get host by ID
+      tags:
+      - hosts
+    post:
+      consumes:
+      - application/json
+      description: Change a host's name and/or known status (0 or 1). Fields that
+        are not sent stay as they are
+      parameters:
+      - description: Host ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to change
+        in: body
+        name: changes
+        required: true
+        schema:
+          $ref: '#/definitions/api.hostChanges'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Host'
+      summary: Update host
       tags:
       - hosts
   /host/add/{mac}:

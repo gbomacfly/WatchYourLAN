@@ -88,10 +88,25 @@ curl -X POST http://0.0.0.0:8840/api/portscan/5 \
 
 
 ```http
+POST /api/host/:id
+```
+
+Ändert `Name` und/oder `Known` (0 oder 1) des Geräts `id`. Was nicht mitgeschickt wird, bleibt gleich. Gibt das geänderte Gerät zurück, 404, wenn es das Gerät nicht gibt, oder 400 bei unerlaubten Werten. Verfügbar seit `2.14.0`.
+
+Beispiel:
+
+```bash
+curl -X POST http://0.0.0.0:8840/api/host/5 \
+  -H "Content-Type: application/json" \
+  -d '{"Name": "nas", "Known": 1}'
+```
+
+
+```http
 GET /api/edit/:id/:name/*known
 ```
 
-Ändert das Gerät mit der ID `id`, zum Beispiel seinen `name`. `known` ist optional. Mit `toggle` wechselt das Gerät zwischen bekannt und unbekannt.
+Ändert das Gerät mit der ID `id`, zum Beispiel seinen `name`. `known` ist optional. Mit `toggle` wechselt das Gerät zwischen bekannt und unbekannt. Geht nicht bei Geräten ohne Namen oder mit `/` im Namen. Nimm dafür `POST /api/host/:id`.
 
 
 ```http

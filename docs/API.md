@@ -80,10 +80,25 @@ curl -X POST http://0.0.0.0:8840/api/portscan/5 \
 
 
 ```http
+POST /api/host/:id
+```
+
+Change the `Name` and/or `Known` status (0 or 1) of host `id`. Fields that are not sent stay as they are. Returns the updated host, 404 if there is no such host, or 400 if a value is not allowed. Available since `2.14.0`.
+
+Example:
+
+```bash
+curl -X POST http://0.0.0.0:8840/api/host/5 \
+  -H "Content-Type: application/json" \
+  -d '{"Name": "nas", "Known": 1}'
+```
+
+
+```http
 GET /api/edit/:id/:name/*known
 ```
 
-Edit host with ID `id`. Can change `name`. `known` is optional, when set to `toggle` will change Known state.
+Edit host with ID `id`. Can change `name`. `known` is optional, when set to `toggle` will change Known state. Does not work for hosts without a name or with a `/` in it, use `POST /api/host/:id` instead.
 
 
 ```http

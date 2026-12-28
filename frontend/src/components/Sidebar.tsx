@@ -1,3 +1,4 @@
+import { menuOpen, setMenuOpen } from "../functions/menu";
 import { t } from "../functions/i18n";
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { activeFilter, appConfig, tags, setAppConfig, setHistUpdOnFilter } from "../functions/exports";
@@ -62,12 +63,28 @@ function Sidebar() {
   };
 
   return (
-    <aside class="w-60 shrink-0 h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
-      <div class="h-16 flex items-center gap-3 px-5 border-b border-slate-200 dark:border-slate-800">
+    <>
+    <Show when={menuOpen()}>
+      <div class="lg:hidden fixed inset-0 z-30 bg-slate-950/50" onClick={() => setMenuOpen(false)}></div>
+    </Show>
+    <aside
+      id="sidebar"
+      class={(menuOpen() ? "translate-x-0" : "invisible -translate-x-full") + " fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] transition-all duration-200 motion-reduce:transition-none lg:visible lg:translate-x-0 lg:transition-none lg:sticky lg:top-0 lg:w-60 lg:h-screen shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col"}
+    >
+      <div class="h-14 lg:h-16 shrink-0 flex items-center justify-between gap-3 px-5 border-b border-slate-200 dark:border-slate-800">
         <a href="/" class="flex items-center gap-3 no-underline">
           <img src="/fs/public/favicon.png" class="w-8 h-8 rounded-lg" alt="" />
           <span class="font-semibold tracking-tight text-slate-900 dark:text-white">WatchYourLAN</span>
         </a>
+        <button
+          type="button"
+          id="menu-close"
+          onClick={() => setMenuOpen(false)}
+          aria-label={t("closeMenu")}
+          class="lg:hidden w-10 h-10 -mr-3 shrink-0 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+        >
+          <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
 
       <nav class="p-3 space-y-0.5 text-sm font-medium">
@@ -85,7 +102,7 @@ function Sidebar() {
         </a>
       </nav>
 
-      <div class="px-3 mt-2">
+      <div class="px-3 mt-2 flex-1 min-h-0 overflow-y-auto">
         <div class="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t("tags")}</div>
         <Show when={tags().length > 0} fallback={
           <div class="px-3 py-2 text-xs text-slate-500 dark:text-slate-400 italic">{t("noTags")}</div>
@@ -101,6 +118,7 @@ function Sidebar() {
               onClick={(e) => {
                 e.preventDefault();
                 filterFunc("ID", 0);
+                setMenuOpen(false);
                 setHistUpdOnFilter(true);
               }}
             >
@@ -119,6 +137,7 @@ function Sidebar() {
                   onClick={(e) => {
                     e.preventDefault();
                     filterFunc("Tags", tag);
+                    setMenuOpen(false);
                     setHistUpdOnFilter(true);
                   }}
                 >
@@ -130,7 +149,7 @@ function Sidebar() {
         </Show>
       </div>
 
-      <div class="mt-auto p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="mt-auto shrink-0 p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <a href="https://github.com/gbomacfly/WatchYourLAN" target="_blank" class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 no-underline" title="GitHub">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.339-2.221-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
         </a>
@@ -159,6 +178,7 @@ function Sidebar() {
         </button>
       </div>
     </aside>
+    </>
   )
 };
 

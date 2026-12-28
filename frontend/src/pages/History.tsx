@@ -20,19 +20,19 @@ function History() {
           <HistShow name="histShow"></HistShow>
         </div>
       </div>
-      <div class="overflow-x-auto">
-        <table class="min-w-full text-sm">
-          <tbody>
+      <div class="relative overflow-x-auto">
+        <table class="block sm:table min-w-full text-sm">
+          <tbody class="block sm:table-row-group">
           <For each={allHosts}>{(host, index) =>
-            <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-              <td class="px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{index()+1}.</td>
-              <td class="px-3.5 py-2 whitespace-nowrap">
+            <tr class="block sm:table-row py-1 border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+              <td class="hidden sm:table-cell px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{index()+1}.</td>
+              <td class="block sm:table-cell px-3.5 py-1 sm:py-2 whitespace-nowrap">
                 <div class="flex flex-col items-start leading-6">
                   <a href={"/host/"+host.ID} class="font-medium hover:text-brand-600 dark:hover:text-brand-400">{host.Name || t("noName")}</a>
                   <a href={"http://"+host.IP} target="_blank" class="font-mono text-xs leading-6 text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">{host.IP}</a>
                 </div>
               </td>
-              <td class="px-3.5 py-2 w-full">
+              <td class="block sm:table-cell px-3.5 py-1 sm:py-2 w-full">
                 <MacHistory mac={host.Mac} date=""></MacHistory>
               </td>
             </tr>
