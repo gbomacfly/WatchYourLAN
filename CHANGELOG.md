@@ -8,6 +8,18 @@ All notable changes to this project will be documented in this file.
 ### Planned
 - Config-based MAC vendor overrides: let users map custom MAC prefixes to their own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...) - see upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
 
+## [Fork 2.11.2] - 2026-12-28
+### Security
+- Removed the unused `golang.org/x/crypto` indirect dependency (never imported, only present as module-graph noise) and forced it to its latest patched version anyway, closing out a batch of flagged SSH-related CVEs that were never actually reachable.
+- Bumped `github.com/jackc/pgx/v5` (the Postgres driver, pulled in via `gorm.io/driver/postgres`) to patch a critical memory-safety CVE - relevant if you run WatchYourLAN with Postgres instead of the default SQLite.
+- Bumped `seroval`/`seroval-plugins` (a runtime dependency of `solid-js`, ships in the frontend bundle) to patch several high-severity deserialization DoS issues.
+### Added
+- CI workflow: `go vet`/`go test` for the backend and a type-check/build for the frontend now run on every push and PR.
+- Dependabot config for automated dependency-update PRs (Go modules, npm packages, GitHub Actions, Docker base image).
+- `FUNDING.yml` linking to the original author's donate page.
+- Docker images are now also published to Docker Hub (`gbomacfly/watchyourlan`) alongside GHCR.
+- Native packages (`.deb`/`.rpm`/`.apk`/`.tar.gz`) via GoReleaser on every tagged release, including a Homebrew tap (`gbomacfly/homebrew-tap`).
+
 ## [Fork 2.11.1] - 2026-08-21
 ### Changed
 - Bulk port scan: hosts already known to be offline (per their last ARP scan result) are now skipped upfront instead of being scanned like any other selected host - saves the ~3s-per-port wait it would otherwise take to discover the same thing one port at a time.
