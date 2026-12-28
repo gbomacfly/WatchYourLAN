@@ -79,7 +79,7 @@ The `.deb`/`.rpm` packages also install a systemd service; see [backend/configs/
 
 ## Documentation
 
-The full documentation is at **[gbomacfly.github.io/WatchYourLAN](https://gbomacfly.github.io/WatchYourLAN/)**:
+The full documentation is at **[gbomacfly.github.io/WatchYourLAN](https://gbomacfly.github.io/WatchYourLAN/)** ([auf Deutsch](https://gbomacfly.github.io/WatchYourLAN/de/)):
 
 - [Installation](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html)
 - [User Guide](https://gbomacfly.github.io/WatchYourLAN/USER_GUIDE.html)

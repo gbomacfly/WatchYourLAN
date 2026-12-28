@@ -16,6 +16,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--bg); }
 header { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.5rem; background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 600; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.links { display: flex; gap: 1.25rem; }
 .page { display: grid; grid-template-columns: 14rem minmax(0, 50rem); gap: 3rem; max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; }
 nav ul { list-style: none; margin: 0; padding: 0; }
 nav a { display: block; padding: .4rem .75rem; border-radius: .5rem; color: var(--muted); text-decoration: none; }

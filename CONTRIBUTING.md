@@ -22,7 +22,7 @@ sending it here.
 - `backend/` - Go (Gin + GORM/SQLite/Postgres), the API and the ARP/port
   scanning logic
 - `frontend/` - SolidJS + TypeScript + Vite + Tailwind, the web UI
-- `docs/` - API reference and scan-related notes
+- `docs/` - the [documentation site](https://gbomacfly.github.io/WatchYourLAN/), in English and, under `docs/de/`, in German. Please update both versions; if you don't speak German, say so in the PR
 
 ## Building locally
 

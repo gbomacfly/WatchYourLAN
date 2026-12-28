@@ -1,0 +1,32 @@
+---
+title: WatchYourLAN-Dokumentation
+lang: de
+---
+
+WatchYourLAN ist ein schlanker Netzwerkscanner mit Weboberfläche. Er durchsucht dein Netzwerk regelmäßig mit `arp-scan` und zeigt, welche Geräte da sind.
+
+![Geräteliste in WatchYourLAN](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light.png)
+
+## Was es kann
+
+- Alle Geräte im Netzwerk mit Name, IP- und MAC-Adresse und Hersteller auflisten
+- Benachrichtigen, wenn ein unbekanntes Gerät auftaucht
+- Aufzeichnen, wann welches Gerät online oder offline war
+- Geräte auf offene TCP-Ports prüfen und Begrüßungstexte der Dienste auslesen
+- Geräte mit Tags gruppieren
+- Geräte per Wake-on-LAN aufwecken
+- Daten an InfluxDB2 und Prometheus weitergeben, zum Beispiel für Grafana
+
+## Wo anfangen
+
+1. [WatchYourLAN installieren](INSTALLATION.md), mit Docker oder als Linux-Paket.
+2. In der [Bedienungsanleitung](USER_GUIDE.md) die Weboberfläche kennenlernen.
+3. Einstellungen in der [Konfiguration](CONFIGURATION.md) nachschlagen.
+
+Für besondere Fälle gibt es die Seiten [VLANs und arp-scan](VLAN_ARP_SCAN.md), [API-Referenz](API.md) und [FAQ](FAQ.md).
+
+## Über diesen Fork
+
+Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Das ursprüngliche Design und der größte Teil des Codes stammen von [aceberg](https://github.com/aceberg). Was hier anders ist, steht im [Changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
+
+Wenn du mithelfen möchtest, lies [CONTRIBUTING.md](https://github.com/gbomacfly/WatchYourLAN/blob/main/CONTRIBUTING.md). Sicherheitsprobleme melde bitte [vertraulich](https://github.com/gbomacfly/WatchYourLAN/blob/main/SECURITY.md).

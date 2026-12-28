@@ -18,3 +18,19 @@ nav:
     url: /API.html
   - title: FAQ
     url: /FAQ.html
+
+nav_de:
+  - title: Überblick
+    url: /
+  - title: Installation
+    url: /INSTALLATION.html
+  - title: Bedienung
+    url: /USER_GUIDE.html
+  - title: Konfiguration
+    url: /CONFIGURATION.html
+  - title: VLANs und arp-scan
+    url: /VLAN_ARP_SCAN.html
+  - title: API-Referenz
+    url: /API.html
+  - title: FAQ
+    url: /FAQ.html

@@ -10,6 +10,8 @@ You can set options in three ways:
 
 Environment variables win: if one is set, it replaces changes made in the GUI after a restart.
 
+![Scan settings on the configuration page](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-config.png)
+
 ## Basic config
 | Variable  | Description | Default |
 | --------  | ----------- | ------- |

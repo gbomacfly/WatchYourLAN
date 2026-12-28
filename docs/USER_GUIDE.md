@@ -30,6 +30,8 @@ Here you can rename a device, edit its tags, mark it as known, wake it with **Wa
 
 Use the **←** and **→** keys to go to the previous or next device.
 
+![Device page with details, port scan results and online history](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png)
+
 ## Port scan
 
 Enter a port range on the device page and click **Scan**. Without a range, all 65535 TCP ports are checked. For each open port you see the usual service name and, if the service sends one, its banner.
@@ -44,6 +46,8 @@ Only scan devices that you are allowed to scan.
 ## History
 
 **Verlauf** shows when each device was online. Entries are kept for 48 hours by default. Change this with [`TRIM_HIST`](CONFIGURATION.md#scan-settings).
+
+![History page with online and offline times of each device](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png)
 
 ## Notifications
 

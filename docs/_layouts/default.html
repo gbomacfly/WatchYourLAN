@@ -1,24 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
+{% if page.lang == "de" %}{% assign lang = "de" %}{% assign base = "/de" %}{% assign nav = site.nav_de %}{% else %}{% assign lang = "en" %}{% assign base = "" %}{% assign nav = site.nav %}{% endif %}<!DOCTYPE html>
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{% if page.url == "/" %}{{ site.title }} Documentation{% else %}{{ page.title }} - {{ site.title }}{% endif %}</title>
+  <title>{{ page.title }}{% unless page.title contains site.title %} - {{ site.title }}{% endunless %}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#content">{% if lang == "de" %}Zum Inhalt{% else %}Skip to content{% endif %}</a>
   <header>
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <a href="https://github.com/gbomacfly/WatchYourLAN">GitHub</a>
+    {% assign home = base | append: "/" %}
+    <a class="brand" href="{{ home | relative_url }}">{{ site.title }}</a>
+    <div class="links">
+      {% if lang == "de" %}
+      {% assign other = page.url | remove_first: "/de" %}
+      <a href="{{ other | relative_url }}" lang="en" hreflang="en">English</a>
+      {% else %}
+      {% assign other = "/de" | append: page.url %}
+      <a href="{{ other | relative_url }}" lang="de" hreflang="de">Deutsch</a>
+      {% endif %}
+      <a href="https://github.com/gbomacfly/WatchYourLAN">GitHub</a>
+    </div>
   </header>
   <div class="page">
-    <nav aria-label="Documentation">
+    <nav aria-label="{% if lang == "de" %}Dokumentation{% else %}Documentation{% endif %}">
       <ul>
-        {% for item in site.nav %}
-        <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% for item in nav %}
+        {% assign item_url = base | append: item.url %}
+        <li><a href="{{ item_url | relative_url }}"{% if item_url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {% endfor %}
       </ul>
     </nav>
@@ -26,8 +37,8 @@
       <h1>{{ page.title }}</h1>
       {{ content }}
       <footer>
-        <a href="https://github.com/gbomacfly/WatchYourLAN/issues/new/choose">Report a problem</a>
-        <a href="https://github.com/gbomacfly/WatchYourLAN/discussions">Ask a question</a>
+        <a href="https://github.com/gbomacfly/WatchYourLAN/issues/new/choose">{% if lang == "de" %}Problem melden{% else %}Report a problem{% endif %}</a>
+        <a href="https://github.com/gbomacfly/WatchYourLAN/discussions">{% if lang == "de" %}Frage stellen{% else %}Ask a question{% endif %}</a>
         <a href="https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md">Changelog</a>
       </footer>
     </main>

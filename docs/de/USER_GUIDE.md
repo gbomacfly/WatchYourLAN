@@ -1,0 +1,65 @@
+---
+title: Bedienung
+lang: de
+---
+
+## Geräteliste
+
+Die Startseite (**Übersicht**) zeigt alle bekannten Geräte. Ein grüner Punkt heißt, dass das Gerät beim letzten Scan geantwortet hat.
+
+- **Filtern:** Klicke oben auf eine der Kacheln (Gesamt, Online, Offline, Bekannt, Unbekannt), nutze die Filtermenüs oder wähle links einen Tag. **Zurücksetzen** hebt den Filter auf.
+- **Bekannt und unbekannt:** Neue Geräte gelten als unbekannt. Schalte ein Gerät auf bekannt (Spalte **Known**), sobald du es zugeordnet hast.
+- **Details:** Ein Klick auf den Namen öffnet die Geräteseite.
+
+### Mehrere Geräte bearbeiten
+
+Mit **Bearbeiten** kannst du Geräte direkt in der Liste umbenennen. Oder du wählst mehrere aus, um:
+
+- Tags zu setzen, mit Komma getrennt. Das ersetzt die vorhandenen Tags, ein leeres Feld entfernt alle.
+- sie zu löschen
+- bei allen einen Portscan zu starten. Geräte, die offline sind, werden übersprungen.
+
+Mit **Fertig** beendest du das Bearbeiten.
+
+> **Hinweis:** Wird ein gelöschtes Gerät bei einem späteren Scan wieder gefunden, erscheint es als neues, unbekanntes Gerät.
+
+## Geräteseite
+
+Hier kannst du ein Gerät umbenennen, seine Tags bearbeiten, es als bekannt markieren, mit **Wake-on-LAN** aufwecken oder löschen. Darunter siehst du, wann es an einem Tag deiner Wahl online war.
+
+Mit den Tasten **←** und **→** wechselst du zum vorherigen oder nächsten Gerät.
+
+![Geräteseite mit Details, Portscan-Ergebnissen und Online-Verlauf](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png)
+
+## Portscan
+
+Gib auf der Geräteseite einen Portbereich ein und klicke auf **Scan**. Ohne Angabe werden alle 65535 TCP-Ports geprüft. Zu jedem offenen Port siehst du den üblichen Dienstnamen und, falls der Dienst einen sendet, seinen Begrüßungstext (Banner).
+
+- Dein Browser steuert den Scan. Lass die Seite offen, bis er fertig ist.
+- **Stop/Continue** hält einen Scan an und setzt ihn fort.
+- Die Ergebnisse werden gespeichert, wenn der Scan fertig ist. Ein neuer Scan ersetzt nur Ergebnisse in seinem eigenen Portbereich.
+- Antwortet das Gerät nicht mehr, endet der Scan vorzeitig.
+
+Scanne nur Geräte, bei denen du das darfst.
+
+## Verlauf
+
+**Verlauf** zeigt, wann welches Gerät online war. Einträge werden standardmäßig 48 Stunden aufbewahrt. Das änderst du mit [`TRIM_HIST`](CONFIGURATION.md#scan-einstellungen).
+
+![Verlauf mit den Online- und Offline-Zeiten aller Geräte](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png)
+
+## Benachrichtigungen
+
+WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/) melden. Damit gehen Telegram, Discord, E-Mail, Gotify, ntfy und viele andere Dienste.
+
+1. Öffne **Konfiguration** und trage die Adresse deines Dienstes bei **Shoutrrr URL** ein.
+2. Klicke auf **Save**.
+3. Prüfe mit **Test notification**, ob es klappt.
+
+## Eigene Herstellernamen
+
+Fehlt der Hersteller eines Geräts oder sagt er nichts aus, zum Beispiel bei virtuellen Maschinen oder Selbstgebautem, kannst du unter **Konfiguration > Scan settings > Custom MAC vendors** einen eigenen festlegen. Wie das geht, steht in der [FAQ](FAQ.md#eigene-herstellernamen-festlegen).
+
+## Heller und dunkler Modus
+
+Der Knopf unten in der Seitenleiste wechselt zwischen hell, dunkel und Systemeinstellung.
