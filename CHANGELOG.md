@@ -8,6 +8,18 @@ All notable changes to this project will be documented in this file.
 ### Planned
 - Config-based MAC vendor overrides: let users map custom MAC prefixes to their own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...) - see upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
 
+## [Fork 2.11.1] - 2026-08-21
+### Changed
+- Bulk port scan: hosts already known to be offline (per their last ARP scan result) are now skipped upfront instead of being scanned like any other selected host - saves the ~3s-per-port wait it would otherwise take to discover the same thing one port at a time.
+
+## [Fork 2.11.0] - 2026-08-21
+### Added
+- Port scan (single-host and bulk): a host that stops responding mid-scan (e.g. it's switched off) is now detected after a few consecutive slow checks and its remaining ports are skipped instead of grinding through each one at the backend's ~3s connect timeout. A bulk scan moves straight on to the next selected host; a single-host scan shows a note with the port it stopped at. Whatever was actually found before that point is still saved.
+### Fixed
+- Port scan and bulk port scan no longer get stuck showing "scanning" forever if a request fails outright (rather than just resolving to "closed") - the error is now logged and the scan (or, for bulk, that one host) ends cleanly instead of hanging.
+- `/api/port/:addr/:port` and `/api/banner/:addr/:port` now only ever probe an address that belongs to an already-known host, instead of accepting any address a caller passes in - closes a hole where the API could otherwise be used as an open TCP-scanning proxy against arbitrary addresses.
+- `/api/portscan/:id` now returns 404 for a non-existent host instead of silently inserting a new, mostly-empty host row; it also rejects an invalid port range and drops/clamps any reported port or banner that doesn't actually fit within it, rather than trusting the request body as-is.
+
 ## [Fork 2.10.0] - 2026-08-20
 ### Added
 - Bulk edit mode ("Bearbeiten") on the host list: select multiple hosts and run a port scan across all of them at once, with an optional port range, live per-host progress, and a Stop button. Results are saved per host the same way as a single-host scan on its detail page, so reopening any of them afterwards shows the freshly scanned ports as cached.

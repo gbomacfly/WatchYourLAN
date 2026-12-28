@@ -2,6 +2,7 @@ import { createEffect, createSignal, For, Show } from "solid-js";
 import { apiGetBanner, apiPortScan, apiSavePortScan } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass, primaryBtnClass, secondaryBtnClass } from "../Config/formStyles";
 import { getWellKnownPortName } from "../../functions/wellKnownPorts";
+import { OFFLINE_STREAK, OFFLINE_TIMEOUT_MS } from "../../functions/portscan";
 
 function Ping(_props: any) {
 
@@ -21,6 +22,9 @@ function Ping(_props: any) {
   // persisted after finishing a fresh one) - empty means this host has never been scanned.
   const [scannedAt, setScannedAt] = createSignal("");
   const [saving, setSaving] = createSignal(false);
+  // Set when the scan stopped early because the host stopped answering (rather than
+  // because the user hit Stop, or because it ran to completion) - see handleScan.
+  const [offlineNote, setOfflineNote] = createSignal("");
 
   // Load a host's previously saved scan results whenever the host prop (re)loads or changes -
   // e.g. arriving fresh on the page, or navigating from one host's detail page to another's.
@@ -43,9 +47,15 @@ function Ping(_props: any) {
   });
 
   const fetchBanner = async (port: number) => {
-    const banner = await apiGetBanner(_props.IP, port);
-    setBanners(prev => ({ ...prev, [port]: banner || "" }));
-    return banner;
+    try {
+      const banner = await apiGetBanner(_props.IP, port);
+      setBanners(prev => ({ ...prev, [port]: banner || "" }));
+      return banner;
+    } catch (err) {
+      console.error("Failed to fetch banner for port " + port, err);
+      setBanners(prev => ({ ...prev, [port]: "" }));
+      return "";
+    }
   };
 
   // Sends only the ports found within [begin, end] - the backend merges those into any
@@ -88,31 +98,75 @@ function Ping(_props: any) {
     setFoundPorts(keptPorts);
     setBanners(Object.fromEntries(keptPorts.map(p => [p, keptBanners[p]])));
     setScannedAt("");
+    setOfflineNote("");
 
     const bannerFetches: Promise<string>[] = [];
 
-    let portOpened:boolean;
-    for (let i = begin ; i <= end; i++) {
+    // Counts consecutive checks that took about as long as the backend's own connect
+    // timeout without finding the port open - a strong sign the host stopped answering
+    // at all, rather than genuinely having lots of closed ports (those come back fast).
+    let slowStreak = 0;
+    let lastPort = begin - 1;
+    let wentOffline = false;
+    let scanError = false;
 
-      if (stop) {
-          break;
+    try {
+      for (let i = begin; i <= end; i++) {
+
+        if (stop) {
+            break;
+        }
+        setCurPort(i.toString());
+
+        const startedAt = performance.now();
+        const portOpened = await apiPortScan(_props.IP, i);
+        const elapsed = performance.now() - startedAt;
+        lastPort = i;
+
+        if (portOpened) {
+          slowStreak = 0;
+          setFoundPorts([...foundPorts(), i].sort((a, b) => a - b));
+          bannerFetches.push(fetchBanner(i)); // fire-and-forget, doesn't block the scan
+        } else if (elapsed >= OFFLINE_TIMEOUT_MS) {
+          slowStreak++;
+          if (slowStreak >= OFFLINE_STREAK) {
+            wentOffline = true;
+            break;
+          }
+        } else {
+          slowStreak = 0;
+        }
       }
-      setCurPort(i.toString());
-      portOpened = await apiPortScan(_props.IP, i);
-      if (portOpened) {
-        setFoundPorts([...foundPorts(), i].sort((a, b) => a - b));
-        bannerFetches.push(fetchBanner(i)); // fire-and-forget, doesn't block the scan
-      }
+    } catch (err) {
+      // A request failing outright (rather than just resolving to "closed") shouldn't
+      // leave the UI stuck showing "Scanning port ..." forever - fall through to the
+      // same cleanup as a normal finish, just flagged so nothing gets silently saved
+      // as if the range had actually been fully scanned.
+      console.error("Port scan failed", err);
+      scanError = true;
     }
 
-    // Only persist a scan that ran to completion (not one that's merely paused) - and wait
-    // for any still-in-flight banner grabs first, so they're included in what gets saved.
-    // curPort is only cleared here too, so a paused scan still shows the Stop/Continue
-    // control with the port it left off at, exactly as before this feature was added.
+    // Only persist/finish a scan that ran to completion or stopped itself (offline
+    // detection, or an error) - not one that's merely paused by the user. curPort is
+    // only cleared here too, so a paused scan still shows the Stop/Continue control
+    // with the port it left off at, exactly as before this feature was added.
     if (!stop) {
       setCurPort("");
-      await Promise.all(bannerFetches);
-      await persistResults(begin, end);
+      await Promise.all(bannerFetches).catch(() => { /* individual fetches already handle their own errors */ });
+
+      if (wentOffline) {
+        setOfflineNote(`Gerät nicht erreichbar - Scan bei Port ${lastPort} abgebrochen`);
+      } else if (scanError) {
+        setOfflineNote("Scan wegen eines Fehlers abgebrochen");
+      }
+
+      if (!scanError) {
+        // If the host went offline partway through, only the range actually checked
+        // (begin..lastPort) gets persisted - the backend only replaces results within
+        // the range it's told was scanned, so anything beyond lastPort (never looked
+        // at) is left alone rather than being wrongly marked as scanned-and-closed.
+        await persistResults(begin, wentOffline ? lastPort : end);
+      }
     }
   };
 
@@ -140,6 +194,11 @@ function Ping(_props: any) {
           <div class="flex items-center justify-between mt-3 text-sm text-slate-500 dark:text-slate-400">
             <button type="button" onClick={handleStop} class={secondaryBtnClass}>Stop/Continue</button>
             <div>Scanning port: {curPort()}</div>
+          </div>
+        </Show>
+        <Show when={curPort() == "" && offlineNote()}>
+          <div class="mt-3 text-xs text-amber-600 dark:text-amber-400 italic">
+            {offlineNote()}
           </div>
         </Show>
         <Show when={curPort() == "" && (scannedAt() || saving())}>

@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 	"sort"
+	"strconv"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -14,6 +15,10 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 	"github.com/gbomacfly/WatchYourLAN/internal/portscan"
 )
+
+// maxPortScanBannerLen caps how much banner text a single port-scan result can store,
+// so a crafted /api/portscan request can't bloat the DB with an oversized value.
+const maxPortScanBannerLen = 1024
 
 // getPortState godoc
 // @Summary      Check port state
@@ -27,6 +32,17 @@ import (
 func getPortState(c *gin.Context) {
 	addr := c.Param("addr")
 	port := c.Param("port")
+
+	// Only ever probe addresses that belong to a host this instance already knows about
+	// on the LAN - without this, anyone who can reach the API could use this endpoint as
+	// an open TCP-scanning proxy against arbitrary addresses (including internal
+	// infrastructure that has nothing to do with this LAN).
+	if !gdb.ExistsByIP(addr) {
+		slog.Warn("Rejected port check for unknown address", "addr", addr)
+		c.IndentedJSON(http.StatusOK, false)
+		return
+	}
+
 	state := portscan.IsOpen(addr, port)
 	c.IndentedJSON(http.StatusOK, state)
 }
@@ -43,6 +59,14 @@ func getPortState(c *gin.Context) {
 func getPortBanner(c *gin.Context) {
 	addr := c.Param("addr")
 	port := c.Param("port")
+
+	// Same restriction as getPortState - only probe addresses already known as hosts.
+	if !gdb.ExistsByIP(addr) {
+		slog.Warn("Rejected banner grab for unknown address", "addr", addr)
+		c.IndentedJSON(http.StatusOK, "")
+		return
+	}
+
 	banner := portscan.GrabBanner(addr, port)
 	c.IndentedJSON(http.StatusOK, banner)
 }
@@ -70,7 +94,21 @@ type portScanSaveRequest struct {
 func savePortScan(c *gin.Context) {
 
 	idStr := c.Param("id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil || id <= 0 {
+		c.IndentedJSON(http.StatusBadRequest, "invalid host id")
+		return
+	}
+
 	host := getHostByID(idStr) // functions.go
+	if host.ID != id {
+		// getHostByID/SelectByID silently returns a zero-value Host when nothing
+		// matches - without this check, saving against it would go on to INSERT a
+		// brand new, mostly-empty host row (gdb.Update uses GORM's Save, which
+		// creates when the primary key is unset) instead of failing loudly.
+		c.IndentedJSON(http.StatusNotFound, "host not found")
+		return
+	}
 
 	var req portScanSaveRequest
 	if err := c.ShouldBindJSON(&req); check.IfError(err) {
@@ -78,7 +116,26 @@ func savePortScan(c *gin.Context) {
 		return
 	}
 
-	merged := make([]models.PortScanEntry, 0, len(host.PortScan.Ports)+len(req.Ports))
+	if req.Begin < 1 || req.End > 65535 || req.Begin > req.End {
+		c.IndentedJSON(http.StatusBadRequest, "invalid port range")
+		return
+	}
+
+	// Don't blindly trust the reported ports - drop anything claiming to be outside
+	// the range that was actually scanned, or outside valid TCP port bounds, and cap
+	// how much banner text a single entry can carry.
+	validPorts := make([]models.PortScanEntry, 0, len(req.Ports))
+	for _, p := range req.Ports {
+		if p.Port < req.Begin || p.Port > req.End || p.Port < 1 || p.Port > 65535 {
+			continue
+		}
+		if len(p.Banner) > maxPortScanBannerLen {
+			p.Banner = p.Banner[:maxPortScanBannerLen]
+		}
+		validPorts = append(validPorts, p)
+	}
+
+	merged := make([]models.PortScanEntry, 0, len(host.PortScan.Ports)+len(validPorts))
 	for _, p := range host.PortScan.Ports {
 		// Keep previously found ports outside the range that was just scanned -
 		// a partial re-scan shouldn't erase results it never looked at.
@@ -86,7 +143,7 @@ func savePortScan(c *gin.Context) {
 			merged = append(merged, p)
 		}
 	}
-	merged = append(merged, req.Ports...)
+	merged = append(merged, validPorts...)
 	sort.Slice(merged, func(i, j int) bool { return merged[i].Port < merged[j].Port })
 
 	host.PortScan = models.PortScanResult{
@@ -95,7 +152,7 @@ func savePortScan(c *gin.Context) {
 	}
 
 	gdb.Update("now", host)
-	slog.Info("Saved port scan results", "host", host.Name, "range", []int{req.Begin, req.End}, "found", len(req.Ports), "total", len(merged))
+	slog.Info("Saved port scan results", "host", host.Name, "range", []int{req.Begin, req.End}, "found", len(validPorts), "total", len(merged))
 
 	c.IndentedJSON(http.StatusOK, host)
 }

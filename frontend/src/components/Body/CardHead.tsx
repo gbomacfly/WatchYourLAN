@@ -4,6 +4,7 @@ import Filter from "../Filter";
 import Search from "../Search";
 import { getHosts } from "../../functions/atstart";
 import { apiDelHost, apiGetBanner, apiPortScan, apiSavePortScan, apiSetTags } from "../../functions/api";
+import { OFFLINE_STREAK, OFFLINE_TIMEOUT_MS } from "../../functions/portscan";
 
 function CardHead() {
 
@@ -85,52 +86,97 @@ function CardHead() {
     stopScan = false;
     setScanning(true);
 
-    for (let hi = 0; hi < ids.length; hi++) {
-      if (stopScan) {
-        break;
-      }
-      const id = ids[hi];
-      const host = allHosts.find(h => h.ID === id);
-      if (!host) {
-        continue;
-      }
-
-      const found: number[] = [];
-      const bannersMap: Record<number, string> = {};
-      const bannerFetches: Promise<void>[] = [];
-
-      for (let port = begin; port <= end; port++) {
+    // Wrapped so scanning() and scanStatus() always get reset when this finishes - even
+    // if something unexpected throws - rather than leaving the toolbar stuck in "scanning"
+    // forever with the button disabled and no way to recover short of reloading the page.
+    try {
+      for (let hi = 0; hi < ids.length; hi++) {
         if (stopScan) {
           break;
         }
-        setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: Port ${port}`);
-        const open = await apiPortScan(host.IP, port);
-        if (open) {
-          found.push(port);
-          bannerFetches.push(
-            apiGetBanner(host.IP, port)
-              .then(banner => { bannersMap[port] = banner || ""; })
-              .catch(() => { bannersMap[port] = ""; })
-          );
+        const id = ids[hi];
+        const host = allHosts.find(h => h.ID === id);
+        if (!host) {
+          continue;
         }
-      }
 
-      // Only persist a host's results once its own range finished (mirrors the single-host
-      // scan's "only save on natural completion" rule) - if stopped mid-host, leave its
-      // previously saved results untouched rather than saving a partial scan as if complete.
-      if (!stopScan) {
-        await Promise.all(bannerFetches);
-        const ports = found.map(port => ({ Port: port, Banner: bannersMap[port] ?? "" }));
+        // Skip hosts already known to be offline - no point spending ~3s per port
+        // finding out what a single check would already tell us. Now reflects each
+        // host's last ARP scan result (refreshed every minute, see atstart.ts), so this
+        // can occasionally be stale for a few seconds, but that's the same status the
+        // rest of the UI (online dot, filters, ...) already relies on everywhere else.
+        if (host.Now !== 1) {
+          setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: offline, wird übersprungen`);
+          continue;
+        }
+
+        const found: number[] = [];
+        const bannersMap: Record<number, string> = {};
+        const bannerFetches: Promise<void>[] = [];
+
+        // Counts consecutive checks that took about as long as the backend's own connect
+        // timeout without finding the port open - a strong sign this host stopped
+        // answering at all (e.g. it was switched off mid-scan), rather than genuinely
+        // having lots of closed ports (those come back fast). Once seen a few times in a
+        // row, stop wasting time on this host's remaining ports and move on to the next.
+        let slowStreak = 0;
+        let lastPort = begin - 1;
+        let wentOffline = false;
+
         try {
-          await apiSavePortScan(id, begin, end, ports);
+          for (let port = begin; port <= end; port++) {
+            if (stopScan) {
+              break;
+            }
+            setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: Port ${port}`);
+
+            const startedAt = performance.now();
+            const open = await apiPortScan(host.IP, port);
+            const elapsed = performance.now() - startedAt;
+            lastPort = port;
+
+            if (open) {
+              slowStreak = 0;
+              found.push(port);
+              bannerFetches.push(
+                apiGetBanner(host.IP, port)
+                  .then(banner => { bannersMap[port] = banner || ""; })
+                  .catch(() => { bannersMap[port] = ""; })
+              );
+            } else if (elapsed >= OFFLINE_TIMEOUT_MS) {
+              slowStreak++;
+              if (slowStreak >= OFFLINE_STREAK) {
+                wentOffline = true;
+                setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: nicht erreichbar, überspringe restliche Ports`);
+                break;
+              }
+            } else {
+              slowStreak = 0;
+            }
+          }
+
+          // Only persist a host's results once its own range finished or it was skipped
+          // for going offline (mirrors the single-host scan's rule) - if the user hit
+          // Stop mid-host, leave its previously saved results untouched rather than
+          // saving a partial scan as if complete. When it went offline, only the range
+          // actually checked (begin..lastPort) is persisted - the backend only replaces
+          // results within the range it's told was scanned, so ports never looked at
+          // (beyond lastPort) aren't wrongly marked as scanned-and-closed.
+          if (!stopScan) {
+            await Promise.all(bannerFetches);
+            const ports = found.map(port => ({ Port: port, Banner: bannersMap[port] ?? "" }));
+            await apiSavePortScan(id, begin, wentOffline ? lastPort : end, ports);
+          }
         } catch (err) {
-          console.error("Failed to save bulk port scan results for host " + id, err);
+          // A single host's scan/save failing outright shouldn't abort the whole batch -
+          // log it and move on to the next selected host.
+          console.error("Bulk port scan failed for host " + id, err);
         }
       }
+    } finally {
+      setScanning(false);
+      setScanStatus("");
     }
-
-    setScanning(false);
-    setScanStatus("");
   };
 
   const handleStopScan = () => {

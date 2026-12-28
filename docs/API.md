@@ -1,3 +1,7 @@
+---
+title: API Reference
+---
+
 ## API
 ```http
 GET /api/all
@@ -30,7 +34,7 @@ Returns host with this `id` in `json`.
 ```http
 GET /api/port/:addr/:port
 ```
-Gets state of one `port` of `addr`. Returns `true` if port is open or `false` otherwise.
+Gets state of one `port` of `addr`. Returns `true` if port is open or `false` otherwise. `addr` must be the IP of a host already tracked in the "now" table - a request for any other address returns `false` without attempting a connection, so this can't be used to probe arbitrary addresses.
 <details>
   <summary>Request example</summary>
 
@@ -43,7 +47,7 @@ curl http://0.0.0.0:8840/api/port/192.168.2.2/8844
 ```http
 GET /api/banner/:addr/:port
 ```
-Best-effort: connects to `port` on `addr` and returns whatever greeting/banner text it can read (e.g. an SSH version string, or the HTTP status line + `Server` header for web servers). Returns an empty string if nothing useful came back. Meant to be called after `/api/port/:addr/:port` confirms the port is open.
+Best-effort: connects to `port` on `addr` and returns whatever greeting/banner text it can read (e.g. an SSH version string, or the HTTP status line + `Server` header for web servers). Returns an empty string if nothing useful came back. Meant to be called after `/api/port/:addr/:port` confirms the port is open. Same `addr` restriction as `/api/port/:addr/:port` above.
 <details>
   <summary>Request example</summary>
 
@@ -56,7 +60,7 @@ curl http://0.0.0.0:8840/api/banner/192.168.2.2/22
 ```http
 POST /api/portscan/:id
 ```
-Save port scan results for host `id`, so they can be shown again later without re-scanning - the frontend calls this after a port scan finishes. Body is `{"Begin": int, "End": int, "Ports": [{"Port": int, "Banner": string}, ...]}`, where `Begin`/`End` is the range that was actually scanned and `Ports` the open ports found within it. Only saved results *inside* that range are replaced - anything previously found outside it (by an earlier, differently-ranged scan) is left untouched. The scan timestamp is set server-side. Returns the updated host, which includes the saved results under `PortScan` (`ScannedAt` + `Ports`) - also returned as part of `/api/host/:id` and `/api/all`.
+Save port scan results for host `id`, so they can be shown again later without re-scanning - the frontend calls this after a port scan finishes. Body is `{"Begin": int, "End": int, "Ports": [{"Port": int, "Banner": string}, ...]}`, where `Begin`/`End` is the range that was actually scanned and `Ports` the open ports found within it. Only saved results *inside* that range are replaced - anything previously found outside it (by an earlier, differently-ranged scan) is left untouched. `id` must be an existing host (404 otherwise), `Begin`/`End` must be a valid 1-65535 range with `Begin <= End` (400 otherwise), and any `Ports` entry outside that range or outside 1-65535 is silently dropped rather than trusted as-is; banner text is capped at 1024 characters. The scan timestamp is set server-side. Returns the updated host, which includes the saved results under `PortScan` (`ScannedAt` + `Ports`) - also returned as part of `/api/host/:id` and `/api/all`.
 <details>
   <summary>Request example</summary>
 

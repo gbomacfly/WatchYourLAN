@@ -26,6 +26,17 @@ func SelectByID(id int) (host models.Host) {
 	return host
 }
 
+// ExistsByIP reports whether the given IP address belongs to a host currently tracked
+// in the "now" table. Used to keep the port-scan endpoints from being used to probe
+// arbitrary addresses (e.g. internal infrastructure unrelated to this LAN) by anyone
+// who can reach the API directly - they only ever act on hosts this instance already
+// knows about.
+func ExistsByIP(ip string) bool {
+	var count int64
+	db.Table("now").Where("\"IP\" = ?", ip).Count(&count)
+	return count > 0
+}
+
 // SelectByMAC - get all hosts by MAC
 func SelectByMAC(table, mac string) (hosts []models.Host) {
 
