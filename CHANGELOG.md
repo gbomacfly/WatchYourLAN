@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
 ## [Fork 2.11.3] - 2026-12-28
 ### Security
 - Updated `seroval`/`seroval-plugins` (runtime dependencies of `solid-js`, shipped in the frontend bundle) to 1.6.12 and rebuilt the embedded frontend, fixing several high-severity deserialization issues. The 2.11.2 changelog originally listed this fix, but that release still shipped the old frontend build.
+### Fixed
+- Port scan and banner grab now build the target address correctly for IPv6 hosts (`net.JoinHostPort`).
 
 ## [Fork 2.11.2] - 2026-12-28
 ### Security

@@ -38,7 +38,7 @@ const (
 // and reading the response. Returns an empty string if nothing useful could be read -
 // this is best-effort, not every service will hand out a banner.
 func GrabBanner(host, port string) string {
-	target := fmt.Sprintf("%s:%s", host, port)
+	target := net.JoinHostPort(host, port)
 	dialer := net.Dialer{Timeout: bannerDialTimeout}
 
 	var conn net.Conn
