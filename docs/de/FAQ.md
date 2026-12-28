@@ -22,7 +22,7 @@ Neue Herstellernamen erscheinen beim **nächsten Scan**, auch bei bereits bekann
 
 Upstream-Issues [#169](https://github.com/aceberg/WatchYourLAN/issues/169), [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
 
-Seit `2.12.0` kannst du MAC-Präfixen unter **Konfiguration > Scan settings > Custom MAC vendors** eigene Herstellernamen geben, einen pro Zeile:
+Seit `2.12.0` kannst du MAC-Präfixen unter **Konfiguration > Scan-Einstellungen > Eigene MAC-Hersteller** eigene Herstellernamen geben, einen pro Zeile:
 
 ```
 BC:24:11=Proxmox VM

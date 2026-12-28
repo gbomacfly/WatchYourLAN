@@ -20,7 +20,7 @@ Once a fresher database is in place, updated vendor names show up on the **next 
 ## Allow custom MAC vendor overrides
 Issues [#169](https://github.com/aceberg/WatchYourLAN/issues/169), [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
 
-Since `2.12.0` you can give MAC prefixes your own vendor names under **Konfiguration > Scan settings > Custom MAC vendors**, one per line:
+Since `2.12.0` you can give MAC prefixes your own vendor names under **Configuration > Scan settings > Custom MAC vendors**, one per line:
 
 ```
 BC:24:11=Proxmox VM

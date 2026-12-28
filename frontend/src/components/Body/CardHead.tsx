@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createSignal, For, Show } from "solid-js";
 import { allHosts, editNames, tags, selectedIDs, setEditNames, setSelectedIDs } from "../../functions/exports";
 import Filter from "../Filter";
@@ -106,7 +107,7 @@ function CardHead() {
         // can occasionally be stale for a few seconds, but that's the same status the
         // rest of the UI (online dot, filters, ...) already relies on everywhere else.
         if (host.Now !== 1) {
-          setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: offline, wird übersprungen`);
+          setScanStatus(t("bulkOffline", { n: hi + 1, total: ids.length, name: host.Name || host.IP }));
           continue;
         }
 
@@ -128,7 +129,7 @@ function CardHead() {
             if (stopScan) {
               break;
             }
-            setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: Port ${port}`);
+            setScanStatus(t("bulkPort", { n: hi + 1, total: ids.length, name: host.Name || host.IP, port }));
 
             const startedAt = performance.now();
             const open = await apiPortScan(host.IP, port);
@@ -147,7 +148,7 @@ function CardHead() {
               slowStreak++;
               if (slowStreak >= OFFLINE_STREAK) {
                 wentOffline = true;
-                setScanStatus(`(${hi + 1}/${ids.length}) ${host.Name}: nicht erreichbar, überspringe restliche Ports`);
+                setScanStatus(t("bulkUnreachable", { n: hi + 1, total: ids.length, name: host.Name || host.IP }));
                 break;
               }
             } else {
@@ -184,37 +185,38 @@ function CardHead() {
   };
 
   return (
-    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
       <Filter></Filter>
-      <div class="flex items-center gap-2 sm:ml-auto">
+      <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
         <Search></Search>
         <Show
           when={editNames()}
           fallback={
             <button
-              title="Namen bearbeiten"
+              title={t("editTitle")}
               onClick={[handleEditNames, true]}
               class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
             >
-              Bearbeiten
+              {t("edit")}
             </button>
           }
         >
           <button
             type="button"
             onClick={handleToggleSelectAll}
-            title={allSelected() ? "Alle abwählen" : "Alle auswählen"}
+            title={allSelected() ? t("selectNone") : t("selectAll")}
             class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
           >
-            {allSelected() ? "Keine" : "Alle"}
+            {allSelected() ? t("none") : t("all")}
           </button>
           <input
             type="text"
             list="tag-suggestions"
             value={tagsInput()}
             onInput={e => setTagsInput((e.target as HTMLInputElement).value)}
-            placeholder="Tags..."
-            title="Kommagetrennte Tags für ausgewählte Geräte, ersetzt bestehende Tags (leer lassen, um alle Tags zu entfernen)"
+            placeholder={t("tagsPlaceholder")}
+            title={t("bulkTagsHint")}
+            aria-label={t("bulkTagsHint")}
             class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm w-40"
           />
           <datalist id="tag-suggestions">
@@ -224,25 +226,26 @@ function CardHead() {
             type="button"
             onClick={handleSetTags}
             disabled={selectedIDs().length === 0}
-            title={parsedTags().length === 0 ? "Alle Tags der ausgewählten Geräte entfernen" : "Tags für ausgewählte Geräte setzen (ersetzt bestehende Tags)"}
+            title={parsedTags().length === 0 ? t("removeTagsTitle") : t("setTagsTitle")}
             class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {parsedTags().length === 0 ? "Tags entfernen" : "Tags zuweisen"}
+            {parsedTags().length === 0 ? t("removeTags") : t("setTags")}
           </button>
           <button
             type="button"
             onClick={handleDel}
-            title="Ausgewählte Geräte löschen"
+            title={t("deleteSelected")}
             class="px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 whitespace-nowrap"
           >
-            Löschen
+            {t("delete")}
           </button>
           <input
             type="text"
             value={scanBegin()}
             onInput={e => setScanBegin((e.target as HTMLInputElement).value)}
             placeholder="1"
-            title="Erster Port (Standard: 1)"
+            title={t("firstPort")}
+            aria-label={t("firstPort")}
             class="px-2 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm w-14"
           />
           <input
@@ -250,40 +253,41 @@ function CardHead() {
             value={scanEnd()}
             onInput={e => setScanEnd((e.target as HTMLInputElement).value)}
             placeholder="65535"
-            title="Letzter Port (Standard: 65535)"
+            title={t("lastPort")}
+            aria-label={t("lastPort")}
             class="px-2 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm w-16"
           />
           <button
             type="button"
             onClick={handlePortScan}
             disabled={selectedIDs().length === 0 || scanning()}
-            title="Portscan für ausgewählte Geräte starten"
+            title={t("portScanTitle")}
             class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            Portscan
+            {t("portScan")}
           </button>
           <Show when={scanning()}>
             <button
               type="button"
               onClick={handleStopScan}
-              title="Portscan abbrechen"
+              title={t("stopTitle")}
               class="px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 whitespace-nowrap"
             >
-              Stop
+              {t("stop")}
             </button>
           </Show>
           <button
             onClick={[handleEditNames, false]}
-            title="Bearbeiten beenden"
+            title={t("doneTitle")}
             class="px-3 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 whitespace-nowrap"
           >
-            Fertig
+            {t("done")}
           </button>
         </Show>
       </div>
       <Show when={editNames() && scanning()}>
         <div class="text-xs text-slate-400 dark:text-slate-500 italic sm:ml-auto">
-          Portscan läuft: {scanStatus()}
+          {t("bulkRunning", { status: scanStatus() })}
         </div>
       </Show>
     </div>

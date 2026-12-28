@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.13.0] - 2026-12-28
+### Added
+- The web GUI is now fully available in English and German instead of mixing both. It follows the browser language by default; set **Language** on the Config page, `ui_language` in the config file or the `UI_LANGUAGE` environment variable to choose one.
+- Accessibility: the page's `lang` attribute matches the active language, and form fields, checkboxes and the online status have names for screen readers.
+### Changed
+- The support note on the Config page now clearly refers to the original author.
+### Fixed
+- Host list: the toolbar in edit mode wraps instead of cutting off its last buttons, and the name fields are wide enough to use.
+
 ## [Fork 2.12.0] - 2026-12-28
 ### Added
 - Custom MAC vendor names: map MAC prefixes to your own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...), on the Config page, with `mac_vendors` in the config file or with the `MAC_VENDORS` environment variable. See the [FAQ](https://gbomacfly.github.io/WatchYourLAN/FAQ.html#allow-custom-mac-vendor-overrides) and upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185).

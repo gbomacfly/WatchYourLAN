@@ -1,3 +1,4 @@
+import { t } from "../functions/i18n";
 import { For, onMount, createMemo } from "solid-js";
 
 import { activeFilter, allHosts, bkpHosts, setHistUpdOnFilter } from "../functions/exports";
@@ -25,11 +26,11 @@ function Body() {
   });
 
   const tiles = () => [
-    { label: "Gesamt", value: stats().total, color: "text-slate-800 dark:text-slate-100", field: "ID" as const, filterValue: 0 },
-    { label: "Online", value: stats().online, color: "text-emerald-600 dark:text-emerald-400", field: "Now" as const, filterValue: 1 },
-    { label: "Offline", value: stats().offline, color: "text-slate-400 dark:text-slate-500", field: "Now" as const, filterValue: 0 },
-    { label: "Bekannt", value: stats().known, color: "text-brand-600 dark:text-brand-400", field: "Known" as const, filterValue: 1 },
-    { label: "Unbekannt", value: stats().unknown, color: "text-amber-600 dark:text-amber-400", field: "Known" as const, filterValue: 0 },
+    { label: t("total"), value: stats().total, color: "text-slate-800 dark:text-slate-100", field: "ID" as const, filterValue: 0 },
+    { label: t("online"), value: stats().online, color: "text-emerald-600 dark:text-emerald-400", field: "Now" as const, filterValue: 1 },
+    { label: t("offline"), value: stats().offline, color: "text-slate-400 dark:text-slate-500", field: "Now" as const, filterValue: 0 },
+    { label: t("known"), value: stats().known, color: "text-brand-600 dark:text-brand-400", field: "Known" as const, filterValue: 1 },
+    { label: t("unknown"), value: stats().unknown, color: "text-amber-600 dark:text-amber-400", field: "Known" as const, filterValue: 0 },
   ];
 
   const isActive = (tile: ReturnType<typeof tiles>[number]) =>
@@ -47,7 +48,7 @@ function Body() {
           <button
             type="button"
             onClick={[handleTileClick, tile]}
-            title={"Nach " + tile.label + " filtern"}
+            title={t("showOnly", { label: tile.label })}
             class={
               "text-left rounded-xl bg-white dark:bg-slate-900 border px-4 py-2.5 transition " +
               (isActive(tile)

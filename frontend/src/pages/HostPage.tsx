@@ -1,3 +1,4 @@
+import { t } from "../functions/i18n";
 import { useNavigate, useParams } from "@solidjs/router";
 import { createResource, onCleanup, onMount, Show } from "solid-js";
 
@@ -86,7 +87,7 @@ function HostPage() {
   });
 
   return (
-    <Show when={currentHost()} fallback={<div class="text-sm text-slate-400 dark:text-slate-500">Lade...</div>}>
+    <Show when={currentHost()} fallback={<div class="text-sm text-slate-400 dark:text-slate-500">{t("loading")}</div>}>
       {(host) => (
         <div class="flex flex-col gap-4">
           <div class="flex items-center justify-between gap-3">
@@ -94,10 +95,10 @@ function HostPage() {
               type="button"
               disabled={!prevHost(host())}
               onClick={() => { const h = prevHost(host()); if (h) navigate("/host/" + h.ID); }}
-              title={(prevHost(host())?.Name ? "Vorheriges Gerät: " + prevHost(host())!.Name : "Vorheriges Gerät") + " (←)"}
+              title={(t("previousDevice") + (prevHost(host())?.Name ? ": " + prevHost(host())!.Name : "")) + " (←)"}
               class={secondaryBtnClass + " disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"}
             >
-              ← Vorheriges
+              ← {t("previous")}
             </button>
             <Show when={currentIndex(host().ID) >= 0}>
               <div class="text-xs text-slate-400 dark:text-slate-500 whitespace-nowrap">
@@ -108,10 +109,10 @@ function HostPage() {
               type="button"
               disabled={!nextHost(host())}
               onClick={() => { const h = nextHost(host()); if (h) navigate("/host/" + h.ID); }}
-              title={(nextHost(host())?.Name ? "Nächstes Gerät: " + nextHost(host())!.Name : "Nächstes Gerät") + " (→)"}
+              title={(t("nextDevice") + (nextHost(host())?.Name ? ": " + nextHost(host())!.Name : "")) + " (→)"}
               class={secondaryBtnClass + " disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"}
             >
-              Nächstes →
+              {t("next")} →
             </button>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">

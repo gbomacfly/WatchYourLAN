@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createSignal, onMount, Show } from "solid-js";
 import { setShow } from "../../functions/exports";
 import MacHistory from "../MacHistory"
@@ -20,16 +21,17 @@ function HistCard(_props: any) {
   return (
     <div class={cardClass}>
       <div class={cardHeaderClass + " flex items-center gap-3"}>
-        <span class="whitespace-nowrap">Host History for</span>
+        <span class="whitespace-nowrap">{t("historyFor")}</span>
         <input
           type="date"
+          aria-label={t("historyDate")}
           class={inputClass + " w-auto"}
           value={today()}
           onInput={(e) => handleDate(e.currentTarget.value)}
         />
       </div>
       <div class={cardBodyClass}>
-        <Show when={_props.mac !== "" && today() !== ""} fallback={<span class="text-sm text-slate-400">Loading...</span>}>
+        <Show when={_props.mac !== "" && today() !== ""} fallback={<span class="text-sm text-slate-400">{t("loading")}</span>}>
           <MacHistory mac={_props.mac} date={today()}></MacHistory>
         </Show>
       </div>

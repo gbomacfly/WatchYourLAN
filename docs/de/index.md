@@ -5,7 +5,7 @@ lang: de
 
 WatchYourLAN ist ein schlanker Netzwerkscanner mit Weboberfläche. Er durchsucht dein Netzwerk regelmäßig mit `arp-scan` und zeigt, welche Geräte da sind.
 
-![Geräteliste in WatchYourLAN](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light.png)
+![Geräteliste in WatchYourLAN](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light-de.png)
 
 ## Was es kann
 

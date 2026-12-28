@@ -611,6 +611,10 @@ const docTemplate = `{
                 "influxToken": {
                     "type": "string"
                 },
+                "language": {
+                    "description": "Language - web GUI language: en, de or auto (browser language)",
+                    "type": "string"
+                },
                 "logLevel": {
                     "type": "string"
                 },

@@ -110,10 +110,12 @@ func (p *PortScanResult) Scan(value any) error {
 
 // Conf - app config
 type Conf struct {
-	Host     string
-	Port     string
-	Theme    string
-	Color    string
+	Host  string
+	Port  string
+	Theme string
+	Color string
+	// Language - web GUI language: en, de or auto (browser language)
+	Language string
 	DirPath  string
 	ConfPath string
 	DBPath   string

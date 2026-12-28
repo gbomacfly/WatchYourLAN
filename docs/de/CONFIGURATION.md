@@ -11,7 +11,7 @@ Einstellungen kannst du auf drei Wegen setzen:
 
 Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neustart die Änderungen aus der Weboberfläche.
 
-![Scan-Einstellungen auf der Konfigurationsseite](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-config.png)
+![Scan-Einstellungen auf der Konfigurationsseite](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-config-de.png)
 
 ## Grundeinstellungen
 
@@ -21,6 +21,7 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `HOST` | Adresse, auf der WatchYourLAN lauscht | 0.0.0.0 |
 | `PORT` | Port der Weboberfläche | 8840 |
 | `COLOR` | `light`, `dark` oder `system` (richtet sich nach dem Betriebssystem) | system (in der docker-compose.yml dieses Forks) |
+| `UI_LANGUAGE` | Sprache der Weboberfläche: `en`, `de` oder `auto` (richtet sich nach dem Browser, bei anderen Sprachen Englisch) | auto |
 | `SHOUTRRR_URL` | Adresse für Benachrichtigungen über [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr). Beispiele für Discord, E-Mail, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram und andere stehen in der [Shoutrrr-Dokumentation](https://nicholas-fedor.github.io/shoutrrr/). | |
 
 ## Scan-Einstellungen
@@ -91,6 +92,7 @@ prometheus_enable: false
 shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
 timeout: 60
 trim_hist: 48
+ui_language: auto
 use_db: sqlite
 ```
 

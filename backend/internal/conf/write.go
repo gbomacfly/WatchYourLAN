@@ -21,6 +21,7 @@ func Write(config models.Conf) {
 	viper.Set("PORT", config.Port)
 	viper.Set("THEME", config.Theme)
 	viper.Set("COLOR", config.Color)
+	viper.Set("UI_LANGUAGE", config.Language)
 	viper.Set("NODEPATH", config.NodePath)
 	viper.Set("LOG_LEVEL", config.LogLevel)
 	viper.Set("ARP_ARGS", config.ArpArgs)

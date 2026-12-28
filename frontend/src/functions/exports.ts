@@ -31,6 +31,7 @@ export interface Conf {
 	Port:	   string;
 	Theme:	   string;
 	Color:     string;
+	Language:  string;
 	DirPath:   string;
 	Timeout:   number;
 	NodePath:  string;
@@ -74,6 +75,7 @@ export const emptyConf:Conf = {
 	Port:	 "",
 	Theme:	 "",
 	Color:   "",
+	Language: "",
 	DirPath: "",
 	Timeout: 120,
 	NodePath: "",

@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, Show } from "solid-js";
 import { apiGetBanner, apiPortScan, apiSavePortScan } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass, primaryBtnClass, secondaryBtnClass } from "../Config/formStyles";
@@ -155,9 +156,9 @@ function Ping(_props: any) {
       await Promise.all(bannerFetches).catch(() => { /* individual fetches already handle their own errors */ });
 
       if (wentOffline) {
-        setOfflineNote(`Gerät nicht erreichbar - Scan bei Port ${lastPort} abgebrochen`);
+        setOfflineNote(t("stoppedUnreachable", { port: lastPort }));
       } else if (scanError) {
-        setOfflineNote("Scan wegen eines Fehlers abgebrochen");
+        setOfflineNote(t("stoppedError"));
       }
 
       if (!scanError) {
@@ -181,19 +182,19 @@ function Ping(_props: any) {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>Port Scan</div>
+      <div class={cardHeaderClass}>{t("portScan")}</div>
       <div class={cardBodyClass}>
         <div class="flex items-center gap-2">
-          <input type="text" class={inputClass} placeholder="1"
+          <input type="text" class={inputClass} placeholder="1" aria-label={t("firstPort")}
             onInput={e => setBegin(e.target.value)}></input>
-          <input type="text" class={inputClass} placeholder="65535"
+          <input type="text" class={inputClass} placeholder="65535" aria-label={t("lastPort")}
             onInput={e => setEnd(e.target.value)}></input>
-          <button type="button" onClick={handleScan} class={primaryBtnClass + " whitespace-nowrap"}>Scan</button>
+          <button type="button" onClick={handleScan} class={primaryBtnClass + " whitespace-nowrap"}>{t("scan")}</button>
         </div>
         <Show when={curPort() != ""}>
           <div class="flex items-center justify-between mt-3 text-sm text-slate-500 dark:text-slate-400">
-            <button type="button" onClick={handleStop} class={secondaryBtnClass}>Stop/Continue</button>
-            <div>Scanning port: {curPort()}</div>
+            <button type="button" onClick={handleStop} class={secondaryBtnClass}>{t("stopContinue")}</button>
+            <div>{t("scanningPort", { port: curPort() })}</div>
           </div>
         </Show>
         <Show when={curPort() == "" && offlineNote()}>
@@ -203,7 +204,7 @@ function Ping(_props: any) {
         </Show>
         <Show when={curPort() == "" && (scannedAt() || saving())}>
           <div class="mt-3 text-xs text-slate-400 dark:text-slate-500 italic">
-            {saving() ? "Ergebnisse werden gespeichert…" : "Zuletzt gescannt: " + scannedAt()}
+            {saving() ? t("saving") : t("lastScan", { date: scannedAt() })}
           </div>
         </Show>
         <div class="flex flex-col gap-1.5 mt-3">
@@ -215,7 +216,7 @@ function Ping(_props: any) {
               <a
                 href={"http://" + _props.IP + ":" + port}
                 target="_blank"
-                title={serviceName ? `Port ${port} · ${serviceName}` : `Port ${port}`}
+                title={t("portTitle", { port }) + (serviceName ? " · " + serviceName : "")}
                 class="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-baseline gap-1.5"
               >
                 <span>{port}</span>
@@ -224,7 +225,7 @@ function Ping(_props: any) {
                 </Show>
               </a>
               <Show when={banner() === undefined}>
-                <div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 italic">Banner wird gelesen…</div>
+                <div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 italic">{t("readingBanner")}</div>
               </Show>
               <Show when={banner()}>
                 <div

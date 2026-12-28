@@ -63,7 +63,7 @@ arp_strs:
     - -glNx -I virbr0
 ```
 
-In der Weboberfläche trägst du einen Eintrag bei **Arp Strings** ein und klickst auf **Save**. Danach erscheint ein weiteres leeres Feld.
+In der Weboberfläche trägst du einen Eintrag bei **Eigene arp-scan-Aufrufe** ein und klickst auf **Speichern**. Danach erscheint ein weiteres leeres Feld.
 
 ## ARP_STRS_JOINED
 

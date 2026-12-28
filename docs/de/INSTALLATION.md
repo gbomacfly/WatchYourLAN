@@ -46,7 +46,7 @@ sudo apt install ./watchyourlan_*_linux_amd64.deb
 sudo systemctl enable --now watchyourlan
 ```
 
-Öffne danach `http://<dein-server>:8840/config` und trage unter **Scan settings** deine Schnittstelle ein.
+Öffne danach `http://<dein-server>:8840/config` und trage unter **Scan-Einstellungen** bei **Interfaces** deine Schnittstelle ein.
 
 Der systemd-Dienst speichert seine Daten in `/etc/watchyourlan/`.
 

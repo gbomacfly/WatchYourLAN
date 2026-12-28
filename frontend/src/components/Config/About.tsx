@@ -1,4 +1,5 @@
-import { createSignal, onMount } from "solid-js";
+import { createSignal, For, JSX, onMount } from "solid-js";
+import { docsUrl, rich, t } from "../../functions/i18n";
 import { apiGetVersion } from "../../functions/api"
 import { cardBodyClass, cardClass, cardHeaderClass } from "./formStyles"
 
@@ -13,30 +14,38 @@ function About() {
     setLink("https://github.com/gbomacfly/WatchYourLAN/releases/tag/"+v);
   });
 
-  const rows: [string, any][] = [
-    ["Swagger API docs", <a href="/swagger/index.html" target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">/swagger/index.html</a>],
-    ["Shoutrrr URL", <>provides notifications to Discord, Email, Gotify, Telegram and other services. <a href="https://shoutrrr.nickfedor.com/services/overview/" target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">Link to documentation</a></>],
-    ["Interfaces", "one or more, space separated"],
-    ["Timeout (seconds)", "time between scans"],
-    ["Args for arp-scan", <>pass your own arguments to <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">arp-scan</code>. Enable <b>debug</b> log level to see resulting command. (Example: <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">-r 1</code>). See <a href="https://github.com/gbomacfly/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md" target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">docs</a> for more</>],
-    ["Arp Strings", <>can setup scans for <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">vlans</code>, <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">docker0</code> and etcetera. See <a href="https://github.com/gbomacfly/WatchYourLAN/blob/main/docs/VLAN_ARP_SCAN.md" target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">docs</a> for more</>],
-    ["Trim History", "remove history after (hours)"],
-    ["PG Connect URL", <>address to connect to PostgreSQL DB. (Example: <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">postgres://username:password@192.168.0.1:5432/dbname?sslmode=disable</code>). Full list of URL parameters <a href="https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters" target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">here</a></>],
+  const Link = (props: { href: string, children: JSX.Element }) =>
+    <a href={props.href} target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">{props.children}</a>;
+  const code = (text: string) => () => <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">{text}</code>;
+  const docs = () => <Link href={docsUrl("VLAN_ARP_SCAN.html")}>{t("docsLink")}</Link>;
+
+  const rows = (): [string, JSX.Element][] => [
+    [t("aboutSwagger"), <Link href="/swagger/index.html">/swagger/index.html</Link>],
+    [t("shoutrrrUrl"), rich("aboutShoutrrr", { link: () => <Link href="https://shoutrrr.nickfedor.com/services/overview/">{t("aboutShoutrrrLink")}</Link> })],
+    [t("interfaces"), t("aboutInterfaces")],
+    [t("timeout"), t("aboutTimeout")],
+    [t("arpArgs"), rich("aboutArpArgs", { arpScan: code("arp-scan"), example: code("-r 1"), debug: code("debug"), docs })],
+    [t("arpStrings"), rich("aboutArpStrings", { vlans: code("vlans"), docker0: code("docker0"), docs })],
+    [t("trimHistory"), t("aboutTrim")],
+    [t("pgConnect"), rich("aboutPg", {
+      example: code("postgres://username:password@192.168.0.1:5432/dbname?sslmode=disable"),
+      link: () => <Link href="https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters">{t("aboutPgLink")}</Link>,
+    })],
   ];
 
   return (
     <div class={cardClass}>
       <div class={cardHeaderClass}>
-        About (<a href={link()} target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">{version()}</a>)
+        {t("about")} (<a href={link()} target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">{version()}</a>)
       </div>
       <div class={cardBodyClass}>
         <dl class="space-y-3 text-sm">
-          {rows.map(([term, desc]) => (
+          <For each={rows()}>{([term, desc]) => (
             <div>
               <dt class="font-semibold text-slate-700 dark:text-slate-200">{term}</dt>
               <dd class="text-slate-500 dark:text-slate-400 mt-0.5">{desc}</dd>
             </div>
-          ))}
+          )}</For>
         </dl>
       </div>
     </div>

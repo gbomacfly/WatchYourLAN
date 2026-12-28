@@ -26,6 +26,10 @@ against.
 - Interactive controls (toggle switches, buttons) carry `title` attributes
   and, where applicable, `role="switch"` / `aria-checked` so their state is
   programmatically exposed, not just conveyed by color.
+- Form fields, checkboxes and the online status on the device page have
+  names that screen readers can announce.
+- The web GUI is available in English and German, and the page's `lang`
+  attribute always matches the language shown.
 
 ## Known gaps
 

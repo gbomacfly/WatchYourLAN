@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { useNavigate } from "@solidjs/router";
@@ -47,25 +48,26 @@ function TableRow(_props: any) {
           <Show when={editNames()}>
             <input
               type="checkbox"
+              aria-label={t("selectDevice", { name: _props.host.Name || _props.host.IP })}
               checked={selectedIDs().includes(_props.host.ID)}
               onChange={e => handleCheck((e.target as HTMLInputElement).checked)}
               class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500 shrink-0"
             />
           </Show>
-          <span class={"w-2 h-2 rounded-full shrink-0 " + (online ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600")} title={online ? "Online" : "Offline"}></span>
+          <span class={"w-2 h-2 rounded-full shrink-0 " + (online ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600")} title={online ? t("online") : t("offline")}></span>
           <Show
             when={editNames()}
             fallback={
               <span
                 class="font-medium cursor-pointer hover:text-brand-600 dark:hover:text-brand-400"
-                title="Details / Bearbeiten"
+                title={t("openDetails")}
                 onClick={() => navigate("/host/" + _props.host.ID)}
               >
                 {name()}
               </span>
             }
           >
-            <input type="text" class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm w-full max-w-[12rem]" value={name()}
+            <input type="text" aria-label={t("nameOf", { name: _props.host.Name || _props.host.IP })} class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm w-full min-w-[7rem] max-w-[12rem]" value={name()}
               onInput={e => handleInput(e.target.value)}></input>
           </Show>
         </div>
@@ -75,7 +77,7 @@ function TableRow(_props: any) {
         <a href={"http://" + _props.host.IP} target="_blank" class="hover:text-brand-600 dark:hover:text-brand-400">{_props.host.IP}</a>
       </td>
       <td class="px-3.5 py-2 font-mono text-slate-400 hidden md:table-cell">{_props.host.Mac}</td>
-      <td class="px-3.5 py-2 text-slate-400 hidden lg:table-cell max-w-[16rem] truncate" title={_props.host.Hw}>{_props.host.Hw}</td>
+      <td class="px-3.5 py-2 text-slate-400 hidden lg:table-cell max-w-[13rem] truncate" title={_props.host.Hw}>{_props.host.Hw}</td>
       <td class="px-3.5 py-2 text-slate-400 hidden xl:table-cell">{_props.host.Date}</td>
       <td class="px-3.5 py-2">
         <button
@@ -83,7 +85,7 @@ function TableRow(_props: any) {
           role="switch"
           aria-checked={known}
           onClick={handleToggle}
-          title={known ? "Als bekannt markiert" : "Als unbekannt markiert"}
+          title={known ? t("markedKnown") : t("markedUnknown")}
           class={"relative inline-flex h-5 w-9 items-center rounded-full transition-colors " + (known ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700")}
         >
           <span class={"inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform " + (known ? "translate-x-[18px]" : "translate-x-1")}></span>
@@ -92,16 +94,16 @@ function TableRow(_props: any) {
       <td class="px-3.5 py-2">
         <Show
           when={online}
-          fallback={<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">Offline</span>}
+          fallback={<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">{t("offline")}</span>}
         >
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">Online</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">{t("online")}</span>
         </Show>
       </td>
       <td class="px-3.5 py-2 text-right">
         <Show
           when={!editNames()}
         >
-          <a href={"/host/" + _props.host.ID} title="Details" class="inline-flex w-7 h-7 rounded-lg items-center justify-center text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30">
+          <a href={"/host/" + _props.host.ID} title={t("details")} class="inline-flex w-7 h-7 rounded-lg items-center justify-center text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v.01M12 12v.01M12 18v.01"/></svg>
           </a>
         </Show>

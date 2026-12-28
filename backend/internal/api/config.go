@@ -18,6 +18,12 @@ func saveConfigHandler(c *gin.Context) {
 	conf.AppConfig.Port = c.PostForm("port")
 	conf.AppConfig.Theme = c.PostForm("theme")
 	conf.AppConfig.Color = c.PostForm("color")
+
+	// Only touch this when it was sent, so clients that don't know the field can't reset it
+	if language, ok := c.GetPostForm("language"); ok {
+		conf.AppConfig.Language = conf.ValidLanguage(language)
+	}
+
 	conf.AppConfig.NodePath = c.PostForm("node")
 	conf.AppConfig.ShoutURL = c.PostForm("shout")
 

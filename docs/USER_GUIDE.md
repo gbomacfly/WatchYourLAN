@@ -2,25 +2,23 @@
 title: User Guide
 ---
 
-Parts of the web GUI are in German. This guide gives the German labels where you need them.
-
 ## Host list
 
-The start page (**Übersicht**) lists all known devices. A green dot means the device answered the last scan.
+The start page (**Overview**) lists all known devices. A green dot means the device answered the last scan.
 
-- **Filter:** Click one of the tiles at the top (all, online, offline, known, unknown), use the filter menus, or pick a tag in the sidebar. **Zurücksetzen** clears the filter.
+- **Filter:** Click one of the tiles at the top (all, online, offline, known, unknown), use the filter menus, or pick a tag in the sidebar. **Reset** clears the filter.
 - **Known and unknown:** New devices start as unknown. Switch a device to known once you have recognized it.
 - **Details:** Click a name to open the device's page.
 
 ### Editing several devices
 
-Click **Bearbeiten** to rename devices directly in the list, or select several to:
+Click **Edit** to rename devices directly in the list, or select several to:
 
 - set tags, separated by commas. This replaces their existing tags, and an empty field removes them all.
 - delete them
 - run a port scan on all of them. Devices that are offline are skipped.
 
-Click **Fertig** when you are done.
+Click **Done** when you are done.
 
 > **Note:** A deleted device comes back as a new, unknown device if it is found again in a later scan.
 
@@ -45,7 +43,7 @@ Only scan devices that you are allowed to scan.
 
 ## History
 
-**Verlauf** shows when each device was online. Entries are kept for 48 hours by default. Change this with [`TRIM_HIST`](CONFIGURATION.md#scan-settings).
+**History** shows when each device was online. Entries are kept for 48 hours by default. Change this with [`TRIM_HIST`](CONFIGURATION.md#scan-settings).
 
 ![History page with online and offline times of each device](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png)
 
@@ -53,13 +51,19 @@ Only scan devices that you are allowed to scan.
 
 WatchYourLAN can tell you about new devices through [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/), which supports Telegram, Discord, email, Gotify, ntfy and many more.
 
-1. Open **Konfiguration** and enter your service's address in **Shoutrrr URL**.
+1. Open **Configuration** and enter your service's address in **Shoutrrr URL**.
 2. Click **Save**.
 3. Click **Test notification** to check it.
 
 ## Custom vendor names
 
-If the vendor of a device is missing or not helpful, for example for virtual machines or homemade hardware, set your own under **Konfiguration > Scan settings > Custom MAC vendors**. The [FAQ](FAQ.md#allow-custom-mac-vendor-overrides) explains how.
+If the vendor of a device is missing or not helpful, for example for virtual machines or homemade hardware, set your own under **Configuration > Scan settings > Custom MAC vendors**. The [FAQ](FAQ.md#allow-custom-mac-vendor-overrides) explains how.
+
+## Language
+
+The web GUI is available in English and German. By default it follows your browser. To choose a language yourself, open **Configuration**, set **Language** and click **Save**.
+
+The setting applies to everyone who uses this WatchYourLAN.
 
 ## Light and dark mode
 

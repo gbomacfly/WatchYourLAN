@@ -1,3 +1,4 @@
+import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { apiDelHost, apiEditHost, apiSetTags, apiWOL } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass } from "../Config/formStyles";
@@ -156,7 +157,8 @@ function TagsEditor(_props: any) {
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                title="Tag entfernen"
+                title={t("removeTag", { tag })}
+                aria-label={t("removeTag", { tag })}
                 class="w-3.5 h-3.5 flex items-center justify-center rounded-full leading-none hover:bg-brand-200 dark:hover:bg-brand-800"
               >
                 ×
@@ -165,7 +167,7 @@ function TagsEditor(_props: any) {
           )}
         </For>
         <Show when={hostTags().length === 0}>
-          <span class="text-xs text-slate-400 dark:text-slate-500 italic">Keine Tags</span>
+          <span class="text-xs text-slate-400 dark:text-slate-500 italic">{t("noTags")}</span>
         </Show>
       </div>
 
@@ -174,8 +176,9 @@ function TagsEditor(_props: any) {
           type="text"
           class={inputClass + " text-right w-32"}
           value={newTag()}
-          placeholder="Tag hinzufügen..."
-          title="Neuen Tag eingeben und Enter drücken"
+          placeholder={t("addTag")}
+          title={t("addTagTitle")}
+          aria-label={t("addTagTitle")}
           onInput={e => handleTagInput((e.target as HTMLInputElement).value)}
           onFocus={() => { if (newTag().trim() !== "") { setDropdownOpen(true); preselectFirst(); } }}
           onKeyDown={handleKeyDown}
@@ -191,7 +194,7 @@ function TagsEditor(_props: any) {
               setHighlightedIndex(-1);
             }
           }}
-          title="Vorhandene Tags auswählen"
+          title={t("chooseTag")}
           class="w-8 h-8 shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -201,7 +204,7 @@ function TagsEditor(_props: any) {
           <div ref={dropdownRef} class="absolute right-0 top-full mt-1 z-10 w-48 max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg py-1">
             <Show when={availableTags().length > 0} fallback={
               <div class="px-3 py-1.5 text-xs text-slate-400 dark:text-slate-500 italic">
-                {newTag().trim() !== "" ? "Keine passenden Tags" : "Keine weiteren Tags"}
+                {newTag().trim() !== "" ? t("noMatchingTags") : t("noMoreTags")}
               </div>
             }>
               <For each={availableTags()}>
@@ -268,51 +271,52 @@ function HostCard(_props: any) {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>Host</div>
+      <div class={cardHeaderClass}>{t("device")}</div>
       <div class={cardBodyClass}>
         <Row label="ID">{_props.host.ID}</Row>
-        <Row label="Name">
+        <Row label={t("name")}>
           <input
             type="text"
+            aria-label={t("name")}
             class={inputClass + " text-right"}
             value={_props.host.Name}
             onInput={e => handleInput(e.target.value)}
           ></input>
         </Row>
-        <Row label="DNS name">{_props.host.DNS}</Row>
-        <Row label="Iface">{_props.host.Iface}</Row>
-        <Row label="IP">
+        <Row label={t("dnsName")}>{_props.host.DNS}</Row>
+        <Row label={t("iface")}>{_props.host.Iface}</Row>
+        <Row label={t("ip")}>
           <a href={"http://" + _props.host.IP} target="_blank" class="font-mono text-brand-600 dark:text-brand-400 hover:underline">{_props.host.IP}</a>
         </Row>
-        <Row label="MAC">
+        <Row label={t("mac")}>
           <span class="font-mono">{_props.host.Mac}</span>
         </Row>
-        <Row label="Hardware">{_props.host.Hw}</Row>
-        <Row label="Date">{_props.host.Date}</Row>
-        <Row label="Tags">
+        <Row label={t("hardware")}>{_props.host.Hw}</Row>
+        <Row label={t("date")}>{_props.host.Date}</Row>
+        <Row label={t("tags")}>
           <TagsEditor host={_props.host}></TagsEditor>
         </Row>
-        <Row label="Known">
+        <Row label={t("known")}>
           <button
             type="button"
             role="switch"
             aria-checked={known()}
             onClick={handleToggle}
-            title={known() ? "Als bekannt markiert" : "Als unbekannt markiert"}
+            title={known() ? t("markedKnown") : t("markedUnknown")}
             class={"relative inline-flex h-5 w-9 items-center rounded-full transition-colors " + (known() ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700")}
           >
             <span class={"inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform " + (known() ? "translate-x-[18px]" : "translate-x-1")}></span>
           </button>
         </Row>
-        <Row label="Online">
+        <Row label={t("online")}>
           <div class="flex items-center justify-end gap-2.5">
-            <span class={"w-2 h-2 rounded-full shrink-0 " + (online() ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600")}></span>
+            <span role="img" aria-label={online() ? t("online") : t("offline")} title={online() ? t("online") : t("offline")} class={"w-2 h-2 rounded-full shrink-0 " + (online() ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600")}></span>
             <button
               type="button"
               onClick={handleWOL}
               class="px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-900/50 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 whitespace-nowrap"
             >
-              Wake-on-LAN
+              {t("wol")}
             </button>
           </div>
         </Row>
@@ -322,7 +326,7 @@ function HostCard(_props: any) {
             onClick={handleDel}
             class="px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
           >
-            Delete host
+            {t("deleteDevice")}
           </button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { t } from "../functions/i18n";
 import { setShow, show } from "../functions/exports";
 
 function HistShow(_props: any) {
@@ -13,8 +14,8 @@ function HistShow(_props: any) {
     <input
       class="px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-brand-500"
       onInput={e => handleSaveShow(e.target.value)}
-      placeholder="Anzahl Einträge"
-      title="Anzahl der anzuzeigenden Einträge"
+      placeholder={t("entries")}
+      title={t("entriesTitle")}
     ></input>
   )
 }

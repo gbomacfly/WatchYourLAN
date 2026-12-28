@@ -4,7 +4,7 @@ title: Configuration
 
 You can set options in three ways:
 
-- on the **Konfiguration** page of the web GUI
+- on the **Configuration** page of the web GUI
 - in the config file `config_v2.yaml`, with option names in lower case
 - as environment variables, with option names in upper case
 
@@ -13,15 +13,18 @@ Environment variables win: if one is set, it replaces changes made in the GUI af
 ![Scan settings on the configuration page](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-config.png)
 
 ## Basic config
+
 | Variable  | Description | Default |
 | --------  | ----------- | ------- |
 | `TZ` | Set your timezone for correct time | Europe/Berlin (in this fork's docker-compose.yml) |
 | `HOST` | Listen address | 0.0.0.0 |
 | `PORT` | Port for web GUI | 8840 |
 | `COLOR` | `light`, `dark` or `system` (follows the browser's OS-level preference) | system (in this fork's docker-compose.yml) |
+| `UI_LANGUAGE` | Language of the web GUI: `en`, `de` or `auto` (follows the browser, English if it uses another language) | auto |
 | `SHOUTRRR_URL` | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://nicholas-fedor.github.io/shoutrrr/) | |
 
 ## Scan settings
+
 | Variable  | Description | Default |
 | --------  | ----------- | ------- |
 | `IFACES` | Interfaces to scan. Could be one or more, separated by space. See [VLANs and arp-scan](VLAN_ARP_SCAN.md). | |
@@ -87,6 +90,7 @@ prometheus_enable: false
 shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
 timeout: 60
 trim_hist: 48
+ui_language: auto
 use_db: sqlite
 ```
 

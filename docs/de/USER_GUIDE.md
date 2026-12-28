@@ -8,7 +8,7 @@ lang: de
 Die Startseite (**Übersicht**) zeigt alle bekannten Geräte. Ein grüner Punkt heißt, dass das Gerät beim letzten Scan geantwortet hat.
 
 - **Filtern:** Klicke oben auf eine der Kacheln (Gesamt, Online, Offline, Bekannt, Unbekannt), nutze die Filtermenüs oder wähle links einen Tag. **Zurücksetzen** hebt den Filter auf.
-- **Bekannt und unbekannt:** Neue Geräte gelten als unbekannt. Schalte ein Gerät auf bekannt (Spalte **Known**), sobald du es zugeordnet hast.
+- **Bekannt und unbekannt:** Neue Geräte gelten als unbekannt. Schalte ein Gerät auf bekannt (Spalte **Bekannt**), sobald du es zugeordnet hast.
 - **Details:** Ein Klick auf den Namen öffnet die Geräteseite.
 
 ### Mehrere Geräte bearbeiten
@@ -29,14 +29,14 @@ Hier kannst du ein Gerät umbenennen, seine Tags bearbeiten, es als bekannt mark
 
 Mit den Tasten **←** und **→** wechselst du zum vorherigen oder nächsten Gerät.
 
-![Geräteseite mit Details, Portscan-Ergebnissen und Online-Verlauf](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png)
+![Geräteseite mit Details, Portscan-Ergebnissen und Online-Verlauf](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device-de.png)
 
 ## Portscan
 
-Gib auf der Geräteseite einen Portbereich ein und klicke auf **Scan**. Ohne Angabe werden alle 65535 TCP-Ports geprüft. Zu jedem offenen Port siehst du den üblichen Dienstnamen und, falls der Dienst einen sendet, seinen Begrüßungstext (Banner).
+Gib auf der Geräteseite einen Portbereich ein und klicke auf **Scannen**. Ohne Angabe werden alle 65535 TCP-Ports geprüft. Zu jedem offenen Port siehst du den üblichen Dienstnamen und, falls der Dienst einen sendet, seinen Begrüßungstext (Banner).
 
 - Dein Browser steuert den Scan. Lass die Seite offen, bis er fertig ist.
-- **Stop/Continue** hält einen Scan an und setzt ihn fort.
+- **Anhalten/Fortsetzen** hält einen Scan an und setzt ihn fort.
 - Die Ergebnisse werden gespeichert, wenn der Scan fertig ist. Ein neuer Scan ersetzt nur Ergebnisse in seinem eigenen Portbereich.
 - Antwortet das Gerät nicht mehr, endet der Scan vorzeitig.
 
@@ -46,19 +46,25 @@ Scanne nur Geräte, bei denen du das darfst.
 
 **Verlauf** zeigt, wann welches Gerät online war. Einträge werden standardmäßig 48 Stunden aufbewahrt. Das änderst du mit [`TRIM_HIST`](CONFIGURATION.md#scan-einstellungen).
 
-![Verlauf mit den Online- und Offline-Zeiten aller Geräte](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png)
+![Verlauf mit den Online- und Offline-Zeiten aller Geräte](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history-de.png)
 
 ## Benachrichtigungen
 
 WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/) melden. Damit gehen Telegram, Discord, E-Mail, Gotify, ntfy und viele andere Dienste.
 
-1. Öffne **Konfiguration** und trage die Adresse deines Dienstes bei **Shoutrrr URL** ein.
-2. Klicke auf **Save**.
-3. Prüfe mit **Test notification**, ob es klappt.
+1. Öffne **Konfiguration** und trage die Adresse deines Dienstes bei **Shoutrrr-URL** ein.
+2. Klicke auf **Speichern**.
+3. Prüfe mit **Testbenachrichtigung**, ob es klappt.
 
 ## Eigene Herstellernamen
 
-Fehlt der Hersteller eines Geräts oder sagt er nichts aus, zum Beispiel bei virtuellen Maschinen oder Selbstgebautem, kannst du unter **Konfiguration > Scan settings > Custom MAC vendors** einen eigenen festlegen. Wie das geht, steht in der [FAQ](FAQ.md#eigene-herstellernamen-festlegen).
+Fehlt der Hersteller eines Geräts oder sagt er nichts aus, zum Beispiel bei virtuellen Maschinen oder Selbstgebautem, kannst du unter **Konfiguration > Scan-Einstellungen > Eigene MAC-Hersteller** einen eigenen festlegen. Wie das geht, steht in der [FAQ](FAQ.md#eigene-herstellernamen-festlegen).
+
+## Sprache
+
+Die Weboberfläche gibt es auf Deutsch und Englisch. Normalerweise richtet sie sich nach deinem Browser. Willst du die Sprache selbst festlegen, öffne **Konfiguration**, wähle sie bei **Sprache** aus und klicke auf **Speichern**.
+
+Die Einstellung gilt für alle, die dieses WatchYourLAN benutzen.
 
 ## Heller und dunkler Modus
 

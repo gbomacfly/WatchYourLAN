@@ -2,11 +2,14 @@ import { lazy, onMount } from 'solid-js';
 import { Router, Route } from "@solidjs/router";
 import './App.css';
 import { runAtStart } from './functions/atstart';
+import { syncLanguage } from './functions/i18n';
 
 import Body from './pages/Body';
 import Sidebar from './components/Sidebar';
 
 function App() {
+
+  syncLanguage();
 
   onMount(() => {
     runAtStart();

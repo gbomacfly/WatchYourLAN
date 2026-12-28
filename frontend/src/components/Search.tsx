@@ -1,3 +1,4 @@
+import { t } from "../functions/i18n";
 import { searchFunc } from "../functions/search";
 
 function Search() {
@@ -13,8 +14,8 @@ function Search() {
       </svg>
       <input
         onInput={e => handleSearch(e.target.value)}
-        placeholder="Gerät, IP oder MAC suchen…"
-        title="Suchen"
+        placeholder={t("searchPlaceholder")}
+        aria-label={t("search")}
         class="w-full pl-9 pr-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
       ></input>
     </div>
