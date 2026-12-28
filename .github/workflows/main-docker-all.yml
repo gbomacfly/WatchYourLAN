@@ -1,4 +1,4 @@
-name: Build and Push to GHCR
+name: Build and Push to GHCR and Docker Hub
 
 on:
   push:
@@ -15,6 +15,7 @@ on:
 env:
   IMAGE_NAME: watchyourlan
   REGISTRY: ghcr.io
+  DOCKERHUB_IMAGE: gbomacfly/watchyourlan
 
 jobs:
   build:
@@ -35,10 +36,12 @@ jobs:
 
       - name: Resolve image tags
         run: |
-          TAGS="${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ env.VERSION }}"
+          TAGS="${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ env.VERSION }}
+          docker.io/${{ env.DOCKERHUB_IMAGE }}:${{ env.VERSION }}"
           if [ "${{ github.ref_type }}" = "branch" ]; then
             TAGS="$TAGS
-          ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:latest"
+          ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:latest
+          docker.io/${{ env.DOCKERHUB_IMAGE }}:latest"
           fi
           echo "IMAGE_TAGS<<EOF" >> "$GITHUB_ENV"
           echo "$TAGS" >> "$GITHUB_ENV"
@@ -57,6 +60,12 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push
         uses: docker/build-push-action@v6

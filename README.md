@@ -8,7 +8,7 @@
 > [!NOTE]
 > **This is a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN)**, created because the original project has seen very little activity lately. All credit for the original design and the vast majority of the codebase goes to [aceberg](https://github.com/aceberg) — this fork builds on that work rather than replacing it.
 >
-> Changes here so far: a Tailwind-based UI redesign (dark/light/system mode), multi-tag support for hosts, an auto-updating MAC vendor database for `arp-scan`, a few scan/data bugfixes, and a Docker/Compose setup built around this fork's own image on `ghcr.io`. See [CHANGELOG.md](CHANGELOG.md) for the full list.
+> Changes here so far: a Tailwind-based UI redesign (dark/light/system mode), multi-tag support for hosts, an auto-updating MAC vendor database for `arp-scan`, a few scan/data bugfixes, and a Docker/Compose setup built around this fork's own image, published to both `ghcr.io` and Docker Hub. See [CHANGELOG.md](CHANGELOG.md) for the full list.
 >
 > Please consider supporting the original author too: [aceberg#donate](https://github.com/aceberg#donate).
 
@@ -36,6 +36,8 @@ docker run --name watchyourlan \
 	-v $DOCKERDATAPATH/watchyourlan:/data/WatchYourLAN \
     ghcr.io/gbomacfly/watchyourlan
 ```
+The same image is also published to Docker Hub as `gbomacfly/watchyourlan` - swap the image name above if you prefer pulling from there.
+
 Web GUI should be at http://localhost:8840
 
 Or use the [docker-compose.yml](docker-compose.yml) in this repo together with `.env.example` (copy it to `.env` and fill in your values).
