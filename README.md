@@ -99,6 +99,7 @@ Configuration can be done through config file, GUI or environment variables. Var
 | TIMEOUT | Time between scans (seconds) | 120 |
 | ARP_ARGS | Arguments for `arp-scan`. Enable `debug` log level to see resulting command. (Example: `-r 1`). See [docs/VLAN_ARP_SCAN.md](docs/VLAN_ARP_SCAN.md). | |
 | ARP_STRS ARP_STRS_JOINED | See [docs/VLAN_ARP_SCAN.md](docs/VLAN_ARP_SCAN.md). | |
+| MAC_VENDORS | Your own vendor names for MAC prefixes, as `PREFIX=Name` separated by `;` or line breaks (Example: `BC:24:11=Proxmox VM;02:42=Docker`). See [FAQ.md](FAQ.md#allow-custom-mac-vendor-overrides). | |
 | LOG_LEVEL | Log level: `debug`, `info`, `warn` or `error` | info |
 | TRIM_HIST | Remove history after (hours) | 48 |
 | HIST_IN_DB | DEPRECATED since 2.1.3. Now History is always stored in DB. Use TRIM_HIST to reduce DB size |  |
@@ -148,6 +149,7 @@ influx_org: ""
 influx_skip_tls: false
 influx_token: ""
 log_level: info
+mac_vendors: BC:24:11=Proxmox VM;02:42=Docker
 pg_connect: ""
 port: "8840"
 prometheus_enable: false

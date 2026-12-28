@@ -4,9 +4,10 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
-## [Fork] - unreleased
-### Planned
-- Config-based MAC vendor overrides: let users map custom MAC prefixes to their own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...) - see upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
+## [Fork 2.12.0] - 2026-12-28
+### Added
+- Custom MAC vendor names: map MAC prefixes to your own names for hosts the OUI database can't identify (homemade hardware, Proxmox VMs, ...), on the Config page, with `mac_vendors` in the config file or with the `MAC_VENDORS` environment variable. See [FAQ.md](FAQ.md#allow-custom-mac-vendor-overrides) and upstream [#185](https://github.com/aceberg/WatchYourLAN/issues/185).
+- Issue forms and a pull request template.
 
 ## [Fork 2.11.3] - 2026-12-28
 ### Security

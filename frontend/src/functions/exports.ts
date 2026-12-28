@@ -38,6 +38,7 @@ export interface Conf {
 	Ifaces:	   string;
 	ArpArgs:   string;
 	ArpStrs:   string[];
+	MacVendors: string;
 	TrimHist:  number;
 	ShoutURL:  string;
 	UseDB:     string;
@@ -80,6 +81,7 @@ export const emptyConf:Conf = {
 	Ifaces:	 "",
 	ArpArgs: "",
 	ArpStrs: [],
+	MacVendors: "",
 	TrimHist: 48,
 	ShoutURL: "",
 	UseDB: "",

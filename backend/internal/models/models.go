@@ -122,10 +122,12 @@ type Conf struct {
 	Ifaces   string
 	ArpArgs  string
 	ArpStrs  []string
-	Timeout  int
-	TrimHist int
-	ShoutURL string
-	Version  string
+	// MacVendors - custom vendor names, "PREFIX=Name" per line (see internal/macvendor)
+	MacVendors string
+	Timeout    int
+	TrimHist   int
+	ShoutURL   string
+	Version    string
 	// PostgreSQL
 	UseDB     string
 	PGConnect string

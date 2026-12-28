@@ -8,6 +8,7 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/conf"
 	"github.com/gbomacfly/WatchYourLAN/internal/gdb"
 	"github.com/gbomacfly/WatchYourLAN/internal/influx"
+	"github.com/gbomacfly/WatchYourLAN/internal/macvendor"
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 	"github.com/gbomacfly/WatchYourLAN/internal/notify"
 	"github.com/gbomacfly/WatchYourLAN/internal/prometheus"
@@ -52,6 +53,8 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 		return
 	}
 
+	vendors := macvendor.Parse(conf.AppConfig.MacVendors)
+
 	for _, aHost := range allHosts {
 
 		fHost, exists := foundHostsMap[aHost.Mac]
@@ -87,6 +90,11 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 		} else {
 			aHost.Now = 0
 		}
+
+		// Custom names win over arp-scan's lookup, for offline hosts too
+		if name, ok := vendors.Lookup(aHost.Mac); ok {
+			aHost.Hw = name
+		}
 		gdb.Update("now", aHost)
 
 		aHost.ID = 0
@@ -102,6 +110,10 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 	}
 
 	for _, fHost := range foundHostsMap {
+
+		if name, ok := vendors.Lookup(fHost.Mac); ok {
+			fHost.Hw = name
+		}
 
 		fHost.Name, fHost.DNS = check.DNS(fHost)
 		notify.Unknown(fHost) // Log and Shoutrrr

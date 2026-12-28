@@ -27,6 +27,7 @@ func Write(config models.Conf) {
 	viper.Set("ARP_STRS", config.ArpStrs)
 	viper.Set("ARP_STRS_JOINED", "") // Can be set only with ENV
 	viper.Set("IFACES", config.Ifaces)
+	viper.Set("MAC_VENDORS", config.MacVendors)
 	viper.Set("TIMEOUT", config.Timeout)
 	viper.Set("TRIM_HIST", config.TrimHist)
 	viper.Set("SHOUTRRR_URL", config.ShoutURL)

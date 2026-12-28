@@ -32,6 +32,11 @@ function Scan() {
             </div>
           </div>
           <div>
+            <label class={labelClass} for="macvendors">Custom MAC vendors</label>
+            <textarea id="macvendors" name="macvendors" class={inputClass} rows="3" spellcheck={false} aria-describedby="macvendors-help" placeholder="BC:24:11=Proxmox VM">{appConfig().MacVendors}</textarea>
+            <p id="macvendors-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">One <code>PREFIX=Name</code> per line. The longest matching prefix wins.</p>
+          </div>
+          <div>
             <label class={labelClass}>Log level</label>
             <select name="log" class={selectClass}>
             <For each={["debug","info","warn","error"]}>{level =>

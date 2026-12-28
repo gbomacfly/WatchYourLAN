@@ -19,6 +19,21 @@ Once a fresher database is in place, updated vendor names show up on the **next 
 ## Allow custom MAC vendor overrides
 Issues [#169](https://github.com/aceberg/WatchYourLAN/issues/169), [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
 
+Since `2.12.0` you can give MAC prefixes your own vendor names under **Config > Scan settings > Custom MAC vendors**, one per line:
+```
+BC:24:11=Proxmox VM
+02:42=Docker
+AA:BB:CC:DD:EE:FF=ESP32 in the garage
+```
+- A prefix is 2 to 12 hex digits, with or without `:`, `-` or `.`, in upper or lower case. If several match, the longest one wins.
+- Your names replace the detected vendor of all matching hosts on the next scan, including hosts that are offline. Existing history entries keep their old name.
+- If you remove an entry, a host gets its detected vendor back the next time it is seen online.
+- Invalid entries are skipped, with a warning in the log. Lines starting with `#` are ignored.
+
+You can also set this as `mac_vendors` in `config_v2.yaml` or as the `MAC_VENDORS` environment variable, with entries separated by `;`. If the environment variable is set, it replaces changes made in the GUI after a restart.
+
+### Using arp-scan's own file instead
+
 WatchYourLAN is using `arp-scan`, so most of its options are available to WYL users.
 
 1. Prepare a [mac-vendor.txt](https://manpages.debian.org/testing/arp-scan/mac-vendor.5.en.html) file with additional MACs and put it in a mounted WYL directory.

@@ -614,6 +614,10 @@ const docTemplate = `{
                 "logLevel": {
                     "type": "string"
                 },
+                "macVendors": {
+                    "description": "MacVendors - custom vendor names, \"PREFIX=Name\" per line (see internal/macvendor)",
+                    "type": "string"
+                },
                 "nodePath": {
                     "type": "string"
                 },
