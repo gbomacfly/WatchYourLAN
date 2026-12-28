@@ -60,10 +60,12 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 <details>
   <summary>Expand</summary>
 
-Upstream publishes binary packages (`.deb`, `.rpm`, `.apk`, `.tar.gz`) with each [release](https://github.com/aceberg/WatchYourLAN/releases/latest). This fork currently only ships Docker images via `ghcr.io/gbomacfly/watchyourlan` - the binary-release workflow exists in this repo but hasn't been exercised yet, so treat native packages from this fork as untested for now.
+This fork publishes its own binary packages (`.deb`, `.rpm`, `.apk`, `.tar.gz`) via [GoReleaser](https://goreleaser.com/) on every tagged release - see the [Releases page](https://github.com/gbomacfly/WatchYourLAN/releases/latest). Verified working as of `v2.11.1`.
 
-Supported architectures: `amd64`, `i386`, `arm_v5`, `arm_v6`, `arm_v7`, `arm64`.
+Supported architectures: `386`, `amd64`, `arm` (`v5`/`v6`/`v7`), `arm64`.
 Dependencies: `arp-scan`, `tzdata`.
+
+The `.deb`/`.rpm` packages also install a systemd service; see [backend/configs/install.sh](backend/configs/install.sh) if you're installing from the `.tar.gz` archive manually.
 
 </details>
 
