@@ -14,3 +14,6 @@ _to_delete/
 .smbdelete*
 .DS_Store
 
+
+# Claude desktop app sometimes saves delivered files here by default
+Claude outputs/
