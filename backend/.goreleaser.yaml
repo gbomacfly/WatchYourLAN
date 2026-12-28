@@ -65,3 +65,23 @@ archives:
 
 checksum:
   name_template: "checksums.txt"
+
+brews:
+  - name: watchyourlan
+    repository:
+      owner: gbomacfly
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/gbomacfly/WatchYourLAN"
+    description: "Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN"
+    license: "MIT"
+    dependencies:
+      - name: arp-scan
+    install: |
+      bin.install "watchyourlan"
+    service: |
+      run [bin/"watchyourlan"]
+      keep_alive true
+      log_path var/"log/watchyourlan.log"
+      error_log_path var/"log/watchyourlan.log"
