@@ -22,12 +22,12 @@ nfpms:
     formats:
     - deb
     - rpm
-    maintainer: aceberg <aceberg_a@proton.me>
-    description: Lightweight network IP scanner with web GUI 
-    homepage: https://github.com/aceberg/watchyourlan
+    maintainer: gbomacfly <1981547+gbomacfly@users.noreply.github.com>
+    description: Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN
+    homepage: https://github.com/gbomacfly/WatchYourLAN
     license: MIT
     section: utils
-    dependencies: # Don't forget to edit!
+    dependencies:
     - arp-scan
     - tzdata
     contents:
@@ -39,12 +39,12 @@ nfpms:
   - id: alpine
     formats:
     - apk
-    maintainer: aceberg <aceberg_a@proton.me>
-    description: Lightweight network IP scanner with web GUI 
-    homepage: https://github.com/aceberg/watchyourlan
+    maintainer: gbomacfly <1981547+gbomacfly@users.noreply.github.com>
+    description: Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN
+    homepage: https://github.com/gbomacfly/WatchYourLAN
     license: MIT
     section: utils
-    dependencies: # Don't forget to edit!
+    dependencies:
     - arp-scan
     - tzdata
     contents:
