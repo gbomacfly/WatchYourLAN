@@ -44,7 +44,7 @@ Scanne nur Geräte, bei denen du das darfst.
 
 ## Verlauf
 
-**Verlauf** zeigt, wann welches Gerät online war. Einträge werden standardmäßig 48 Stunden aufbewahrt. Das änderst du mit [`TRIM_HIST`](CONFIGURATION.md#scan-einstellungen).
+**Verlauf** zeigt, wann welches Gerät online war. Jedes Kästchen ist ein Scan, der neueste steht vorn: gefüllt heißt online, leer heißt offline. Einträge werden standardmäßig 48 Stunden aufbewahrt. Das änderst du mit [`TRIM_HIST`](CONFIGURATION.md#scan-einstellungen).
 
 ![Verlauf mit den Online- und Offline-Zeiten aller Geräte](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history-de.png)
 

@@ -7,7 +7,7 @@ function Prometheus() {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>{t("prometheusConfig")}</div>
+      <h2 class={cardHeaderClass}>{t("prometheusConfig")}</h2>
       <div class={cardBodyClass}>
         <form action={apiPath + '/api/config_prometheus/'} method="post" class="space-y-4">
           <label class="flex items-center gap-2">

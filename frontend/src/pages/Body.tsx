@@ -28,7 +28,7 @@ function Body() {
   const tiles = () => [
     { label: t("total"), value: stats().total, color: "text-slate-800 dark:text-slate-100", field: "ID" as const, filterValue: 0 },
     { label: t("online"), value: stats().online, color: "text-emerald-600 dark:text-emerald-400", field: "Now" as const, filterValue: 1 },
-    { label: t("offline"), value: stats().offline, color: "text-slate-400 dark:text-slate-500", field: "Now" as const, filterValue: 0 },
+    { label: t("offline"), value: stats().offline, color: "text-slate-500 dark:text-slate-400", field: "Now" as const, filterValue: 0 },
     { label: t("known"), value: stats().known, color: "text-brand-600 dark:text-brand-400", field: "Known" as const, filterValue: 1 },
     { label: t("unknown"), value: stats().unknown, color: "text-amber-600 dark:text-amber-400", field: "Known" as const, filterValue: 0 },
   ];
@@ -42,7 +42,8 @@ function Body() {
   };
 
   return (
-    <div class="flex flex-col gap-6">
+    <div class="relative flex flex-col gap-6">
+      <h1 class="sr-only">{t("overview")}</h1>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
         <For each={tiles()}>{(tile) =>
           <button
@@ -57,7 +58,7 @@ function Body() {
             }
           >
             <div class={"text-2xl font-semibold tabular-nums " + tile.color}>{tile.value}</div>
-            <div class="text-xs font-medium text-slate-400 dark:text-slate-500 mt-0.5">{tile.label}</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">{tile.label}</div>
           </button>
         }</For>
       </div>

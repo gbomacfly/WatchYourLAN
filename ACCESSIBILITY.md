@@ -1,11 +1,9 @@
 # Accessibility
 
-This fork cares about making the web UI usable without a mouse and
-comfortable to look at, but it has **not** been through a formal
-accessibility audit (no automated WCAG scan, no screen-reader testing). This
-document describes what's actually been done and what's known to be
-missing, rather than claiming a compliance level it hasn't been verified
-against.
+This fork cares about making the web UI usable for everyone. It is checked
+with an automated tool, but it has **not** been through a formal audit and
+has not been tested with a screen reader yet. This document describes what
+has been done and what is known to be missing.
 
 ## What's implemented
 
@@ -30,19 +28,26 @@ against.
   names that screen readers can announce.
 - The web GUI is available in English and German, and the page's `lang`
   attribute always matches the language shown.
+- Text has a contrast of at least 4.5:1 (3:1 for large text) in the light and
+  the dark theme, as measured by axe-core.
+- A "Skip to content" link is the first element that `Tab` reaches.
+- Pages have headings, and links inside sentences are underlined.
+- The history shows offline times as empty boxes, not only in another color,
+  and has a text summary for screen readers.
+- The tag field announces its suggestions and the highlighted entry
+  (combobox pattern).
+
+As of 2.13.1, axe-core 4 reports no WCAG 2.2 A/AA or best-practice violations
+on any page, in both themes, at desktop and phone width. Automated tools only
+find part of all possible problems.
 
 ## Known gaps
 
-- Color contrast has not been formally checked against WCAG AA/AAA
-  thresholds in either theme.
-- No screen-reader testing (VoiceOver/NVDA/JAWS) has been done; some custom
-  controls (the tag dropdown in particular) may not announce state changes
-  the way a native `<select>` would.
-- Some icon-only buttons rely on `title` (hover tooltip) rather than visible
-  text or `aria-label` - helpful for sighted mouse users, not reliably
-  exposed to every assistive technology.
-- No "skip to content" link or documented focus-order review has been done
-  for the main host list page.
+- No screen-reader testing (VoiceOver/NVDA/JAWS) has been done.
+- The sidebar has a fixed width, which leaves little room for the content on
+  phones and at high zoom levels.
+- The host table does not announce which column it is sorted by.
+- The progress of a running port scan is not announced, only its result.
 
 ## Reporting an accessibility issue
 

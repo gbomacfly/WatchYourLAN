@@ -167,13 +167,18 @@ function TagsEditor(_props: any) {
           )}
         </For>
         <Show when={hostTags().length === 0}>
-          <span class="text-xs text-slate-400 dark:text-slate-500 italic">{t("noTags")}</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 italic">{t("noTags")}</span>
         </Show>
       </div>
 
       <div class="relative flex items-center gap-1.5" ref={containerRef}>
         <input
           type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={dropdownOpen()}
+          aria-controls="tag-options"
+          aria-activedescendant={dropdownOpen() && highlightedIndex() >= 0 ? "tag-option-" + highlightedIndex() : undefined}
           class={inputClass + " text-right w-32"}
           value={newTag()}
           placeholder={t("addTag")}
@@ -195,15 +200,16 @@ function TagsEditor(_props: any) {
             }
           }}
           title={t("chooseTag")}
+          aria-expanded={dropdownOpen()}
           class="w-8 h-8 shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </button>
 
         <Show when={dropdownOpen()}>
-          <div ref={dropdownRef} class="absolute right-0 top-full mt-1 z-10 w-48 max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg py-1">
+          <div ref={dropdownRef} id="tag-options" role="listbox" aria-label={t("chooseTag")} class="absolute right-0 top-full mt-1 z-10 w-48 max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg py-1">
             <Show when={availableTags().length > 0} fallback={
-              <div class="px-3 py-1.5 text-xs text-slate-400 dark:text-slate-500 italic">
+              <div role="option" aria-disabled="true" aria-selected="false" class="px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 italic">
                 {newTag().trim() !== "" ? t("noMatchingTags") : t("noMoreTags")}
               </div>
             }>
@@ -211,6 +217,10 @@ function TagsEditor(_props: any) {
                 {(tag, index) => (
                   <button
                     type="button"
+                    role="option"
+                    id={"tag-option-" + index()}
+                    aria-selected={highlightedIndex() === index()}
+                    tabIndex={-1}
                     data-idx={index()}
                     onClick={() => { addTag(tag); setNewTag(""); setDropdownOpen(false); setHighlightedIndex(-1); }}
                     onMouseEnter={() => setHighlightedIndex(index())}
@@ -271,7 +281,7 @@ function HostCard(_props: any) {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>{t("device")}</div>
+      <h2 class={cardHeaderClass}>{t("device")}</h2>
       <div class={cardBodyClass}>
         <Row label="ID">{_props.host.ID}</Row>
         <Row label={t("name")}>
@@ -314,7 +324,7 @@ function HostCard(_props: any) {
             <button
               type="button"
               onClick={handleWOL}
-              class="px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-900/50 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 whitespace-nowrap"
+              class="px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-900/50 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 whitespace-nowrap"
             >
               {t("wol")}
             </button>

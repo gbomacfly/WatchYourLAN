@@ -11,12 +11,12 @@ function About() {
   onMount(async () => {
     const v = await apiGetVersion();
     setVersion(v);
-    setLink("https://github.com/gbomacfly/WatchYourLAN/releases/tag/"+v);
+    setLink("https://github.com/gbomacfly/WatchYourLAN/releases/tag/v"+v);
   });
 
   const Link = (props: { href: string, children: JSX.Element }) =>
-    <a href={props.href} target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">{props.children}</a>;
-  const code = (text: string) => () => <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">{text}</code>;
+    <a href={props.href} target="_blank" class="text-brand-600 dark:text-brand-400 underline hover:no-underline">{props.children}</a>;
+  const code = (text: string) => () => <code class="px-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">{text}</code>;
   const docs = () => <Link href={docsUrl("VLAN_ARP_SCAN.html")}>{t("docsLink")}</Link>;
 
   const rows = (): [string, JSX.Element][] => [
@@ -35,9 +35,9 @@ function About() {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>
-        {t("about")} (<a href={link()} target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">{version()}</a>)
-      </div>
+      <h2 class={cardHeaderClass}>
+        {t("about")} (<a href={link()} target="_blank" class="text-brand-600 dark:text-brand-400 underline hover:no-underline">{version()}</a>)
+      </h2>
       <div class={cardBodyClass}>
         <dl class="space-y-3 text-sm">
           <For each={rows()}>{([term, desc]) => (

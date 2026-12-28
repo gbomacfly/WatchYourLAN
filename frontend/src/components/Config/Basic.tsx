@@ -15,7 +15,7 @@ function Basic() {
 
   return (
     <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 font-semibold text-slate-700 dark:text-slate-200">{t("basicConfig")}</div>
+      <h2 class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 font-semibold text-slate-700 dark:text-slate-200">{t("basicConfig")}</h2>
       <div class="p-4">
         <form action={apiPath + '/api/config/'} method="post" class="space-y-4">
           <div>
@@ -46,7 +46,7 @@ function Basic() {
               </Show>
             }</For>
             </select>
-            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">{t("colorHint")}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">{t("colorHint")}</div>
           </div>
           <div>
             <label class={labelClass} for="shout">{t("shoutrrrUrl")}</label>

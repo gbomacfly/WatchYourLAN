@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.13.1] - 2026-12-28
+### Changed
+- Accessibility: higher text contrast in both themes, a "Skip to content" link, headings on every page, underlined links in texts, and names for controls that had none. The tag suggestions are now announced by screen readers.
+- History: offline times are shown as empty boxes instead of grey ones, so they can be told apart without seeing colors.
+- Devices without a name are shown as "(no name)" and can be opened from the host list and the history. Device names in the host list are now real links that work with the keyboard.
+### Fixed
+- The version link on the Config page led to a page that doesn't exist.
+
 ## [Fork 2.13.0] - 2026-12-28
 ### Added
 - The web GUI is now fully available in English and German instead of mixing both. It follows the browser language by default; set **Language** on the Config page, `ui_language` in the config file or the `UI_LANGUAGE` environment variable to choose one.

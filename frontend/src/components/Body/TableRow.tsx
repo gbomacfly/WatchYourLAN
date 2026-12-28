@@ -1,14 +1,11 @@
 import { t } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
-import { useNavigate } from "@solidjs/router";
 import { apiEditHost } from "../../functions/api";
 
 import { debounce } from "@solid-primitives/scheduled";
 
 function TableRow(_props: any) {
-
-  const navigate = useNavigate();
 
   const [name, setName] = createSignal(_props.host.Name);
 
@@ -42,7 +39,7 @@ function TableRow(_props: any) {
 
   return (
     <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-      <td class="px-3.5 py-2 text-xs text-slate-400 tabular-nums">{_props.index}.</td>
+      <td class="px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{_props.index}.</td>
       <td class="px-3.5 py-2 whitespace-nowrap">
         <div class="flex items-center gap-2.5">
           <Show when={editNames()}>
@@ -58,13 +55,13 @@ function TableRow(_props: any) {
           <Show
             when={editNames()}
             fallback={
-              <span
-                class="font-medium cursor-pointer hover:text-brand-600 dark:hover:text-brand-400"
+              <a
+                href={"/host/" + _props.host.ID}
+                class="font-medium hover:text-brand-600 dark:hover:text-brand-400"
                 title={t("openDetails")}
-                onClick={() => navigate("/host/" + _props.host.ID)}
               >
-                {name()}
-              </span>
+                {name() || t("noName")}
+              </a>
             }
           >
             <input type="text" aria-label={t("nameOf", { name: _props.host.Name || _props.host.IP })} class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm w-full min-w-[7rem] max-w-[12rem]" value={name()}
@@ -76,9 +73,9 @@ function TableRow(_props: any) {
       <td class="px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400">
         <a href={"http://" + _props.host.IP} target="_blank" class="hover:text-brand-600 dark:hover:text-brand-400">{_props.host.IP}</a>
       </td>
-      <td class="px-3.5 py-2 font-mono text-slate-400 hidden md:table-cell">{_props.host.Mac}</td>
-      <td class="px-3.5 py-2 text-slate-400 hidden lg:table-cell max-w-[13rem] truncate" title={_props.host.Hw}>{_props.host.Hw}</td>
-      <td class="px-3.5 py-2 text-slate-400 hidden xl:table-cell">{_props.host.Date}</td>
+      <td class="px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400 hidden md:table-cell">{_props.host.Mac}</td>
+      <td class="px-3.5 py-2 text-slate-500 dark:text-slate-400 hidden lg:table-cell max-w-[13rem] truncate" title={_props.host.Hw}>{_props.host.Hw}</td>
+      <td class="px-3.5 py-2 text-slate-500 dark:text-slate-400 hidden xl:table-cell">{_props.host.Date}</td>
       <td class="px-3.5 py-2">
         <button
           type="button"
@@ -94,7 +91,7 @@ function TableRow(_props: any) {
       <td class="px-3.5 py-2">
         <Show
           when={online}
-          fallback={<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">{t("offline")}</span>}
+          fallback={<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">{t("offline")}</span>}
         >
           <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">{t("online")}</span>
         </Show>
@@ -103,7 +100,7 @@ function TableRow(_props: any) {
         <Show
           when={!editNames()}
         >
-          <a href={"/host/" + _props.host.ID} title={t("details")} class="inline-flex w-7 h-7 rounded-lg items-center justify-center text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30">
+          <a href={"/host/" + _props.host.ID} title={t("details")} aria-label={t("detailsOf", { name: _props.host.Name || _props.host.IP })} class="inline-flex w-7 h-7 rounded-lg items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v.01M12 12v.01M12 18v.01"/></svg>
           </a>
         </Show>

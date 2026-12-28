@@ -28,18 +28,18 @@ function Filter() {
 
   return (
     <div class="flex flex-wrap items-center gap-2">
-      <select onChange={(event)=>{handleFilter("Iface", event)}} class={selectClass} title={t("filterIface")} value={selectValue()}>
+      <select onChange={(event)=>{handleFilter("Iface", event)}} class={selectClass} title={t("filterIface")} aria-label={t("filterIface")} value={selectValue()}>
         <option value="" selected disabled>{t("iface")}</option>
         <For each={ifaces()}>{(iface) =>
           <option value={iface}>{iface}</option>
         }</For>
       </select>
-      <select onChange={(event)=>{handleFilter("Known", event)}} class={selectClass} title={t("filterKnown")} value={selectValue()}>
+      <select onChange={(event)=>{handleFilter("Known", event)}} class={selectClass} title={t("filterKnown")} aria-label={t("filterKnown")} value={selectValue()}>
         <option value="" selected disabled>{t("known")}</option>
         <option value={1}>{t("known")}</option>
         <option value={0}>{t("unknown")}</option>
       </select>
-      <select onChange={(event)=>{handleFilter("Now", event)}} class={selectClass} title={t("filterOnline")} value={selectValue()}>
+      <select onChange={(event)=>{handleFilter("Now", event)}} class={selectClass} title={t("filterOnline")} aria-label={t("filterOnline")} value={selectValue()}>
         <option value="" selected disabled>{t("online")}</option>
         <option value={1}>{t("online")}</option>
         <option value={0}>{t("offline")}</option>

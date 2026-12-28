@@ -7,7 +7,7 @@ function Influx() {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>{t("influxConfig")}</div>
+      <h2 class={cardHeaderClass}>{t("influxConfig")}</h2>
       <div class={cardBodyClass}>
         <form action={apiPath + '/api/config_influx/'} method="post" class="space-y-4">
           <label class="flex items-center gap-2">

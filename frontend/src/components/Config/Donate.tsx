@@ -1,13 +1,13 @@
 import { rich, t } from "../../functions/i18n"
 import { cardBodyClass, cardClass, cardHeaderClass } from "./formStyles"
 
-const linkClass = "text-brand-600 dark:text-brand-400 hover:underline";
+const linkClass = "text-brand-600 dark:text-brand-400 underline hover:no-underline";
 
 function Donate() {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>{t("supportTitle")}</div>
+      <h2 class={cardHeaderClass}>{t("supportTitle")}</h2>
       <div class={cardBodyClass + " text-sm text-slate-600 dark:text-slate-300"}>
         <p>{rich("supportText", {
           aceberg: () => <a href="https://github.com/aceberg" target="_blank" class={linkClass}>aceberg</a>,

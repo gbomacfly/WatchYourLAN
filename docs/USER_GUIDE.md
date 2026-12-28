@@ -43,7 +43,7 @@ Only scan devices that you are allowed to scan.
 
 ## History
 
-**History** shows when each device was online. Entries are kept for 48 hours by default. Change this with [`TRIM_HIST`](CONFIGURATION.md#scan-settings).
+**History** shows when each device was online. Each box is one scan, with the newest first: filled means online, empty means offline. Entries are kept for 48 hours by default. Change this with [`TRIM_HIST`](CONFIGURATION.md#scan-settings).
 
 ![History page with online and offline times of each device](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png)
 

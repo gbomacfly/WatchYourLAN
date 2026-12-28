@@ -87,9 +87,10 @@ function HostPage() {
   });
 
   return (
-    <Show when={currentHost()} fallback={<div class="text-sm text-slate-400 dark:text-slate-500">{t("loading")}</div>}>
+    <Show when={currentHost()} fallback={<div class="text-sm text-slate-500 dark:text-slate-400">{t("loading")}</div>}>
       {(host) => (
-        <div class="flex flex-col gap-4">
+        <div class="relative flex flex-col gap-4">
+          <h1 class="sr-only">{host().Name || host().IP}</h1>
           <div class="flex items-center justify-between gap-3">
             <button
               type="button"
@@ -101,7 +102,7 @@ function HostPage() {
               ← {t("previous")}
             </button>
             <Show when={currentIndex(host().ID) >= 0}>
-              <div class="text-xs text-slate-400 dark:text-slate-500 whitespace-nowrap">
+              <div class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
                 {currentIndex(host().ID) + 1} / {allHosts.length}
               </div>
             </Show>

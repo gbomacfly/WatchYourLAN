@@ -8,7 +8,7 @@ function Scan() {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>{t("scanSettings")}</div>
+      <h2 class={cardHeaderClass}>{t("scanSettings")}</h2>
       <div class={cardBodyClass}>
         <form action={apiPath + '/api/config_settings/'} method="post" class="space-y-4">
           <div>
@@ -75,7 +75,7 @@ function Scan() {
           </div>
           <div class="flex items-center gap-3 pt-1">
             <button type="submit" class={primaryBtnClass}>{t("save")}</button>
-            <span class="text-xs text-slate-400 dark:text-slate-500">{t("rescanHint")}</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">{t("rescanHint")}</span>
           </div>
         </form>
       </div>

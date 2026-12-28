@@ -16,6 +16,7 @@ function HistShow(_props: any) {
       onInput={e => handleSaveShow(e.target.value)}
       placeholder={t("entries")}
       title={t("entriesTitle")}
+      aria-label={t("entriesTitle")}
     ></input>
   )
 }

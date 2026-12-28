@@ -3,6 +3,7 @@
 
 export const en = {
   // Navigation
+  skipToContent: "Skip to content",
   overview: "Overview",
   history: "History",
   config: "Configuration",
@@ -34,7 +35,10 @@ export const en = {
   resetFilter: "Reset filter",
   search: "Search",
   searchPlaceholder: "Search device, IP or MAC…",
+  rowNumber: "Number",
+  noName: "(no name)",
   details: "Details",
+  detailsOf: "Details of {name}",
   openDetails: "Open details",
   markedKnown: "Marked as known",
   markedUnknown: "Marked as unknown",
@@ -100,6 +104,7 @@ export const en = {
   entries: "Number of entries",
   entriesTitle: "Number of entries to show",
   historyEntry: "Date: {date}\nInterface: {iface}\nIP: {ip}\nKnown: {known}\nOnline: {online}",
+  historySummary: "Online in {online} of {total} entries",
   yes: "yes",
   no: "no",
 
@@ -159,6 +164,7 @@ export const en = {
 export type TextKey = keyof typeof en;
 
 export const de: Record<TextKey, string> = {
+  skipToContent: "Zum Inhalt springen",
   overview: "Übersicht",
   history: "Verlauf",
   config: "Konfiguration",
@@ -189,7 +195,10 @@ export const de: Record<TextKey, string> = {
   resetFilter: "Filter zurücksetzen",
   search: "Suchen",
   searchPlaceholder: "Gerät, IP oder MAC suchen…",
+  rowNumber: "Nummer",
+  noName: "(ohne Namen)",
   details: "Details",
+  detailsOf: "Details zu {name}",
   openDetails: "Details öffnen",
   markedKnown: "Als bekannt markiert",
   markedUnknown: "Als unbekannt markiert",
@@ -252,6 +261,7 @@ export const de: Record<TextKey, string> = {
   entries: "Anzahl Einträge",
   entriesTitle: "Anzahl der angezeigten Einträge",
   historyEntry: "Datum: {date}\nInterface: {iface}\nIP: {ip}\nBekannt: {known}\nOnline: {online}",
+  historySummary: "Online in {online} von {total} Einträgen",
   yes: "ja",
   no: "nein",
 

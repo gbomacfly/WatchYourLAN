@@ -286,7 +286,7 @@ function CardHead() {
         </Show>
       </div>
       <Show when={editNames() && scanning()}>
-        <div class="text-xs text-slate-400 dark:text-slate-500 italic sm:ml-auto">
+        <div class="text-xs text-slate-500 dark:text-slate-400 italic sm:ml-auto">
           {t("bulkRunning", { status: scanStatus() })}
         </div>
       </Show>

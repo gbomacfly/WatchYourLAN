@@ -21,7 +21,7 @@ function HistCard(_props: any) {
   return (
     <div class={cardClass}>
       <div class={cardHeaderClass + " flex items-center gap-3"}>
-        <span class="whitespace-nowrap">{t("historyFor")}</span>
+        <h2 class="whitespace-nowrap">{t("historyFor")}</h2>
         <input
           type="date"
           aria-label={t("historyDate")}
@@ -31,7 +31,7 @@ function HistCard(_props: any) {
         />
       </div>
       <div class={cardBodyClass}>
-        <Show when={_props.mac !== "" && today() !== ""} fallback={<span class="text-sm text-slate-400">{t("loading")}</span>}>
+        <Show when={_props.mac !== "" && today() !== ""} fallback={<span class="text-sm text-slate-500 dark:text-slate-400">{t("loading")}</span>}>
           <MacHistory mac={_props.mac} date={today()}></MacHistory>
         </Show>
       </div>

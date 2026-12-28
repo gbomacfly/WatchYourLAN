@@ -182,7 +182,7 @@ function Ping(_props: any) {
 
   return (
     <div class={cardClass}>
-      <div class={cardHeaderClass}>{t("portScan")}</div>
+      <h2 class={cardHeaderClass}>{t("portScan")}</h2>
       <div class={cardBodyClass}>
         <div class="flex items-center gap-2">
           <input type="text" class={inputClass} placeholder="1" aria-label={t("firstPort")}
@@ -197,16 +197,18 @@ function Ping(_props: any) {
             <div>{t("scanningPort", { port: curPort() })}</div>
           </div>
         </Show>
+        <div role="status">
         <Show when={curPort() == "" && offlineNote()}>
-          <div class="mt-3 text-xs text-amber-600 dark:text-amber-400 italic">
+          <div class="mt-3 text-xs text-amber-700 dark:text-amber-400 italic">
             {offlineNote()}
           </div>
         </Show>
         <Show when={curPort() == "" && (scannedAt() || saving())}>
-          <div class="mt-3 text-xs text-slate-400 dark:text-slate-500 italic">
+          <div class="mt-3 text-xs text-slate-500 dark:text-slate-400 italic">
             {saving() ? t("saving") : t("lastScan", { date: scannedAt() })}
           </div>
         </Show>
+        </div>
         <div class="flex flex-col gap-1.5 mt-3">
         <For each={foundPorts()}>{(port) => {
           const serviceName = getWellKnownPortName(port);
@@ -221,11 +223,11 @@ function Ping(_props: any) {
               >
                 <span>{port}</span>
                 <Show when={serviceName}>
-                  <span class="text-xs font-normal text-emerald-600/80 dark:text-emerald-400/70">{serviceName}</span>
+                  <span class="text-xs font-normal text-emerald-700 dark:text-emerald-400">{serviceName}</span>
                 </Show>
               </a>
               <Show when={banner() === undefined}>
-                <div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 italic">{t("readingBanner")}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 italic">{t("readingBanner")}</div>
               </Show>
               <Show when={banner()}>
                 <div
