@@ -71,8 +71,9 @@ does, via `tonistiigi/xx` + `golang:alpine`.
 2. Make your change, following the rules above.
 3. Open a pull request describing *what* changed and *why*. Link any
    related issue.
-4. The `Build and Push to GHCR` GitHub Action will build and (on `main`)
-   push a new image - PRs don't push images, just build-check.
+4. The `CI` GitHub Action runs `go vet`/`go test` for the backend and a
+   type-check/build for the frontend. Docker images are only built and
+   published from `main` and `v*` tags, not from PRs.
 
 ## Reporting bugs / requesting features
 
