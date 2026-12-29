@@ -58,6 +58,12 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 
 </details>
 
+## Home Assistant
+
+[![Add the repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN)
+
+WatchYourLAN is also available as an app (add-on) for Home Assistant OS, see the [instructions](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#home-assistant).
+
 ## Install on Linux
 
 <details>

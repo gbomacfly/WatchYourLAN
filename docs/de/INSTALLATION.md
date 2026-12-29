@@ -64,6 +64,17 @@ Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gi
 
 Das `.rpm`-Paket installiert denselben systemd-Dienst wie das `.deb`-Paket.
 
+## Home Assistant
+
+Mit Home Assistant OS kannst du WatchYourLAN als App betreiben (früher Add-on genannt):
+
+1. [Füge dieses Repository zu Home Assistant hinzu](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN). Oder öffne in den Einstellungen die Apps, klicke auf **App installieren**, wähle oben rechts im Menü **Repositories** und füge `https://github.com/gbomacfly/WatchYourLAN` hinzu.
+2. Installiere **WatchYourLAN** und starte es.
+3. Öffne **Einstellungen > System > Netzwerk** und merke dir den Namen deiner Netzwerkschnittstelle, zum Beispiel `end0` oder `enp1s0`.
+4. Öffne auf der Seite der App die Benutzeroberfläche und [trage den Namen ein](#schnittstelle-einstellen).
+
+Es läuft auf Geräten mit `amd64` und `aarch64`. Einstellungen und Datenbank sind Teil der Backups von Home Assistant.
+
 ## Proxmox VE
 
 WatchYourLAN läuft in einem kleinen LXC-Container, ganz ohne Docker:
@@ -135,9 +146,11 @@ default via 192.168.1.1 dev enp3s0 proto dhcp src 192.168.1.20 metric 100
 
 Bei mehreren Zeilen nimmst du die, deren Adresse zu deinem Heimnetz gehört. Namen wie `tun0` oder `wg0` gehören zu einem VPN und `docker0` zu Docker, die sind es also nicht.
 
+In Home Assistant steht der Name unter **Einstellungen > System > Netzwerk**.
+
 **2. Namen eintragen.**
 
-- **Linux-Paket oder Homebrew:** Öffne `http://<dein-server>:8840/config`, trage den Namen unter **Scan-Einstellungen > Interfaces** ein und klicke auf **Speichern**.
+- **Linux-Paket, Homebrew oder Home Assistant:** Öffne `http://<dein-server>:8840/config`, trage den Namen unter **Scan-Einstellungen > Interfaces** ein und klicke auf **Speichern**.
 - **Docker:** Setze ihn als `IFACES`, zum Beispiel in der `.env`, und führe `docker compose up -d` aus. Ist `IFACES` dort gesetzt, ersetzt es bei jedem Start den Wert aus der Weboberfläche.
 
 Mehrere Netze scannst du, indem du die Namen mit Leerzeichen trennst, zum Beispiel `enp3s0 wlp2s0`. Zu VLANs siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md).

@@ -44,6 +44,12 @@ Dasselbe Image liegt auf Docker Hub als `gbomacfly/watchyourlan`. Für Docker Co
 > [!WARNING]
 > WatchYourLAN hat keinen eigenen Login, und durch den Netzwerkmodus `host` ist sein Port direkt erreichbar. Schränke den Zugriff mit einer Firewall ein. Ein Beispiel mit vorgeschaltetem Login findest du in der [docker-compose-auth.yml](docker-compose-auth.yml).
 
+## Home Assistant
+
+[![Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN)
+
+WatchYourLAN gibt es auch als App (Add-on) für Home Assistant OS, siehe [Anleitung](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#home-assistant).
+
 ## Linux-Pakete
 
 Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (`v5`/`v6`/`v7`) und `arm64`. Sie werden automatisch gebaut. Klappt eines auf deinem System nicht, öffne bitte ein [Issue](https://github.com/gbomacfly/WatchYourLAN/issues).

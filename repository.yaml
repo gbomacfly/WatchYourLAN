@@ -1,0 +1,4 @@
+# Lets Home Assistant use this repository as an app repository. The app is in home-assistant/.
+name: "WatchYourLAN"
+url: "https://github.com/gbomacfly/WatchYourLAN"
+maintainer: "gbomacfly"

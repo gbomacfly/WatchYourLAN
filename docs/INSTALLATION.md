@@ -63,6 +63,17 @@ Every [release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) inclu
 
 The `.rpm` package installs the same systemd service as the `.deb` package.
 
+## Home Assistant
+
+With Home Assistant OS, you can run WatchYourLAN as an app (formerly called add-on):
+
+1. [Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN). Or open **Settings > Apps > Install app**, choose **Repositories** in the menu at the top right and add `https://github.com/gbomacfly/WatchYourLAN`.
+2. Install **WatchYourLAN** and start it.
+3. Open **Settings > System > Network** and note the name of your network interface, for example `end0` or `enp1s0`.
+4. Click **Open Web UI** on the page of the app and [enter the name](#set-the-interface).
+
+It runs on `amd64` and `aarch64` devices. The settings and database are part of the Home Assistant backups.
+
 ## Proxmox VE
 
 WatchYourLAN runs in a small LXC container, without Docker:
@@ -134,9 +145,11 @@ default via 192.168.1.1 dev enp3s0 proto dhcp src 192.168.1.20 metric 100
 
 If there are several lines, use the one whose address belongs to your home network. Names such as `tun0` or `wg0` belong to a VPN and `docker0` to Docker, so they are not the right ones.
 
+In Home Assistant, you find the name under **Settings > System > Network**.
+
 **2. Enter the name.**
 
-- **Linux package or Homebrew:** Open `http://<your-server>:8840/config`, enter the name under **Scan settings > Interfaces** and click **Save**.
+- **Linux package, Homebrew or Home Assistant:** Open `http://<your-server>:8840/config`, enter the name under **Scan settings > Interfaces** and click **Save**.
 - **Docker:** Set it as `IFACES`, for example in `.env`, and run `docker compose up -d`. If `IFACES` is set there, it replaces the value from the web GUI at every start.
 
 To scan several networks, separate the names with spaces, for example `enp3s0 wlp2s0`. For VLANs, see [VLANs and arp-scan](VLAN_ARP_SCAN.md).
