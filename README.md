@@ -64,6 +64,14 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 
 WatchYourLAN is also available as an app (add-on) for Home Assistant OS, see the [instructions](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#home-assistant).
 
+## Proxmox VE
+
+Creates a container with WatchYourLAN. Run it in the shell of the host, see the [instructions](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#proxmox-ve):
+
+```sh
+bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
+```
+
 ## Install on Linux
 
 <details>

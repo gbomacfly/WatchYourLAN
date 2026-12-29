@@ -77,7 +77,36 @@ It runs on `amd64` and `aarch64` devices. The settings and database are part of 
 
 ## Proxmox VE
 
-WatchYourLAN runs in a small LXC container, without Docker:
+A script creates a small Debian container (LXC) with WatchYourLAN, without Docker. In the web interface of Proxmox VE, select your node, open **Shell** and run:
+
+```sh
+bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
+```
+
+It is a good idea to [read the script](https://github.com/gbomacfly/WatchYourLAN/blob/main/scripts/proxmox-lxc.sh) first, because it runs as root on your host.
+
+**Default** creates an unprivileged container with 1 core, 512 MB memory and 4 GB disk that gets its address by DHCP. Choose **Advanced** to change the ID, host name, size, VLAN or address. If there are several storages or bridges, the script asks for them. Choose the bridge of the network you want to scan, because WatchYourLAN only sees devices in that network.
+
+At the end, WatchYourLAN is running, the interface is set, and the script shows the address of the web GUI.
+
+| Task | Command on the host |
+| ---- | ------------------- |
+| Update | `pct exec <ID> -- bash -c "apt update && apt upgrade -y"` |
+| Open a console | `pct enter <ID>` |
+| Show the log | `pct exec <ID> -- journalctl -u watchyourlan -n 30` |
+| Delete it with all data | `pct stop <ID>; pct destroy <ID>` |
+
+The root account of the container has no password, so use `pct enter` instead of the console in the web interface.
+
+### Without questions
+
+With `YES=1`, the script uses the default values. You can replace them with `CTID`, `CT_HOSTNAME`, `STORAGE`, `TEMPLATE_STORAGE`, `BRIDGE`, `VLAN`, `IP`, `GATEWAY`, `DISK`, `MEMORY` and `CORES`:
+
+```sh
+YES=1 BRIDGE=vmbr0 IP=192.168.1.50/24 GATEWAY=192.168.1.1 bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
+```
+
+### Without the script
 
 1. Create a container from a Debian template. Connect its network to the bridge of the network you want to scan, usually `vmbr0`. WatchYourLAN only sees devices in that network.
 2. Open the console of the container and run:

@@ -78,7 +78,36 @@ Es läuft auf Geräten mit `amd64` und `aarch64`. Einstellungen und Datenbank si
 
 ## Proxmox VE
 
-WatchYourLAN läuft in einem kleinen LXC-Container, ganz ohne Docker:
+Ein Skript erstellt einen kleinen Debian-Container (LXC) mit WatchYourLAN, ganz ohne Docker. Wähle in der Weboberfläche von Proxmox VE deinen Knoten, öffne die **Shell** und führe aus:
+
+```sh
+bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
+```
+
+[Lies das Skript](https://github.com/gbomacfly/WatchYourLAN/blob/main/scripts/proxmox-lxc.sh) am besten vorher durch, denn es läuft als root auf deinem Host. Seine Texte sind auf Englisch.
+
+**Default** erstellt einen unprivilegierten Container mit 1 Kern, 512 MB Arbeitsspeicher und 4 GB Speicherplatz, der seine Adresse per DHCP bekommt. Mit **Advanced** änderst du ID, Hostname, Größe, VLAN oder Adresse. Gibt es mehrere Speicher oder Bridges, fragt das Skript danach. Wähle die Bridge des Netzes, das gescannt werden soll, denn WatchYourLAN sieht nur Geräte in diesem Netz.
+
+Am Ende läuft WatchYourLAN, die Schnittstelle ist eingestellt, und das Skript zeigt die Adresse der Weboberfläche an.
+
+| Aufgabe | Befehl auf dem Host |
+| ------- | ------------------- |
+| Aktualisieren | `pct exec <ID> -- bash -c "apt update && apt upgrade -y"` |
+| Konsole öffnen | `pct enter <ID>` |
+| Log anzeigen | `pct exec <ID> -- journalctl -u watchyourlan -n 30` |
+| Mit allen Daten löschen | `pct stop <ID>; pct destroy <ID>` |
+
+Der root-Zugang des Containers hat kein Passwort. Nimm deshalb `pct enter` statt der Konsole in der Weboberfläche.
+
+### Ohne Rückfragen
+
+Mit `YES=1` nimmt das Skript die Standardwerte. Ändern kannst du sie mit `CTID`, `CT_HOSTNAME`, `STORAGE`, `TEMPLATE_STORAGE`, `BRIDGE`, `VLAN`, `IP`, `GATEWAY`, `DISK`, `MEMORY` und `CORES`:
+
+```sh
+YES=1 BRIDGE=vmbr0 IP=192.168.1.50/24 GATEWAY=192.168.1.1 bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
+```
+
+### Ohne das Skript
 
 1. Erstelle einen Container aus einer Debian-Vorlage. Verbinde sein Netzwerk mit der Bridge des Netzes, das gescannt werden soll, meist `vmbr0`. WatchYourLAN sieht nur Geräte in diesem Netz.
 2. Öffne die Konsole des Containers und führe aus:

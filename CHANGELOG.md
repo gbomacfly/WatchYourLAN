@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
 ## [Fork 2.17.0] - 2026-12-29
+### Added
+- A [script for Proxmox VE](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#proxmox-ve) that creates a container with WatchYourLAN.
 ### Changed
 - Home Assistant: WatchYourLAN can now only be opened inside Home Assistant, protected by its login. Port 8840 no longer answers other devices, unless you turn on the new option **Direct access without login**. Other installations are not affected.
 
