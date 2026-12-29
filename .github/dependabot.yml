@@ -6,13 +6,25 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "deps(backend)"
+    groups:
+      backend:
+        update-types: ["minor", "patch"]
 
+  # After merging a frontend update, run "make -f Makefile all" in frontend/ and commit
+  # backend/internal/web/public/assets/ - the app ships those prebuilt files.
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
       interval: "weekly"
     commit-message:
       prefix: "deps(frontend)"
+    groups:
+      frontend:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Major versions (solid-js 2, Tailwind 4, ...) need manual migration work
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -20,6 +32,9 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "deps(actions)"
+    groups:
+      actions:
+        patterns: ["*"]
 
   - package-ecosystem: "docker"
     directory: "/"
