@@ -4,7 +4,7 @@ import { allHosts, editNames, tags, selectedIDs, setEditNames, setSelectedIDs } 
 import Filter from "../Filter";
 import Search from "../Search";
 import { getHosts } from "../../functions/atstart";
-import { apiDelHost, apiGetBanner, apiPortScan, apiSavePortScan, apiSetTags } from "../../functions/api";
+import { apiDelHost, apiGetBanner, apiPortScan, apiSavePortScan, apiSetTags, basePath } from "../../functions/api";
 import { OFFLINE_STREAK, OFFLINE_TIMEOUT_MS } from "../../functions/portscan";
 
 function CardHead() {
@@ -37,7 +37,7 @@ function CardHead() {
       await apiDelHost(id);
     }
 
-    window.location.href = '/';
+    window.location.href = basePath + '/';
   };
 
   const parsedTags = () => tagsInput().split(',').map(t => t.trim()).filter(t => t !== "");

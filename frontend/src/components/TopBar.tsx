@@ -1,3 +1,4 @@
+import { basePath } from "../functions/api";
 import { menuOpen, setMenuOpen } from "../functions/menu";
 import { t } from "../functions/i18n";
 
@@ -17,8 +18,8 @@ function TopBar() {
       >
         <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <a href="/" class="flex items-center gap-2.5 no-underline">
-        <img src="/fs/public/favicon.png" class="w-7 h-7 rounded-lg" alt="" />
+      <a href={basePath + "/"} class="flex items-center gap-2.5 no-underline">
+        <img src={basePath + "/fs/public/favicon.png"} class="w-7 h-7 rounded-lg" alt="" />
         <span class="font-semibold tracking-tight text-slate-900 dark:text-white">WatchYourLAN</span>
       </a>
     </header>

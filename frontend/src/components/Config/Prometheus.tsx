@@ -1,5 +1,5 @@
 import { t } from "../../functions/i18n";
-import { apiPath } from "../../functions/api"
+import { apiPath, basePath } from "../../functions/api"
 import { appConfig } from "../../functions/exports"
 import { cardBodyClass, cardClass, cardHeaderClass, checkboxClass, labelClass, primaryBtnClass } from "./formStyles"
 
@@ -19,7 +19,7 @@ function Prometheus() {
           </label>
           <div class="flex items-center gap-3 pt-1">
             <button type="submit" class={primaryBtnClass}>{t("save")}</button>
-            <a href="/metrics" target="_blank" class="text-sm text-brand-600 dark:text-brand-400 hover:underline">/metrics</a>
+            <a href={basePath + "/metrics"} target="_blank" class="text-sm text-brand-600 dark:text-brand-400 hover:underline">/metrics</a>
           </div>
         </form>
       </div>

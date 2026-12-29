@@ -2,7 +2,7 @@ import { menuOpen, setMenuOpen } from "../functions/menu";
 import { t } from "../functions/i18n";
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { activeFilter, appConfig, tags, setAppConfig, setHistUpdOnFilter } from "../functions/exports";
-import { apiGetConfig, apiSetColor } from "../functions/api";
+import { apiGetConfig, apiSetColor, basePath } from "../functions/api";
 import { filterFunc } from "../functions/filter";
 
 type ColorMode = "light" | "dark" | "system";
@@ -72,8 +72,8 @@ function Sidebar() {
       class={(menuOpen() ? "translate-x-0" : "invisible -translate-x-full") + " fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] transition-all duration-200 motion-reduce:transition-none lg:visible lg:translate-x-0 lg:transition-none lg:sticky lg:top-0 lg:w-60 lg:h-screen shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col"}
     >
       <div class="h-14 lg:h-16 shrink-0 flex items-center justify-between gap-3 px-5 border-b border-slate-200 dark:border-slate-800">
-        <a href="/" class="flex items-center gap-3 no-underline">
-          <img src="/fs/public/favicon.png" class="w-8 h-8 rounded-lg" alt="" />
+        <a href={basePath + "/"} class="flex items-center gap-3 no-underline">
+          <img src={basePath + "/fs/public/favicon.png"} class="w-8 h-8 rounded-lg" alt="" />
           <span class="font-semibold tracking-tight text-slate-900 dark:text-white">WatchYourLAN</span>
         </a>
         <button
@@ -88,15 +88,15 @@ function Sidebar() {
       </div>
 
       <nav class="p-3 space-y-0.5 text-sm font-medium">
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline" href="/" title={t("overview")}>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline" href={basePath + "/"} title={t("overview")}>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           {t("overview")}
         </a>
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline" href="/history/" title={t("history")}>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline" href={basePath + "/history"} title={t("history")}>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           {t("history")}
         </a>
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline" href="/config/" title={t("config")}>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline" href={basePath + "/config"} title={t("config")}>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
           {t("config")}
         </a>
@@ -109,7 +109,7 @@ function Sidebar() {
         }>
           <div class="space-y-0.5">
             <a
-              href="/"
+              href={basePath + "/"}
               class={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm no-underline ${
                 activeFilter().field === "ID"
                   ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
@@ -127,7 +127,7 @@ function Sidebar() {
             <For each={tags()}>
               {(tag) => (
                 <a
-                  href="/"
+                  href={basePath + "/"}
                   class={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm no-underline truncate ${
                     activeFilter().field === "Tags" && activeFilter().value === tag
                       ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"

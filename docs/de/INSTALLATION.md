@@ -70,8 +70,9 @@ Mit Home Assistant OS kannst du WatchYourLAN als App betreiben (früher Add-on g
 
 1. [Füge dieses Repository zu Home Assistant hinzu](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN). Oder öffne in den Einstellungen die Apps, klicke auf **App installieren**, wähle oben rechts im Menü **Repositories** und füge `https://github.com/gbomacfly/WatchYourLAN` hinzu.
 2. Installiere **WatchYourLAN** und starte es.
-3. Öffne **Einstellungen > System > Netzwerk** und merke dir den Namen deiner Netzwerkschnittstelle, zum Beispiel `end0` oder `enp1s0`.
-4. Öffne auf der Seite der App die Benutzeroberfläche und [trage den Namen ein](#schnittstelle-einstellen).
+3. Öffne auf der Seite der App die Benutzeroberfläche und [wähle die Schnittstelle](#schnittstelle-einstellen). Dort kannst du WatchYourLAN auch in der Seitenleiste anzeigen lassen.
+
+In Home Assistant ist WatchYourLAN durch dessen Login geschützt. Port 8840 ist in deinem Netz weiterhin offen, ohne Login.
 
 Es läuft auf Geräten mit `amd64` und `aarch64`. Einstellungen und Datenbank sind Teil der Backups von Home Assistant.
 
@@ -130,9 +131,18 @@ Zum Scannen sind Root-Rechte nötig. Für macOS gibt es keine Builds.
 
 ## Schnittstelle einstellen
 
-WatchYourLAN braucht den Namen der Netzwerkschnittstelle, die es scannen soll. Ohne ihn erscheinen keine Geräte.
+WatchYourLAN muss wissen, welche Netzwerkschnittstelle es scannen soll. Ohne sie erscheinen keine Geräte.
 
-**1. Namen herausfinden.** Führe das auf dem Rechner aus, auf dem WatchYourLAN läuft. Bei Docker ist das der Host, nicht der Container:
+1. Öffne WatchYourLAN. Solange keine Schnittstelle eingestellt ist, zeigt die Übersicht die gefundenen mit ihren Adressen.
+2. Klicke auf die deines Heimnetzes. Die empfohlene ist meistens richtig.
+
+Die ersten Geräte erscheinen meist innerhalb einer Minute. Später änderst du die Schnittstelle in der Konfiguration unter **Scan-Einstellungen > Interfaces**. Mehrere Netze scannst du, indem du mehrere auswählst. Zu VLANs siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md).
+
+**Docker:** Du kannst die Schnittstelle auch als `IFACES` setzen, zum Beispiel in der `.env`. Sie ersetzt dann bei jedem Start die Auswahl aus der Weboberfläche.
+
+### Den Namen selbst herausfinden
+
+Führe das auf dem Rechner aus, auf dem WatchYourLAN läuft. Bei Docker ist das der Host, nicht der Container:
 
 ```sh
 ip route show default
@@ -146,23 +156,18 @@ default via 192.168.1.1 dev enp3s0 proto dhcp src 192.168.1.20 metric 100
 
 Bei mehreren Zeilen nimmst du die, deren Adresse zu deinem Heimnetz gehört. Namen wie `tun0` oder `wg0` gehören zu einem VPN und `docker0` zu Docker, die sind es also nicht.
 
-In Home Assistant steht der Name unter **Einstellungen > System > Netzwerk**.
+In Home Assistant steht der Name unter **Einstellungen > System > Netzwerk**. Die Terminal-App zeigt dagegen die Schnittstelle ihres eigenen Containers, meist `eth0`.
 
-**2. Namen eintragen.**
+### Es erscheinen keine Geräte
 
-- **Linux-Paket, Homebrew oder Home Assistant:** Öffne `http://<dein-server>:8840/config`, trage den Namen unter **Scan-Einstellungen > Interfaces** ein und klicke auf **Speichern**.
-- **Docker:** Setze ihn als `IFACES`, zum Beispiel in der `.env`, und führe `docker compose up -d` aus. Ist `IFACES` dort gesetzt, ersetzt es bei jedem Start den Wert aus der Weboberfläche.
-
-Mehrere Netze scannst du, indem du die Namen mit Leerzeichen trennst, zum Beispiel `enp3s0 wlp2s0`. Zu VLANs siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md).
-
-**3. Kurz warten.** Nach ein bis zwei Minuten erscheinen die ersten Geräte.
-
-Bleibt die Liste leer, prüfe den Namen auf Tippfehler und sieh ins Log:
+Im Log steht, warum ein Scan fehlgeschlagen ist, zum Beispiel weil es eine Schnittstelle nicht gibt:
 
 ```sh
 journalctl -u watchyourlan -n 30   # Linux-Paket
 docker logs --tail 30 watchyourlan # Docker
 ```
+
+In Home Assistant findest du das Protokoll auf der Seite der App.
 
 ## Aktualisieren
 
@@ -180,3 +185,5 @@ Unter Debian und Ubuntu mit der Paketquelle wird WatchYourLAN zusammen mit dem S
 Du kannst WatchYourLAN hinter ein Werkzeug wie Authelia oder den einfachen Login-Proxy [ForAuth](https://github.com/aceberg/ForAuth) stellen. [docker-compose-auth.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose-auth.yml) ist ein Beispiel mit ForAuth.
 
 > **Warnung:** WatchYourLAN läuft im `host`-Netzwerk. Sein eigener Port bleibt deshalb ohne Login erreichbar. Sperre ihn mit einer Firewall.
+
+Stellt dein Reverse Proxy WatchYourLAN unter einem Pfad wie `/lan` bereit, muss er den Pfad aus der Anfrage entfernen und im Header `X-Forwarded-Prefix` mitschicken.

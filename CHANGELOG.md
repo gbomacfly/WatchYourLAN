@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.16.0] - 2026-12-29
+### Added
+- Choose the network interface with one click: while there are no devices, the overview lists the interfaces it found with their addresses. The configuration lists them too.
+- If the configured interface does not exist on the device, the overview says so.
+- In Home Assistant, WatchYourLAN opens inside Home Assistant, protected by its login, and can be shown in the sidebar.
+- WatchYourLAN can run under a path behind a reverse proxy that sends `X-Forwarded-Prefix`.
+- API: `GET` and `POST /api/ifaces`.
+### Changed
+- The first devices show up in the overview by themselves within seconds after the scan, instead of up to a minute later.
+- If a scan fails, the log shows the message of `arp-scan` instead of only "exit status 1".
+
 ## [Fork 2.15.1] - 2026-12-29
 ### Added
 - A signed [APT package source](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#debian-and-ubuntu) for Debian and Ubuntu, so updates come with the normal system updates. Software centers such as KDE Discover also find WatchYourLAN there before it is installed.

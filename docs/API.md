@@ -129,6 +129,24 @@ Remove host with ID `id`.
 
 
 ```http
+GET /api/ifaces
+```
+
+Lists the network interfaces that can be scanned (`Found`) and configured ones that don't exist on this device (`Missing`).
+
+
+```http
+POST /api/ifaces
+```
+
+Sets the interfaces to scan and starts a scan. Separate several with spaces. Returns status 400 if one of them does not exist.
+
+```bash
+curl -d '{"Ifaces": "eth0"}' http://0.0.0.0:8840/api/ifaces
+```
+
+
+```http
 GET /api/notify_test
 ```
 

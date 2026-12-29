@@ -1,3 +1,4 @@
+import { basePath } from "../../functions/api";
 import { t } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
@@ -60,7 +61,7 @@ function TableRow(_props: any) {
             when={editNames()}
             fallback={
               <a
-                href={"/host/" + _props.host.ID}
+                href={basePath + "/host/" + _props.host.ID}
                 class="font-medium hover:text-brand-600 dark:hover:text-brand-400"
                 title={t("openDetails")}
               >
@@ -104,7 +105,7 @@ function TableRow(_props: any) {
         <Show
           when={!editNames()}
         >
-          <a href={"/host/" + _props.host.ID} title={t("details")} aria-label={t("detailsOf", { name: _props.host.Name || _props.host.IP })} class="inline-flex w-7 h-7 rounded-lg items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30">
+          <a href={basePath + "/host/" + _props.host.ID} title={t("details")} aria-label={t("detailsOf", { name: _props.host.Name || _props.host.IP })} class="inline-flex w-7 h-7 rounded-lg items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v.01M12 12v.01M12 18v.01"/></svg>
           </a>
         </Show>

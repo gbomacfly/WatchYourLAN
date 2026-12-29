@@ -69,8 +69,9 @@ With Home Assistant OS, you can run WatchYourLAN as an app (formerly called add-
 
 1. [Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN). Or open **Settings > Apps > Install app**, choose **Repositories** in the menu at the top right and add `https://github.com/gbomacfly/WatchYourLAN`.
 2. Install **WatchYourLAN** and start it.
-3. Open **Settings > System > Network** and note the name of your network interface, for example `end0` or `enp1s0`.
-4. Click **Open Web UI** on the page of the app and [enter the name](#set-the-interface).
+3. Click **Open Web UI** and [choose the interface](#set-the-interface). To have WatchYourLAN in the sidebar, turn on **Show in sidebar**.
+
+Inside Home Assistant, WatchYourLAN is protected by its login. Port 8840 is still open in your network, without a login.
 
 It runs on `amd64` and `aarch64` devices. The settings and database are part of the Home Assistant backups.
 
@@ -129,9 +130,18 @@ Scanning needs root rights. There are no macOS builds.
 
 ## Set the interface
 
-WatchYourLAN needs the name of the network interface to scan. Without it, no devices show up.
+WatchYourLAN needs to know which network interface to scan. Without it, no devices show up.
 
-**1. Find the name.** Run this on the computer running WatchYourLAN. With Docker, run it on the host, not in the container:
+1. Open WatchYourLAN. As long as no interface is set, the overview lists the ones it found, with their addresses.
+2. Click the one of your home network. The recommended one is usually right.
+
+The first devices usually show up within a minute. You can change the interface later in the configuration under **Scan settings > Interfaces**. To scan several networks, select more than one. For VLANs, see [VLANs and arp-scan](VLAN_ARP_SCAN.md).
+
+**Docker:** You can also set the interface as `IFACES`, for example in `.env`. It then replaces the choice from the web GUI at every start.
+
+### Finding the name yourself
+
+Run this on the computer running WatchYourLAN. With Docker, run it on the host, not in the container:
 
 ```sh
 ip route show default
@@ -145,23 +155,18 @@ default via 192.168.1.1 dev enp3s0 proto dhcp src 192.168.1.20 metric 100
 
 If there are several lines, use the one whose address belongs to your home network. Names such as `tun0` or `wg0` belong to a VPN and `docker0` to Docker, so they are not the right ones.
 
-In Home Assistant, you find the name under **Settings > System > Network**.
+In Home Assistant, you find the name under **Settings > System > Network**. The terminal app shows the interface of its own container instead, usually `eth0`.
 
-**2. Enter the name.**
+### No devices show up
 
-- **Linux package, Homebrew or Home Assistant:** Open `http://<your-server>:8840/config`, enter the name under **Scan settings > Interfaces** and click **Save**.
-- **Docker:** Set it as `IFACES`, for example in `.env`, and run `docker compose up -d`. If `IFACES` is set there, it replaces the value from the web GUI at every start.
-
-To scan several networks, separate the names with spaces, for example `enp3s0 wlp2s0`. For VLANs, see [VLANs and arp-scan](VLAN_ARP_SCAN.md).
-
-**3. Wait a moment.** The first devices show up after one to two minutes.
-
-If the list stays empty, check the name for typos and look at the log:
+The log says why a scan failed, for example because an interface does not exist:
 
 ```sh
 journalctl -u watchyourlan -n 30   # Linux package
 docker logs --tail 30 watchyourlan # Docker
 ```
+
+In Home Assistant, the log is on the page of the app.
 
 ## Updating
 
@@ -179,3 +184,5 @@ On Debian and Ubuntu with the package source, WatchYourLAN is updated together w
 You can put WatchYourLAN behind a tool such as Authelia, or the simple login proxy [ForAuth](https://github.com/aceberg/ForAuth). [docker-compose-auth.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose-auth.yml) is an example with ForAuth.
 
 > **Warning:** Because WatchYourLAN runs in the `host` network, its own port stays reachable without a login. Block it with a firewall.
+
+If your reverse proxy serves WatchYourLAN under a path such as `/lan`, it must remove the path from the request and send it in the header `X-Forwarded-Prefix`.

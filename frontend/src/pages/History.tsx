@@ -1,3 +1,4 @@
+import { basePath } from "../functions/api";
 import { t } from "../functions/i18n";
 import { For } from "solid-js"
 import Filter from "../components/Filter"
@@ -28,7 +29,7 @@ function History() {
               <td class="hidden sm:table-cell px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{index()+1}.</td>
               <td class="block sm:table-cell px-3.5 py-1 sm:py-2 whitespace-nowrap">
                 <div class="flex flex-col items-start leading-6">
-                  <a href={"/host/"+host.ID} class="font-medium hover:text-brand-600 dark:hover:text-brand-400">{host.Name || t("noName")}</a>
+                  <a href={basePath + "/host/"+host.ID} class="font-medium hover:text-brand-600 dark:hover:text-brand-400">{host.Name || t("noName")}</a>
                   <a href={"http://"+host.IP} target="_blank" class="font-mono text-xs leading-6 text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">{host.IP}</a>
                 </div>
               </td>

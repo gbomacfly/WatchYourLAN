@@ -1,6 +1,6 @@
 import { createSignal, For, JSX, onMount } from "solid-js";
 import { docsUrl, rich, t } from "../../functions/i18n";
-import { apiGetVersion } from "../../functions/api"
+import { apiGetVersion, basePath } from "../../functions/api"
 import { cardBodyClass, cardClass, cardHeaderClass } from "./formStyles"
 
 function About() {
@@ -20,7 +20,7 @@ function About() {
   const docs = () => <Link href={docsUrl("VLAN_ARP_SCAN.html")}>{t("docsLink")}</Link>;
 
   const rows = (): [string, JSX.Element][] => [
-    [t("aboutSwagger"), <Link href="/swagger/index.html">/swagger/index.html</Link>],
+    [t("aboutSwagger"), <Link href={basePath + "/swagger/index.html"}>/swagger/index.html</Link>],
     [t("shoutrrrUrl"), rich("aboutShoutrrr", { link: () => <Link href="https://shoutrrr.nickfedor.com/services/overview/">{t("aboutShoutrrrLink")}</Link> })],
     [t("interfaces"), t("aboutInterfaces")],
     [t("timeout"), t("aboutTimeout")],

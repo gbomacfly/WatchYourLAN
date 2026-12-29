@@ -7,10 +7,16 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/gbomacfly/WatchYourLAN/internal/basepath"
 	"github.com/gbomacfly/WatchYourLAN/internal/conf"
 	"github.com/gbomacfly/WatchYourLAN/internal/gdb"
 	"github.com/gbomacfly/WatchYourLAN/internal/routines"
 )
+
+// Not the Referer header, because Home Assistant tells browsers not to send it
+func backToConfig(c *gin.Context) {
+	c.Redirect(http.StatusFound, basepath.Of(c.Request)+"/config")
+}
 
 func saveConfigHandler(c *gin.Context) {
 
@@ -29,7 +35,7 @@ func saveConfigHandler(c *gin.Context) {
 
 	conf.Write(conf.AppConfig)
 
-	c.Redirect(http.StatusFound, c.Request.Referer())
+	backToConfig(c)
 }
 
 func setColorHandler(c *gin.Context) {
@@ -83,7 +89,7 @@ func saveSettingsHandler(c *gin.Context) {
 
 	routines.ScanRestart()
 
-	c.Redirect(http.StatusFound, c.Request.Referer())
+	backToConfig(c)
 }
 
 func saveInfluxHandler(c *gin.Context) {
@@ -100,7 +106,7 @@ func saveInfluxHandler(c *gin.Context) {
 
 	conf.Write(conf.AppConfig)
 
-	c.Redirect(http.StatusFound, c.Request.Referer())
+	backToConfig(c)
 }
 
 func savePrometheusHandler(c *gin.Context) {
@@ -110,5 +116,5 @@ func savePrometheusHandler(c *gin.Context) {
 
 	conf.Write(conf.AppConfig)
 
-	c.Redirect(http.StatusFound, c.Request.Referer())
+	backToConfig(c)
 }

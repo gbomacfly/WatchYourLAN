@@ -1,5 +1,34 @@
 basePath: /api/
 definitions:
+  api.ifacesRequest:
+    properties:
+      ifaces:
+        type: string
+    type: object
+  api.ifacesResponse:
+    properties:
+      found:
+        description: interfaces that can be scanned
+        items:
+          $ref: '#/definitions/netifaces.Iface'
+        type: array
+      missing:
+        description: configured, but not on this device
+        items:
+          type: string
+        type: array
+    type: object
+  netifaces.Iface:
+    properties:
+      address:
+        description: IPv4 address with prefix length, for example 192.168.1.20/24
+        type: string
+      default:
+        description: has the default route, so it's most likely the right one
+        type: boolean
+      name:
+        type: string
+    type: object
   api.hostChanges:
     properties:
       known:
@@ -416,6 +445,46 @@ paths:
       summary: Delete host
       tags:
       - hosts
+  /ifaces:
+    get:
+      description: Lists the network interfaces of this device that can be scanned, and configured ones that don't exist
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ifacesResponse'
+      summary: Get network interfaces
+      tags:
+      - system
+    post:
+      consumes:
+      - application/json
+      description: Saves the interfaces, separated by spaces, and starts a scan. All of them must exist.
+      parameters:
+      - description: Interfaces
+        in: body
+        name: ifaces
+        required: true
+        schema:
+          $ref: '#/definitions/api.ifacesRequest'
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ifacesResponse'
+        '400':
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Set the network interfaces to scan
+      tags:
+      - system
   /notify_test:
     get:
       description: Trigger a test notification to verify notification settings

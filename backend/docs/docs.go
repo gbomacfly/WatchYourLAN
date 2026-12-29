@@ -446,6 +446,67 @@ const docTemplate = `{
                 }
             }
         },
+        "/ifaces": {
+            "get": {
+                "description": "Lists the network interfaces of this device that can be scanned, and configured ones that don't exist",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "system"
+                ],
+                "summary": "Get network interfaces",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.ifacesResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Saves the interfaces, separated by spaces, and starts a scan. All of them must exist.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "system"
+                ],
+                "summary": "Set the network interfaces to scan",
+                "parameters": [
+                    {
+                        "description": "Interfaces",
+                        "name": "ifaces",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.ifacesRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.ifacesResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/notify_test": {
             "get": {
                 "description": "Trigger a test notification to verify notification settings",
@@ -601,6 +662,49 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "api.ifacesRequest": {
+            "type": "object",
+            "properties": {
+                "ifaces": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.ifacesResponse": {
+            "type": "object",
+            "properties": {
+                "found": {
+                    "description": "interfaces that can be scanned",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/netifaces.Iface"
+                    }
+                },
+                "missing": {
+                    "description": "configured, but not on this device",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "netifaces.Iface": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "description": "IPv4 address with prefix length, for example 192.168.1.20/24",
+                    "type": "string"
+                },
+                "default": {
+                    "description": "has the default route, so it's most likely the right one",
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "api.hostChanges": {
             "type": "object",
             "properties": {

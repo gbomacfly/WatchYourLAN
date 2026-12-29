@@ -1,4 +1,9 @@
-export const apiPath = 'http://0.0.0.0:8840';
+// Path under which the web GUI is served, without a slash at the end. Empty at "/", but not
+// behind some reverse proxies such as the ingress of Home Assistant. The server puts it into
+// the <base> element of the page.
+export const basePath = new URL(document.querySelector("base")?.href ?? "/", window.location.href).pathname.replace(/\/$/, "");
+
+export const apiPath = import.meta.env.DEV ? 'http://0.0.0.0:8840' : basePath;
 
 export const apiGetAllHosts = async () => {
   const url = apiPath+'/api/all';
@@ -13,6 +18,40 @@ export const apiGetConfig = async () => {
   const res = await (await fetch(url)).json();
 
   return res;
+};
+
+export interface Iface {
+  Name:    string;
+  Address: string;
+  Default: boolean;
+}
+
+export interface Ifaces {
+  Found:   Iface[];
+  Missing: string[];
+}
+
+export const apiGetIfaces = async (): Promise<Ifaces> => {
+
+  const url = apiPath+'/api/ifaces';
+  const res = await (await fetch(url)).json();
+
+  return res;
+};
+
+// Saves the interfaces, separated by spaces, and starts a scan.
+export const apiSetIfaces = async (ifaces:string): Promise<Ifaces> => {
+
+  const res = await fetch(apiPath+'/api/ifaces', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ Ifaces: ifaces }),
+  });
+  if (!res.ok) {
+    throw new Error("Setting the interfaces failed: " + res.status);
+  }
+
+  return res.json();
 };
 
 export const apiSetColor = async (color:string) => {

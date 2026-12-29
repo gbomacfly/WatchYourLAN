@@ -1,16 +1,33 @@
 package arp
 
 import (
+	"errors"
 	"log/slog"
 	"os/exec"
 	"strings"
 	"time"
 
-	"github.com/gbomacfly/WatchYourLAN/internal/check"
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 )
 
 var arpArgs string
+
+// failed logs what arp-scan itself reports, for example that an interface does not exist.
+// The error alone would only say "exit status 1".
+func failed(cmd *exec.Cmd, err error) bool {
+	if err == nil {
+		return false
+	}
+	message := err.Error()
+
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) && len(exitErr.Stderr) > 0 {
+		message = strings.TrimSpace(string(exitErr.Stderr))
+	}
+	slog.Error("Scan failed", "command", cmd.String(), "error", message)
+
+	return true
+}
 
 func scanIface(iface string) string {
 	var cmd *exec.Cmd
@@ -23,7 +40,7 @@ func scanIface(iface string) string {
 	out, err := cmd.Output()
 	slog.Debug(cmd.String())
 
-	if check.IfError(err) {
+	if failed(cmd, err) {
 		return string("")
 	}
 	return string(out)
@@ -37,7 +54,7 @@ func scanStr(str string) string {
 	out, err := cmd.Output()
 	slog.Debug(cmd.String())
 
-	if check.IfError(err) {
+	if failed(cmd, err) {
 		return string("")
 	}
 	return string(out)

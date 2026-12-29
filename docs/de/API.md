@@ -137,6 +137,24 @@ Löscht das Gerät mit der ID `id`.
 
 
 ```http
+GET /api/ifaces
+```
+
+Zeigt die Netzwerkschnittstellen, die gescannt werden können (`Found`), und eingestellte, die es auf diesem Gerät nicht gibt (`Missing`).
+
+
+```http
+POST /api/ifaces
+```
+
+Setzt die Schnittstellen und startet einen Scan. Mehrere trennst du mit Leerzeichen. Gibt es eine davon nicht, kommt der Status 400 zurück.
+
+```bash
+curl -d '{"Ifaces": "eth0"}' http://0.0.0.0:8840/api/ifaces
+```
+
+
+```http
 GET /api/notify_test
 ```
 

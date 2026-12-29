@@ -1,10 +1,18 @@
 import { rich, t } from "../../functions/i18n";
-import { For, Show } from "solid-js"
+import { createEffect, createResource, createSignal, For, Show } from "solid-js"
 import { appConfig } from "../../functions/exports"
-import { apiPath } from "../../functions/api"
+import { apiGetIfaces, apiPath } from "../../functions/api"
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass, labelClass, primaryBtnClass, selectClass } from "./formStyles"
 
 function Scan() {
+
+  const [found] = createResource(() => apiGetIfaces().catch(() => undefined));
+  const [ifaces, setIfaces] = createSignal("");
+  createEffect(() => setIfaces(appConfig().Ifaces)); // the config arrives later
+
+  const names = () => ifaces().split(/\s+/).filter(Boolean);
+  const toggle = (name: string) =>
+    setIfaces((names().includes(name) ? names().filter(n => n !== name) : [...names(), name]).join(" "));
 
   return (
     <div class={cardClass}>
@@ -13,8 +21,23 @@ function Scan() {
         <form action={apiPath + '/api/config_settings/'} method="post" class="space-y-4">
           <div>
             <label class={labelClass} for="ifaces">{t("interfaces")}</label>
-            <input id="ifaces" name="ifaces" type="text" class={inputClass} aria-describedby="ifaces-help" value={appConfig().Ifaces}></input>
-            <p id="ifaces-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{rich("interfacesHint", { command: () => <code>ip route show default</code> })}</p>
+            <input id="ifaces" name="ifaces" type="text" class={inputClass} aria-describedby="ifaces-help" value={ifaces()} onInput={e => setIfaces(e.currentTarget.value)}></input>
+            <p id="ifaces-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("interfacesHint")}</p>
+            <Show when={(found()?.Found ?? []).length > 0}>
+              <p id="ifaces-found" class="mt-2 text-xs text-slate-500 dark:text-slate-400">{t("interfacesFound")}</p>
+              <div role="group" aria-labelledby="ifaces-found" class="mt-1 flex flex-wrap gap-2">
+                <For each={found()?.Found}>{iface =>
+                  <button
+                    type="button"
+                    aria-pressed={names().includes(iface.Name)}
+                    onClick={() => toggle(iface.Name)}
+                    class={"px-2.5 py-1 rounded-lg border text-xs font-medium " + (names().includes(iface.Name)
+                      ? "border-brand-600 bg-brand-600 text-white"
+                      : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800")}
+                  >{iface.Name} ({iface.Address})</button>
+                }</For>
+              </div>
+            </Show>
           </div>
           <div>
             <label class={labelClass} for="timeout">{t("timeout")}</label>

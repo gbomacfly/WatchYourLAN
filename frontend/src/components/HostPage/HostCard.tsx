@@ -1,6 +1,6 @@
 import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
-import { apiDelHost, apiSetTags, apiWOL } from "../../functions/api";
+import { apiDelHost, apiSetTags, apiWOL, basePath } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass } from "../Config/formStyles";
 import { updateHost } from "../../functions/hosts";
 import { tags as allTags } from "../../functions/exports";
@@ -272,7 +272,7 @@ function HostCard(_props: any) {
   const handleDel = async () => {
 
     await apiDelHost(_props.host.ID);
-    window.location.href = '/';
+    window.location.href = basePath + '/';
   };
 
   const handleWOL = async () => {
