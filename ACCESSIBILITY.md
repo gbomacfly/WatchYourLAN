@@ -1,9 +1,9 @@
 # Accessibility
 
 This fork cares about making the web UI usable for everyone. It is checked
-with an automated tool, but it has **not** been through a formal audit and
-has not been tested with a screen reader yet. This document describes what
-has been done and what is known to be missing.
+with an automated tool and has been tried out with VoiceOver on macOS, but it
+has **not** been through a formal audit. This document describes what has
+been done and what is known to be missing.
 
 ## What's implemented
 
@@ -47,7 +47,7 @@ find part of all possible problems.
 
 ## Known gaps
 
-- No screen-reader testing (VoiceOver/NVDA/JAWS) has been done.
+- NVDA, JAWS and mobile screen readers have not been tested.
 - The progress of a running port scan is not announced, only its result.
 
 ## Reporting an accessibility issue
