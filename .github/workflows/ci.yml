@@ -52,4 +52,13 @@ jobs:
 
       - name: Build (type-check + bundle)
         working-directory: frontend
-        run: npm run build
+        run: make -f Makefile all
+
+      - name: Check that the embedded frontend is up to date
+        run: |
+          changes=$(git -c core.fileMode=false status --porcelain -- backend/internal/web/public/assets)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "::error::The embedded frontend is out of date. Run 'make -f Makefile all' in frontend/ and commit backend/internal/web/public/assets/."
+            exit 1
+          fi

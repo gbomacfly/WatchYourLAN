@@ -56,6 +56,11 @@ or two chunk files that seem to have changed. Shipping a partial asset set
 has caused real runtime crashes in the past (a stale chunk importing an
 export name that no longer exists in a freshly-built `index.js`).
 
+The `CI` action rebuilds the frontend and fails if the committed assets don't
+match the source. This also affects Dependabot's frontend PRs: check out the
+PR branch, run `npm ci` and `make -f Makefile all`, then commit and push the
+assets to it.
+
 ### Docker (full stack)
 
 ```sh

@@ -10,7 +10,7 @@ updates:
       backend:
         update-types: ["minor", "patch"]
 
-  # After merging a frontend update, run "make -f Makefile all" in frontend/ and commit
+  # On the branch of a frontend PR, run "make -f Makefile all" in frontend/ and commit
   # backend/internal/web/public/assets/ - the app ships those prebuilt files.
   - package-ecosystem: "npm"
     directory: "/frontend"
