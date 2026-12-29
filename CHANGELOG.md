@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.17.0] - 2026-12-29
+### Changed
+- Home Assistant: WatchYourLAN can now only be opened inside Home Assistant, protected by its login. Port 8840 no longer answers other devices, unless you turn on the new option **Direct access without login**. Other installations are not affected.
+
 ## [Fork 2.16.0] - 2026-12-29
 ### Added
 - Choose the network interface with one click: while there are no devices, the overview lists the interfaces it found with their addresses. The configuration lists them too.

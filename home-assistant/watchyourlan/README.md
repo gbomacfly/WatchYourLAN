@@ -4,4 +4,4 @@ Network IP scanner with a web GUI in English and German. It lists all devices in
 
 This is a fork of [WatchYourLAN by aceberg](https://github.com/aceberg/WatchYourLAN).
 
-WatchYourLAN opens inside Home Assistant, with its login. **Port 8840 is still open in your network and has no login.**
+WatchYourLAN opens inside Home Assistant and is protected by its login.

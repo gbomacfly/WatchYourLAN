@@ -9,11 +9,16 @@
 
 The first devices usually show up within a minute.
 
-All settings are in the web GUI of WatchYourLAN, so the app has no options in Home Assistant. They are explained in the [documentation](https://gbomacfly.github.io/WatchYourLAN/).
+Almost all settings are in the web GUI of WatchYourLAN. They are explained in the [documentation](https://gbomacfly.github.io/WatchYourLAN/).
+
+## Option: Direct access without login
+
+Off by default: WatchYourLAN can only be opened in Home Assistant. Other devices get an error message on port 8840.
+
+Turn it on if you need the port, for example for Prometheus or the API. Then everyone in your network can open `http://<home-assistant>:8840` and change settings without a login. Never make this port reachable from the internet. Restart the app after changing the option.
 
 ## Good to know
 
-- **Port 8840 has no login:** Inside Home Assistant, WatchYourLAN is protected by its login. But everyone in your network can also open `http://<home-assistant>:8840` directly, so do not make this port reachable from the internet.
 - **Host network:** The app runs in the network of the host and may send raw network packets (`NET_RAW`). Otherwise it can't find the devices in your network.
 - **Port:** Do not change the port in the settings of WatchYourLAN, otherwise Home Assistant can no longer open it. Port 8840 must be free, so don't run a second WatchYourLAN on the same device.
 - **Data:** The database and settings are part of the Home Assistant backups. The app is stopped for a moment during a backup.

@@ -71,7 +71,7 @@ With Home Assistant OS, you can run WatchYourLAN as an app (formerly called add-
 2. Install **WatchYourLAN** and start it.
 3. Click **Open Web UI** and [choose the interface](#set-the-interface). To have WatchYourLAN in the sidebar, turn on **Show in sidebar**.
 
-Inside Home Assistant, WatchYourLAN is protected by its login. Port 8840 is still open in your network, without a login.
+WatchYourLAN is protected by the login of Home Assistant and can only be opened there. If you need port 8840, for example for Prometheus or the API, turn on **Direct access without login** in the configuration of the app. Then everyone in your network can use it without a login.
 
 It runs on `amd64` and `aarch64` devices. The settings and database are part of the Home Assistant backups.
 

@@ -9,6 +9,7 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/api"
 	"github.com/gbomacfly/WatchYourLAN/internal/check"
 	"github.com/gbomacfly/WatchYourLAN/internal/conf"
+	"github.com/gbomacfly/WatchYourLAN/internal/ingress"
 	"github.com/gbomacfly/WatchYourLAN/internal/prometheus"
 	"github.com/gin-gonic/gin"
 )
@@ -47,6 +48,12 @@ func Gui() {
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.Use(gin.Recovery())
+
+	// Has to come before the routes
+	if ingress.Only(ingress.OptionsFile) {
+		slog.Info("The web GUI can only be opened in Home Assistant, direct access is off")
+		router.Use(onlyIngress)
+	}
 
 	templ := template.Must(template.New("").ParseFS(templFS, "templates/*"))
 	router.SetHTMLTemplate(templ) // templates

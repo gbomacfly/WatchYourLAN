@@ -2,6 +2,10 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.17.0
+
+- **Changed:** WatchYourLAN can now only be opened in Home Assistant, protected by its login. Port 8840 no longer answers other devices. If you use it, for example for Prometheus or the API, turn on the option **Direct access without login**.
+
 ## 2.16.0
 
 - WatchYourLAN now opens inside Home Assistant and can be shown in the sidebar.

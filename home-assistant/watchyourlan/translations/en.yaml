@@ -1,0 +1,4 @@
+configuration:
+  direct_access:
+    name: "Direct access without login"
+    description: "Also allows opening WatchYourLAN on port 8840, for example for Prometheus or the API. Everyone in your network can then use it without a login."
