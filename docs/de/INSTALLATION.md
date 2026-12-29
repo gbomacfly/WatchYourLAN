@@ -8,7 +8,7 @@ WatchYourLAN hat keinen eigenen Login. Wer den Port erreicht, kann es benutzen. 
 ## Docker Compose
 
 1. Lade [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml) und [.env.example](https://github.com/gbomacfly/WatchYourLAN/blob/main/.env.example) in einen neuen Ordner.
-2. Kopiere `.env.example` nach `.env` und trage bei `IFACES` die Netzwerkschnittstelle ein, die gescannt werden soll, zum Beispiel `eth0`. `ip link show` zeigt deine Schnittstellen.
+2. Kopiere `.env.example` nach `.env` und trage bei `IFACES` die Netzwerkschnittstelle ein, die gescannt werden soll, zum Beispiel `eth0`. [So findest du den Namen](#schnittstelle-einstellen).
 3. Starte den Container:
 
    ```sh
@@ -48,7 +48,7 @@ sudo systemctl enable --now watchyourlan
 
 Der Dienst startet nach der Installation nicht von selbst, weil die Weboberfläche keinen Login hat. Auf einem Desktop kannst du ihn auch über den Menüeintrag **WatchYourLAN** starten.
 
-Öffne danach `http://<dein-server>:8840/config` und trage unter **Scan-Einstellungen** bei **Interfaces** deine Schnittstelle ein.
+Öffne danach `http://<dein-server>:8840` und [stelle die Schnittstelle ein](#schnittstelle-einstellen).
 
 Der systemd-Dienst speichert seine Daten in `/etc/watchyourlan/`.
 
@@ -61,12 +61,12 @@ WatchYourLAN läuft in einem kleinen LXC-Container, ganz ohne Docker:
 
    ```sh
    apt update && apt install -y wget
-   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.14.4/watchyourlan_2.14.4_linux_amd64.deb
-   apt install ./watchyourlan_2.14.4_linux_amd64.deb
+   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.15.0/watchyourlan_2.15.0_linux_amd64.deb
+   apt install ./watchyourlan_2.15.0_linux_amd64.deb
    systemctl enable --now watchyourlan
    ```
 
-3. Öffne `http://<container-ip>:8840/config` und trage unter **Scan-Einstellungen** bei **Interfaces** die Schnittstelle ein. In einem Container ist das meist `eth0`. `ip link show` zeigt alle Schnittstellen.
+3. Öffne `http://<container-ip>:8840` und [stelle die Schnittstelle ein](#schnittstelle-einstellen). In einem Container ist das meist `eth0`.
 
 ## TrueNAS
 
@@ -101,6 +101,40 @@ sudo "$(brew --prefix)/bin/watchyourlan" -d /etc/watchyourlan
 ```
 
 Zum Scannen sind Root-Rechte nötig. Für macOS gibt es keine Builds.
+
+## Schnittstelle einstellen
+
+WatchYourLAN braucht den Namen der Netzwerkschnittstelle, die es scannen soll. Ohne ihn erscheinen keine Geräte.
+
+**1. Namen herausfinden.** Führe das auf dem Rechner aus, auf dem WatchYourLAN läuft. Bei Docker ist das der Host, nicht der Container:
+
+```sh
+ip route show default
+```
+
+Der Name nach `dev` ist deine Schnittstelle, hier `enp3s0`:
+
+```
+default via 192.168.1.1 dev enp3s0 proto dhcp src 192.168.1.20 metric 100
+```
+
+Bei mehreren Zeilen nimmst du die, deren Adresse zu deinem Heimnetz gehört. Namen wie `tun0` oder `wg0` gehören zu einem VPN und `docker0` zu Docker, die sind es also nicht.
+
+**2. Namen eintragen.**
+
+- **Linux-Paket oder Homebrew:** Öffne `http://<dein-server>:8840/config`, trage den Namen unter **Scan-Einstellungen > Interfaces** ein und klicke auf **Speichern**.
+- **Docker:** Setze ihn als `IFACES`, zum Beispiel in der `.env`, und führe `docker compose up -d` aus. Ist `IFACES` dort gesetzt, ersetzt es bei jedem Start den Wert aus der Weboberfläche.
+
+Mehrere Netze scannst du, indem du die Namen mit Leerzeichen trennst, zum Beispiel `enp3s0 wlp2s0`. Zu VLANs siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md).
+
+**3. Kurz warten.** Nach ein bis zwei Minuten erscheinen die ersten Geräte.
+
+Bleibt die Liste leer, prüfe den Namen auf Tippfehler und sieh ins Log:
+
+```sh
+journalctl -u watchyourlan -n 30   # Linux-Paket
+docker logs --tail 30 watchyourlan # Docker
+```
 
 ## Aktualisieren
 

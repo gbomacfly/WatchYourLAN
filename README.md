@@ -27,7 +27,7 @@ Lightweight network IP scanner with web GUI. Features:
 <details>
   <summary>Expand</summary>
 
-Replace `$YOURTIMEZONE` with correct time zone and `$YOURIFACE` with network interface you want to scan. Network mode must be `host` (arp-scan needs direct access to the physical interface). Set `$DOCKERDATAPATH` for container to save data:
+Replace `$YOURTIMEZONE` with correct time zone and `$YOURIFACE` with the network interface you want to scan ([how to find it](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#set-the-interface)). Network mode must be `host` (arp-scan needs direct access to the physical interface). Set `$DOCKERDATAPATH` for container to save data:
 
 ```sh
 docker run --name watchyourlan \

@@ -25,7 +25,7 @@ Schlanker Netzwerkscanner mit Weboberfläche:
 
 ## Schnellstart
 
-Ersetze `eth0` durch die Netzwerkschnittstelle, die gescannt werden soll. Der Netzwerkmodus muss `host` sein, weil `arp-scan` direkten Zugriff darauf braucht.
+Ersetze `eth0` durch die Netzwerkschnittstelle, die gescannt werden soll ([so findest du sie](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#schnittstelle-einstellen)). Der Netzwerkmodus muss `host` sein, weil `arp-scan` direkten Zugriff darauf braucht.
 
 ```sh
 docker run -d --name watchyourlan \

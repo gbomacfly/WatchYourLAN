@@ -1,7 +1,7 @@
 import { t } from "../functions/i18n";
-import { For, onMount, createMemo } from "solid-js";
+import { For, onMount, createMemo, lazy, Show } from "solid-js";
 
-import { activeFilter, allHosts, bkpHosts, setHistUpdOnFilter } from "../functions/exports";
+import { activeFilter, allHosts, appConfig, bkpHosts, hostsLoaded, setHistUpdOnFilter } from "../functions/exports";
 
 import TableRow from "../components/Body/TableRow";
 import TableHead from "../components/Body/TableHead";
@@ -9,11 +9,17 @@ import CardHead from "../components/Body/CardHead";
 import { getHosts } from "../functions/atstart";
 import { filterFunc } from "../functions/filter";
 
+// Only needed until the first devices are found
+const NoHosts = lazy(() => import("../components/Body/NoHosts"));
+
 function Body() {
 
   onMount(() => {
     getHosts();
   });
+
+  // Port is only empty until the config has arrived
+  const noHosts = () => hostsLoaded() && bkpHosts().length === 0 && appConfig().Port !== "";
 
   const stats = createMemo(() => {
     const hosts = bkpHosts();
@@ -63,6 +69,7 @@ function Body() {
         }</For>
       </div>
 
+      <Show when={!noHosts()} fallback={<NoHosts></NoHosts>}>
       <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
           <CardHead></CardHead>
@@ -78,6 +85,7 @@ function Body() {
           </table>
         </div>
       </div>
+      </Show>
     </div>
   )
 }

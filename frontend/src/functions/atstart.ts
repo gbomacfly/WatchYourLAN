@@ -1,5 +1,5 @@
 import { apiGetAllHosts } from "./api";
-import { allHosts, setAllHosts, setBkpHosts, setIfaces, setTags } from "./exports";
+import { allHosts, setAllHosts, setBkpHosts, setHostsLoaded, setIfaces, setTags } from "./exports";
 import { filterAtStart, filterFunc } from "./filter";
 import { sortAtStart } from "./sort";
 
@@ -24,6 +24,7 @@ export async function getHosts() {
     sortAtStart();
     filterAtStart();
   }
+  setHostsLoaded(true);
 }
 
 function listIfaces() {

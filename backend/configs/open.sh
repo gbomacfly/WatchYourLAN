@@ -12,8 +12,6 @@ if ! systemctl is-active --quiet watchyourlan.service; then
     systemctl enable --now watchyourlan.service || exit 1
   fi
   sleep 2
-  # Without any data yet, the interface has to be set first
-  [ -n "$port" ] || url="${url}config"
 fi
 
 exec xdg-open "$url"

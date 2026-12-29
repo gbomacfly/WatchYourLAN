@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.15.0] - 2026-12-29
+### Added
+- While there are no devices, the overview now explains how to find and set the network interface, instead of showing an empty list. If one is set, it says when the first devices show up.
+- The interface field in the configuration has a short explanation.
+- Docs: step-by-step instructions for [setting the interface](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#set-the-interface).
+
 ## [Fork 2.14.4] - 2026-12-29
 ### Fixed
 - The installed `.deb` or `.rpm` package could not be found in KDE Discover, and so not removed there, because its metadata lacked the package name.

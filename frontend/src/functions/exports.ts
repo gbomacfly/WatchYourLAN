@@ -100,6 +100,9 @@ export const emptyConf:Conf = {
 export const [allHosts, setAllHosts] = createStore<Host[]>([]);
 export const [bkpHosts, setBkpHosts] = createSignal<Host[]>([]);
 
+// False until the first answer from the server, so the page can tell "loading" from "no hosts"
+export const [hostsLoaded, setHostsLoaded] = createSignal(false);
+
 export const [ifaces, setIfaces] = createSignal<string[]>([]);
 export const [tags, setTags] = createSignal<string[]>([]);
 

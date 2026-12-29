@@ -13,7 +13,8 @@ function Scan() {
         <form action={apiPath + '/api/config_settings/'} method="post" class="space-y-4">
           <div>
             <label class={labelClass} for="ifaces">{t("interfaces")}</label>
-            <input id="ifaces" name="ifaces" type="text" class={inputClass} value={appConfig().Ifaces}></input>
+            <input id="ifaces" name="ifaces" type="text" class={inputClass} aria-describedby="ifaces-help" value={appConfig().Ifaces}></input>
+            <p id="ifaces-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{rich("interfacesHint", { command: () => <code>ip route show default</code> })}</p>
           </div>
           <div>
             <label class={labelClass} for="timeout">{t("timeout")}</label>
