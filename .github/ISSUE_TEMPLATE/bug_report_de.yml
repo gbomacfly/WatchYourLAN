@@ -1,0 +1,55 @@
+name: Fehler melden (Deutsch)
+description: Etwas funktioniert nicht wie erwartet
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Du hast ein Sicherheitsproblem gefunden? Melde es bitte nicht hier, siehe [SECURITY.de.md](https://github.com/gbomacfly/WatchYourLAN/blob/main/SECURITY.de.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, was hast du erwartet und was ist stattdessen passiert?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht in der Konfiguration unter „Über“
+      placeholder: "2.14.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installiert mit
+      options:
+        - Docker / Docker Compose
+        - deb-Paket
+        - rpm-Paket
+        - apk-Paket
+        - tar.gz-Archiv
+        - Homebrew unter Linux
+        - Selbst gebaut
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Betriebssystem, Prozessorarchitektur und bei Problemen mit der Oberfläche der Browser
+      placeholder: "Debian 13, arm64, Firefox"
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevante Konfiguration
+      description: Zum Beispiel IFACES, ARP_ARGS oder die Art der Datenbank. Entferne vorher Passwörter, Tokens und Adressen für Benachrichtigungen.
+      render: shell
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Hilfreich ist LOG_LEVEL=debug. Entferne alles Private, zum Beispiel MAC-Adressen oder Gerätenamen.
+      render: shell

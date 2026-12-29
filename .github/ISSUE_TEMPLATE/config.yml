@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Question or idea to discuss
+  - name: Question or idea / Frage oder Idee
     url: https://github.com/gbomacfly/WatchYourLAN/discussions
-    about: Ask questions and talk about ideas in Discussions.
-  - name: Security vulnerability
+    about: Ask questions and talk about ideas in Discussions. / Fragen und Ideen gehören in die Discussions.
+  - name: Security vulnerability / Sicherheitsproblem
     url: https://github.com/gbomacfly/WatchYourLAN/security
-    about: Please report security problems privately, not as a public issue.
+    about: Please report security problems privately. / Bitte melde Sicherheitsprobleme vertraulich.

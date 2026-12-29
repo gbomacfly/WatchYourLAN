@@ -1,0 +1,21 @@
+name: Funktion vorschlagen (Deutsch)
+description: Eine Idee oder Verbesserung vorschlagen
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem würde das lösen?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Was wünschst du dir?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Alternativen oder weitere Informationen
+      description: Umwege, Screenshots oder ein Link zu einem passenden Issue im ursprünglichen Projekt
