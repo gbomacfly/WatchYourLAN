@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.14.2] - 2026-12-29
+### Changed
+- Updated backend dependencies, among them Gin, GORM, Viper, the Prometheus client and Shoutrrr (0.8 to 0.28).
+- Updated frontend dependencies, among them the router, and rebuilt the frontend.
+### Security
+- Updated `vite`, `postcss-selector-parser` and `source-map-js`, which had known vulnerabilities. They are only used to build the frontend and are not part of the released app.
+
 ## [Fork 2.14.1] - 2026-12-28
 ### Changed
 - If you mount your own `ieee-oui.txt` into the container, WatchYourLAN now recognizes it and logs that automatic vendor updates are off, instead of downloading the database and failing with "device or resource busy".
