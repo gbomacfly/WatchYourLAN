@@ -60,8 +60,8 @@ WatchYourLAN runs in a small LXC container, without Docker:
 
    ```sh
    apt update && apt install -y wget
-   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.14.3/watchyourlan_2.14.3_linux_amd64.deb
-   apt install ./watchyourlan_2.14.3_linux_amd64.deb
+   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.14.4/watchyourlan_2.14.4_linux_amd64.deb
+   apt install ./watchyourlan_2.14.4_linux_amd64.deb
    systemctl enable --now watchyourlan
    ```
 

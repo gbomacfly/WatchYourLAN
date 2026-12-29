@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.14.4] - 2026-12-29
+### Fixed
+- The installed `.deb` or `.rpm` package could not be found in KDE Discover, and so not removed there, because its metadata lacked the package name.
+
 ## [Fork 2.14.3] - 2026-12-29
 ### Added
 - The `.deb` and `.rpm` packages now install a menu entry with an icon. It opens the web GUI and, after asking for your password, starts the service if it isn't running.
