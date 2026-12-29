@@ -34,34 +34,49 @@ The network mode must be `host`, because `arp-scan` needs direct access to the n
 
 The same image is on Docker Hub as `gbomacfly/watchyourlan`. Images are built for `amd64`, `arm64` and `arm/v7`.
 
-## Linux packages
+## Debian and Ubuntu
 
-Every [release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) includes `.deb`, `.rpm`, `.apk` and `.tar.gz` files for `386`, `amd64`, `arm` (v5, v6, v7) and `arm64`. They need `arp-scan` and `tzdata`. `curl` and `gawk` keep the MAC vendor database up to date. `apt` installs them automatically, otherwise install them yourself.
-
-For Debian and Ubuntu, for example:
+Add the package source, then install and start WatchYourLAN:
 
 ```sh
-sudo apt install ./watchyourlan_*_linux_amd64.deb
+sudo mkdir -p /etc/apt/keyrings
+sudo wget -O /etc/apt/keyrings/watchyourlan.gpg https://gbomacfly.github.io/WatchYourLAN/apt/watchyourlan.gpg
+echo "deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] https://gbomacfly.github.io/WatchYourLAN/apt stable main" | sudo tee /etc/apt/sources.list.d/watchyourlan.list
+sudo apt update
+sudo apt install watchyourlan
 sudo systemctl enable --now watchyourlan
 ```
+
+This also works on Raspberry Pi OS and other systems based on Debian or Ubuntu. Updates then come with the normal system updates.
 
 The service does not start by itself after the installation, because the web GUI has no login. On a desktop, you can also start it from the menu entry **WatchYourLAN**.
 
 Then open `http://<your-server>:8840` and [set the interface](#set-the-interface).
 
-The systemd service stores its data in `/etc/watchyourlan/`.
+The service stores its data in `/etc/watchyourlan/`. Removing the package keeps this data.
+
+If you already installed WatchYourLAN from a downloaded `.deb` file, just add the package source. Your data and settings stay as they are.
+
+## Other Linux packages
+
+Every [release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) includes `.deb`, `.rpm`, `.apk` and `.tar.gz` files for `386`, `amd64`, `arm` (v5, v6, v7) and `arm64`. They need `arp-scan` and `tzdata`. `curl` and `gawk` keep the MAC vendor database up to date.
+
+The `.rpm` package installs the same systemd service as the `.deb` package.
 
 ## Proxmox VE
 
 WatchYourLAN runs in a small LXC container, without Docker:
 
 1. Create a container from a Debian template. Connect its network to the bridge of the network you want to scan, usually `vmbr0`. WatchYourLAN only sees devices in that network.
-2. Open the console of the container and install the package. Replace the version with the one from the [latest release](https://github.com/gbomacfly/WatchYourLAN/releases/latest):
+2. Open the console of the container and run:
 
    ```sh
    apt update && apt install -y wget
-   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.15.0/watchyourlan_2.15.0_linux_amd64.deb
-   apt install ./watchyourlan_2.15.0_linux_amd64.deb
+   mkdir -p /etc/apt/keyrings
+   wget -O /etc/apt/keyrings/watchyourlan.gpg https://gbomacfly.github.io/WatchYourLAN/apt/watchyourlan.gpg
+   echo "deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] https://gbomacfly.github.io/WatchYourLAN/apt stable main" > /etc/apt/sources.list.d/watchyourlan.list
+   apt update
+   apt install watchyourlan
    systemctl enable --now watchyourlan
    ```
 
@@ -144,7 +159,7 @@ docker compose pull
 docker compose up -d
 ```
 
-On TrueNAS, update the image of the app. Otherwise install the package from the new release, or run `brew upgrade watchyourlan`.
+On Debian and Ubuntu with the package source, WatchYourLAN is updated together with the system, for example with `sudo apt update && sudo apt upgrade`. On TrueNAS, update the image of the app. Otherwise install the package from the new release, or run `brew upgrade watchyourlan`.
 
 ## Adding a login
 

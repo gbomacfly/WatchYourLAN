@@ -65,6 +65,8 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 
 This fork publishes its own binary packages (`.deb`, `.rpm`, `.apk`, `.tar.gz`) via [GoReleaser](https://goreleaser.com/) on every tagged release - see the [Releases page](https://github.com/gbomacfly/WatchYourLAN/releases/latest). The packages are built automatically; if one doesn't install or run properly on your system, please [open an issue](https://github.com/gbomacfly/WatchYourLAN/issues).
 
+For Debian, Ubuntu and Raspberry Pi OS there is a [package source](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#debian-and-ubuntu), so updates come with your normal system updates.
+
 With [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) (there are no macOS builds):
 
 ```sh

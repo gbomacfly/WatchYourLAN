@@ -48,6 +48,8 @@ Dasselbe Image liegt auf Docker Hub als `gbomacfly/watchyourlan`. Für Docker Co
 
 Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (`v5`/`v6`/`v7`) und `arm64`. Sie werden automatisch gebaut. Klappt eines auf deinem System nicht, öffne bitte ein [Issue](https://github.com/gbomacfly/WatchYourLAN/issues).
 
+Für Debian, Ubuntu und Raspberry Pi OS gibt es eine [Paketquelle](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#debian-und-ubuntu). Updates kommen damit über die normalen Systemupdates.
+
 Mit [Homebrew unter Linux](https://docs.brew.sh/Homebrew-on-Linux) (für macOS gibt es keine Builds):
 
 ```sh

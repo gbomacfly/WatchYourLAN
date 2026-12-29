@@ -7,6 +7,8 @@
   <name>WatchYourLAN</name>
   <summary>Network IP scanner with web GUI</summary>
   <summary xml:lang="de">Netzwerkscanner mit Weboberfläche</summary>
+  <!-- For AppStream before 1.0, for example in Debian 12 -->
+  <developer_name>gbomacfly</developer_name>
   <developer id="io.github.gbomacfly">
     <name>gbomacfly</name>
   </developer>
@@ -47,5 +49,16 @@
       <image>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png</image>
     </screenshot>
   </screenshots>
+  <releases>
+    <release version="2.15.1" date="2026-12-29">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Software centers now show the author and what is new.</p>
+        <p xml:lang="de">Softwareverwaltungen zeigen jetzt den Autor und die Neuerungen an.</p>
+        <p>New in 2.15: While there are no devices, the overview explains how to find and set the network interface.</p>
+        <p xml:lang="de">Neu in 2.15: Solange keine Geräte da sind, erklärt die Übersicht, wie du die Netzwerkschnittstelle findest und einträgst.</p>
+      </description>
+    </release>
+  </releases>
   <content_rating type="oars-1.1"/>
 </component>

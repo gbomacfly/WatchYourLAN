@@ -1,6 +1,8 @@
 theme: jekyll-theme-cayman
 title: WatchYourLAN
 description: Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN
+url: https://gbomacfly.github.io
+baseurl: /WatchYourLAN
 show_downloads: false
 
 nav:

@@ -35,34 +35,49 @@ Der Netzwerkmodus muss `host` sein, weil `arp-scan` direkten Zugriff auf die Net
 
 Dasselbe Image liegt auf Docker Hub als `gbomacfly/watchyourlan`. Es gibt Images für `amd64`, `arm64` und `arm/v7`.
 
-## Linux-Pakete
+## Debian und Ubuntu
 
-Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (v5, v6, v7) und `arm64`. Sie brauchen `arp-scan` und `tzdata`. `curl` und `gawk` halten die Herstellerdatenbank aktuell. `apt` installiert sie automatisch mit, sonst installierst du sie selbst.
-
-Zum Beispiel unter Debian und Ubuntu:
+Füge die Paketquelle hinzu, dann installiere und starte WatchYourLAN:
 
 ```sh
-sudo apt install ./watchyourlan_*_linux_amd64.deb
+sudo mkdir -p /etc/apt/keyrings
+sudo wget -O /etc/apt/keyrings/watchyourlan.gpg https://gbomacfly.github.io/WatchYourLAN/apt/watchyourlan.gpg
+echo "deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] https://gbomacfly.github.io/WatchYourLAN/apt stable main" | sudo tee /etc/apt/sources.list.d/watchyourlan.list
+sudo apt update
+sudo apt install watchyourlan
 sudo systemctl enable --now watchyourlan
 ```
+
+Das klappt auch mit Raspberry Pi OS und anderen Systemen auf Basis von Debian oder Ubuntu. Updates kommen danach mit den normalen Systemupdates.
 
 Der Dienst startet nach der Installation nicht von selbst, weil die Weboberfläche keinen Login hat. Auf einem Desktop kannst du ihn auch über den Menüeintrag **WatchYourLAN** starten.
 
 Öffne danach `http://<dein-server>:8840` und [stelle die Schnittstelle ein](#schnittstelle-einstellen).
 
-Der systemd-Dienst speichert seine Daten in `/etc/watchyourlan/`.
+Der Dienst speichert seine Daten in `/etc/watchyourlan/`. Beim Entfernen des Pakets bleiben sie erhalten.
+
+Hast du WatchYourLAN schon aus einer heruntergeladenen `.deb`-Datei installiert, füge einfach die Paketquelle hinzu. Deine Daten und Einstellungen bleiben, wie sie sind.
+
+## Andere Linux-Pakete
+
+Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (v5, v6, v7) und `arm64`. Sie brauchen `arp-scan` und `tzdata`. `curl` und `gawk` halten die Herstellerdatenbank aktuell.
+
+Das `.rpm`-Paket installiert denselben systemd-Dienst wie das `.deb`-Paket.
 
 ## Proxmox VE
 
 WatchYourLAN läuft in einem kleinen LXC-Container, ganz ohne Docker:
 
 1. Erstelle einen Container aus einer Debian-Vorlage. Verbinde sein Netzwerk mit der Bridge des Netzes, das gescannt werden soll, meist `vmbr0`. WatchYourLAN sieht nur Geräte in diesem Netz.
-2. Öffne die Konsole des Containers und installiere das Paket. Ersetze die Version durch die aus dem [neuesten Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest):
+2. Öffne die Konsole des Containers und führe aus:
 
    ```sh
    apt update && apt install -y wget
-   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.15.0/watchyourlan_2.15.0_linux_amd64.deb
-   apt install ./watchyourlan_2.15.0_linux_amd64.deb
+   mkdir -p /etc/apt/keyrings
+   wget -O /etc/apt/keyrings/watchyourlan.gpg https://gbomacfly.github.io/WatchYourLAN/apt/watchyourlan.gpg
+   echo "deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] https://gbomacfly.github.io/WatchYourLAN/apt stable main" > /etc/apt/sources.list.d/watchyourlan.list
+   apt update
+   apt install watchyourlan
    systemctl enable --now watchyourlan
    ```
 
@@ -145,7 +160,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Auf TrueNAS aktualisierst du das Image der App. Sonst installierst du das Paket aus dem neuen Release oder führst `brew upgrade watchyourlan` aus.
+Unter Debian und Ubuntu mit der Paketquelle wird WatchYourLAN zusammen mit dem System aktualisiert, zum Beispiel mit `sudo apt update && sudo apt upgrade`. Auf TrueNAS aktualisierst du das Image der App. Sonst installierst du das Paket aus dem neuen Release oder führst `brew upgrade watchyourlan` aus.
 
 ## Login davorschalten
 
