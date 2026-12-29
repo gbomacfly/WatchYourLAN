@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Fork 2.15.1] - 2026-12-29
 ### Added
-- A signed [APT package source](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#debian-and-ubuntu) for Debian and Ubuntu, so updates come with the normal system updates.
+- A signed [APT package source](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#debian-and-ubuntu) for Debian and Ubuntu, so updates come with the normal system updates. Software centers such as KDE Discover also find WatchYourLAN there before it is installed.
 ### Fixed
 - Software centers such as KDE Discover now show the author and what is new in the installed `.deb` or `.rpm` package.
 

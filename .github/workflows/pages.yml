@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
-      - 'scripts/apt-repo.sh'
+      - 'scripts/**'
       - '.github/workflows/pages.yml'
   workflow_run:
     workflows: [Release binaries]
@@ -46,7 +46,7 @@ jobs:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends apt-utils
+          sudo apt-get install -y --no-install-recommends apt-utils python3-yaml
           sudo chown -R "$USER" _site
           printf '%s\n' "$APT_SIGNING_KEY" | gpg --batch --import
           gh release download --pattern '*.deb' --dir debs

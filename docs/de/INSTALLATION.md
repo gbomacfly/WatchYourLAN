@@ -48,7 +48,7 @@ sudo apt install watchyourlan
 sudo systemctl enable --now watchyourlan
 ```
 
-Das klappt auch mit Raspberry Pi OS und anderen Systemen auf Basis von Debian oder Ubuntu. Updates kommen danach mit den normalen Systemupdates.
+Das klappt auch mit Raspberry Pi OS und anderen Systemen auf Basis von Debian oder Ubuntu. Updates kommen danach mit den normalen Systemupdates. Sobald die Paketquelle eingerichtet ist, findest du WatchYourLAN auch in Softwareverwaltungen wie KDE Discover oder GNOME Software.
 
 Der Dienst startet nach der Installation nicht von selbst, weil die Weboberfläche keinen Login hat. Auf einem Desktop kannst du ihn auch über den Menüeintrag **WatchYourLAN** starten.
 

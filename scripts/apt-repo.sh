@@ -1,11 +1,13 @@
 #!/bin/sh
 # Builds a signed APT repository from the .deb files of a release.
 # Usage: apt-repo.sh <folder with .deb files> <output folder>
-# The first secret key in the GnuPG keyring signs it. Needs apt-utils, dpkg and gnupg.
+# The first secret key in the GnuPG keyring signs it.
+# Needs apt-utils, dpkg, gnupg, python3 and python3-yaml.
 
 set -eu
 
 debs=$1
+scripts=$(cd "$(dirname "$0")" && pwd)
 out=$2
 pool=pool/main/w/watchyourlan
 dist=dists/stable
@@ -38,17 +40,38 @@ for arch in $archs; do
     echo "No package found for $arch" >&2
     exit 1
   fi
-  gzip -9nk "$dir/Packages"
+done
 
-  # Lets apt fetch index files by their hash, so a cached old file can't cause errors
-  mkdir -p "$dir/by-hash/SHA256" "$dir/by-hash/SHA512"
-  for file in "$dir/Packages" "$dir/Packages.gz"; do
-    cp "$file" "$dir/by-hash/SHA256/$(sha256sum "$file" | cut -d ' ' -f 1)"
-    cp "$file" "$dir/by-hash/SHA512/$(sha512sum "$file" | cut -d ' ' -f 1)"
+# Catalog with description, icon and screenshots, so software centers such as KDE Discover
+# and GNOME Software list the package before it is installed
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+set -- "$pool"/*.deb
+dpkg-deb -x "$1" "$tmp/package"
+dep11=$dist/main/dep11
+mkdir -p "$dep11"
+python3 "$scripts/appstream-catalog.py" "$tmp"/package/usr/share/metainfo/*.metainfo.xml "$tmp/catalog.yml"
+for arch in $archs; do
+  cp "$tmp/catalog.yml" "$dep11/Components-$arch.yml"
+done
+for size in 48x48 64x64 128x128; do
+  mkdir "$tmp/$size"
+  cp "$scripts/icons/$size.png" "$tmp/$size/watchyourlan_watchyourlan.png"
+  tar --owner=0 --group=0 --numeric-owner --mode=u=rw,go=r -C "$tmp/$size" \
+    -cf "$dep11/icons-$size.tar" watchyourlan_watchyourlan.png
+done
+
+# Compress the index files. With the copies by hash, a cached old file can't cause errors.
+for file in "$dist"/main/binary-*/Packages "$dep11"/*.yml "$dep11"/*.tar; do
+  gzip -9nk "$file"
+  dir=$(dirname "$file")/by-hash
+  mkdir -p "$dir/SHA256" "$dir/SHA512"
+  for f in "$file" "$file.gz"; do
+    cp "$f" "$dir/SHA256/$(sha256sum "$f" | cut -d ' ' -f 1)"
+    cp "$f" "$dir/SHA512/$(sha512sum "$f" | cut -d ' ' -f 1)"
   done
 done
 
-release=$(mktemp)
 apt-ftparchive \
   -o APT::FTPArchive::Release::Origin=WatchYourLAN \
   -o APT::FTPArchive::Release::Label=WatchYourLAN \
@@ -57,9 +80,8 @@ apt-ftparchive \
   -o APT::FTPArchive::Release::Components=main \
   -o APT::FTPArchive::Release::Architectures="$(echo $archs)" \
   -o APT::FTPArchive::Release::Acquire-By-Hash=yes \
-  release "$dist" > "$release"
-mv "$release" "$dist/Release"
-chmod 644 "$dist/Release"
+  release "$dist" > "$tmp/Release"
+cp "$tmp/Release" "$dist/Release"
 
 gpg --batch --yes --armor --detach-sign --output "$dist/Release.gpg" "$dist/Release"
 gpg --batch --yes --clearsign --output "$dist/InRelease" "$dist/Release"
