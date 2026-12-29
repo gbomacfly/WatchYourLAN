@@ -1,5 +1,7 @@
 # Security Policy
 
+**English** | [Deutsch](SECURITY.de.md)
+
 ## Supported Versions
 
 This is a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN)

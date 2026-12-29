@@ -1,0 +1,91 @@
+<h1><a href="https://github.com/gbomacfly/WatchYourLAN">
+    <img src="https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/logo.png" width="20" alt="" />
+</a>WatchYourLAN</h1>
+
+[English](README.md) | **Deutsch**
+
+[![Docker](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/main-docker-all.yml/badge.svg)](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/main-docker-all.yml)
+
+> [!NOTE]
+> **Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN)**, weil sich im ursprünglichen Projekt zuletzt wenig getan hat. Das ursprüngliche Design und der größte Teil des Codes stammen von [aceberg](https://github.com/aceberg). Dieser Fork baut darauf auf und will es nicht ersetzen.
+>
+> Neu sind hier unter anderem eine überarbeitete Oberfläche auf Deutsch und Englisch mit hellem und dunklem Design, die auch am Handy funktioniert, mehrere Tags pro Gerät, Portscans mit gespeicherten Ergebnissen, eigene Herstellernamen, eine automatisch aktualisierte Herstellerdatenbank und eigene Docker-Images auf `ghcr.io` und Docker Hub. Alles Weitere steht im [Changelog](CHANGELOG.md) (englisch).
+>
+> Bitte unterstütze auch den ursprünglichen Autor: [aceberg#donate](https://github.com/aceberg#donate).
+
+Schlanker Netzwerkscanner mit Weboberfläche:
+
+- Benachrichtigt dich, wenn ein neues Gerät auftaucht
+- Zeichnet auf, wann welches Gerät online oder offline war
+- Führt eine Liste aller Geräte im Netzwerk
+- Gibt Daten an `InfluxDB2` oder `Prometheus` weiter, zum Beispiel für ein `Grafana`-Dashboard
+
+![Geräteliste im hellen Design](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light-de.png)
+![Geräteliste im dunklen Design](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-dark-de.png)
+
+## Schnellstart
+
+Ersetze `eth0` durch die Netzwerkschnittstelle, die gescannt werden soll. Der Netzwerkmodus muss `host` sein, weil `arp-scan` direkten Zugriff darauf braucht.
+
+```sh
+docker run -d --name watchyourlan \
+  --restart unless-stopped \
+  --network host \
+  -e IFACES="eth0" \
+  -e TZ="Europe/Berlin" \
+  -v ./data:/data/WatchYourLAN \
+  ghcr.io/gbomacfly/watchyourlan
+```
+
+Danach findest du die Oberfläche unter http://localhost:8840.
+
+Dasselbe Image liegt auf Docker Hub als `gbomacfly/watchyourlan`. Für Docker Compose nimm die [docker-compose.yml](docker-compose.yml) aus diesem Repo, kopiere `.env.example` nach `.env` und trage deine Werte ein.
+
+> [!WARNING]
+> WatchYourLAN hat keinen eigenen Login, und durch den Netzwerkmodus `host` ist sein Port direkt erreichbar. Schränke den Zugriff mit einer Firewall ein. Ein Beispiel mit vorgeschaltetem Login findest du in der [docker-compose-auth.yml](docker-compose-auth.yml).
+
+## Linux-Pakete
+
+Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (`v5`/`v6`/`v7`) und `arm64`. Sie werden automatisch gebaut. Klappt eines auf deinem System nicht, öffne bitte ein [Issue](https://github.com/gbomacfly/WatchYourLAN/issues).
+
+Mit [Homebrew unter Linux](https://docs.brew.sh/Homebrew-on-Linux) (für macOS gibt es keine Builds):
+
+```sh
+brew install gbomacfly/tap/watchyourlan
+```
+
+## Dokumentation
+
+Die vollständige Dokumentation findest du unter **[gbomacfly.github.io/WatchYourLAN/de](https://gbomacfly.github.io/WatchYourLAN/de/)**:
+
+- [Installation](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html)
+- [Bedienung](https://gbomacfly.github.io/WatchYourLAN/de/USER_GUIDE.html)
+- [Konfiguration](https://gbomacfly.github.io/WatchYourLAN/de/CONFIGURATION.html)
+- [VLANs und arp-scan](https://gbomacfly.github.io/WatchYourLAN/de/VLAN_ARP_SCAN.html)
+- [API-Referenz](https://gbomacfly.github.io/WatchYourLAN/de/API.html)
+- [FAQ](https://gbomacfly.github.io/WatchYourLAN/de/FAQ.html)
+
+Die Weboberfläche funktioniert komplett offline und lädt nichts aus dem Internet nach.
+
+## Mitmachen
+
+- [Beitragen](CONTRIBUTING.de.md)
+- [Sicherheitsprobleme melden](SECURITY.de.md)
+- [Barrierefreiheit](ACCESSIBILITY.de.md)
+- [Verhaltenskodex](CODE_OF_CONDUCT.de.md)
+
+## Integrationen
+
+Diese Projekte sind für das ursprüngliche `aceberg/WatchYourLAN` gebaut und nicht mit den API-Erweiterungen dieses Forks getestet:
+
+- [ArchLinux (AUR)](https://aur.archlinux.org/packages/watch-your-lan) von `gilcu3`
+- [Python-Client für die API](https://github.com/drwahl/py-watchyourlanclient) von [drwahl](https://github.com/drwahl)
+- [Umbrel](https://apps.umbrel.com/app/watch-your-lan) von [Jasper](https://github.com/ceramicwhite)
+- [YunoHost](https://apps.yunohost.org/app/watchyourlan)
+
+## Dank
+
+- [aceberg](https://github.com/aceberg) für das ursprüngliche WatchYourLAN
+- Alle Go-Pakete aus den [Abhängigkeiten](https://github.com/gbomacfly/WatchYourLAN/network/dependencies)
+- Favicon und Logo: [Access point icons created by Freepik - Flaticon](https://www.flaticon.com/free-icons/access-point)
+- [Tailwind CSS](https://tailwindcss.com/)

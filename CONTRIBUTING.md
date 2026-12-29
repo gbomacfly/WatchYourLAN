@@ -1,5 +1,7 @@
 # Contributing to WatchYourLAN (fork)
 
+**English** | [Deutsch](CONTRIBUTING.de.md)
+
 Thanks for considering a contribution! This is a fork of
 [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN) - please
 also check whether a given fix or feature makes more sense upstream before
@@ -22,7 +24,11 @@ sending it here.
 - `backend/` - Go (Gin + GORM/SQLite/Postgres), the API and the ARP/port
   scanning logic
 - `frontend/` - SolidJS + TypeScript + Vite + Tailwind, the web UI
-- `docs/` - the [documentation site](https://gbomacfly.github.io/WatchYourLAN/), in English and, under `docs/de/`, in German. Please update both versions; if you don't speak German, say so in the PR
+- `docs/` - the [documentation site](https://gbomacfly.github.io/WatchYourLAN/), in English and, under `docs/de/`, in German
+
+The documentation and the project pages exist in both languages (`CONTRIBUTING.md`
+and `CONTRIBUTING.de.md`, for example). Please update both versions; if you don't
+speak German, say so in the PR.
 
 ## Building locally
 

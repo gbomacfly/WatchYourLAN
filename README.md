@@ -1,7 +1,8 @@
 <h1><a href="https://github.com/gbomacfly/WatchYourLAN">
     <img src="https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/logo.png" width="20" />
 </a>WatchYourLAN</h1>
-<br/>
+
+**English** | [Deutsch](README.de.md)
 
 [![Docker](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/main-docker-all.yml/badge.svg)](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/main-docker-all.yml)
 
