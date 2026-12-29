@@ -3,6 +3,3 @@ contact_links:
   - name: Question or idea / Frage oder Idee
     url: https://github.com/gbomacfly/WatchYourLAN/discussions
     about: Ask questions and talk about ideas in Discussions. / Fragen und Ideen gehören in die Discussions.
-  - name: Security vulnerability / Sicherheitsproblem
-    url: https://github.com/gbomacfly/WatchYourLAN/security
-    about: Please report security problems privately. / Bitte melde Sicherheitsprobleme vertraulich.
