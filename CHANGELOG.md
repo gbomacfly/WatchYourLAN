@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.14.3] - 2026-12-29
+### Added
+- The `.deb` and `.rpm` packages now install a menu entry with an icon. It opens the web GUI and, after asking for your password, starts the service if it isn't running.
+- The packages now contain a full description, license and screenshots for software centers. `curl` and `gawk`, which update the vendor database, are now recommended packages.
+- Docs: how to install on Proxmox VE and TrueNAS.
+### Fixed
+- Updating the `.deb` or `.rpm` package now restarts the running service, so the new version is used right away. Removing the package now stops the service.
+
 ## [Fork 2.14.2] - 2026-12-29
 ### Changed
 - Updated backend dependencies, among them Gin, GORM, Viper, the Prometheus client and Shoutrrr (0.8 to 0.28).

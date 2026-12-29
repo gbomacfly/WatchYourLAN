@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=WatchYourLAN
+GenericName=Network Scanner
+GenericName[de]=Netzwerkscanner
+Comment=Open the WatchYourLAN web GUI in the browser
+Comment[de]=Die Weboberfläche von WatchYourLAN im Browser öffnen
+Exec=/usr/lib/watchyourlan/open
+Icon=watchyourlan
+Terminal=false
+Categories=Network;Monitor;
+Keywords=network;scanner;arp;lan;devices;
+Keywords[de]=Netzwerk;Scanner;ARP;LAN;Geräte;

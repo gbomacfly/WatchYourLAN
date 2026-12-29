@@ -36,7 +36,7 @@ The same image is on Docker Hub as `gbomacfly/watchyourlan`. Images are built fo
 
 ## Linux packages
 
-Every [release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) includes `.deb`, `.rpm`, `.apk` and `.tar.gz` files for `386`, `amd64`, `arm` (v5, v6, v7) and `arm64`. They need `arp-scan` and `tzdata`. To keep the MAC vendor database up to date, also install `curl` and `gawk`.
+Every [release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) includes `.deb`, `.rpm`, `.apk` and `.tar.gz` files for `386`, `amd64`, `arm` (v5, v6, v7) and `arm64`. They need `arp-scan` and `tzdata`. `curl` and `gawk` keep the MAC vendor database up to date. `apt` installs them automatically, otherwise install them yourself.
 
 For Debian and Ubuntu, for example:
 
@@ -45,9 +45,52 @@ sudo apt install ./watchyourlan_*_linux_amd64.deb
 sudo systemctl enable --now watchyourlan
 ```
 
+The service does not start by itself after the installation, because the web GUI has no login. On a desktop, you can also start it from the menu entry **WatchYourLAN**.
+
 Then open `http://<your-server>:8840/config` and enter your interface under **Scan settings**.
 
 The systemd service stores its data in `/etc/watchyourlan/`.
+
+## Proxmox VE
+
+WatchYourLAN runs in a small LXC container, without Docker:
+
+1. Create a container from a Debian template. Connect its network to the bridge of the network you want to scan, usually `vmbr0`. WatchYourLAN only sees devices in that network.
+2. Open the console of the container and install the package. Replace the version with the one from the [latest release](https://github.com/gbomacfly/WatchYourLAN/releases/latest):
+
+   ```sh
+   apt update && apt install -y wget
+   wget https://github.com/gbomacfly/WatchYourLAN/releases/download/v2.14.3/watchyourlan_2.14.3_linux_amd64.deb
+   apt install ./watchyourlan_2.14.3_linux_amd64.deb
+   systemctl enable --now watchyourlan
+   ```
+
+3. Open `http://<container-ip>:8840/config` and enter the interface under **Scan settings**. In a container it is usually `eth0`. `ip link show` lists all interfaces.
+
+## TrueNAS
+
+On TrueNAS versions with Docker apps (24.10 or newer), you can install WatchYourLAN as a custom app:
+
+1. Create a dataset for the data, for example `tank/apps/watchyourlan`.
+2. Open **Apps > Discover Apps**, click the three-dot menu and choose **Install via YAML**.
+3. Enter `watchyourlan` as the name and paste this under **Custom Config**. Adjust the interface, the time zone and the path to your dataset:
+
+   ```yaml
+   services:
+     watchyourlan:
+       image: ghcr.io/gbomacfly/watchyourlan:latest
+       network_mode: host
+       restart: unless-stopped
+       environment:
+         IFACES: "eth0"
+         TZ: "Europe/Berlin"
+       volumes:
+         - /mnt/tank/apps/watchyourlan:/data/WatchYourLAN
+   ```
+
+4. Click **Save** and open `http://<truenas-ip>:8840`.
+
+You can find the interface name in TrueNAS under **Network**. If you use a bridge, enter the bridge, for example `br0`.
 
 ## Homebrew on Linux
 
@@ -67,7 +110,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Otherwise install the package from the new release, or run `brew upgrade watchyourlan`.
+On TrueNAS, update the image of the app. Otherwise install the package from the new release, or run `brew upgrade watchyourlan`.
 
 ## Adding a login
 

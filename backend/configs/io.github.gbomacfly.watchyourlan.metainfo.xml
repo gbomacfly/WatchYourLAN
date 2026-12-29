@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.gbomacfly.watchyourlan</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>WatchYourLAN</name>
+  <summary>Network IP scanner with web GUI</summary>
+  <summary xml:lang="de">Netzwerkscanner mit Weboberfläche</summary>
+  <developer id="io.github.gbomacfly">
+    <name>gbomacfly</name>
+  </developer>
+  <description>
+    <p>WatchYourLAN regularly scans your network, lists all devices and notifies you about new ones. It runs as a background service with a web GUI that opens in your browser.</p>
+    <p xml:lang="de">WatchYourLAN durchsucht regelmäßig dein Netzwerk, listet alle Geräte auf und benachrichtigt dich über neue. Es läuft als Hintergrunddienst mit einer Weboberfläche, die sich im Browser öffnet.</p>
+    <p>Features:</p>
+    <p xml:lang="de">Funktionen:</p>
+    <ul>
+      <li>Online history of each device</li>
+      <li xml:lang="de">Online-Verlauf für jedes Gerät</li>
+      <li>Port scan, tags and Wake-on-LAN</li>
+      <li xml:lang="de">Portscan, Tags und Wake-on-LAN</li>
+      <li>Export to InfluxDB2 and Prometheus</li>
+      <li xml:lang="de">Export nach InfluxDB2 und Prometheus</li>
+    </ul>
+    <p>This is a fork of WatchYourLAN by aceberg.</p>
+    <p xml:lang="de">Dies ist ein Fork von WatchYourLAN von aceberg.</p>
+  </description>
+  <launchable type="desktop-id">io.github.gbomacfly.watchyourlan.desktop</launchable>
+  <icon type="stock">watchyourlan</icon>
+  <categories>
+    <category>Network</category>
+    <category>Monitor</category>
+  </categories>
+  <url type="homepage">https://gbomacfly.github.io/WatchYourLAN/</url>
+  <url type="bugtracker">https://github.com/gbomacfly/WatchYourLAN/issues</url>
+  <url type="vcs-browser">https://github.com/gbomacfly/WatchYourLAN</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>All devices in the network</caption>
+      <caption xml:lang="de">Alle Geräte im Netzwerk</caption>
+      <image>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Details and open ports of a device</caption>
+      <caption xml:lang="de">Details und offene Ports eines Geräts</caption>
+      <image>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -1,5 +1,5 @@
 [Unit]
-Description=watchyourlan
+Description=WatchYourLAN network scanner
 Documentation=https://github.com/gbomacfly/WatchYourLAN
 After=network-online.target
 Wants=network-online.target

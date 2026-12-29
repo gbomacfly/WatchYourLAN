@@ -23,18 +23,58 @@ nfpms:
     - deb
     - rpm
     maintainer: gbomacfly <1981547+gbomacfly@users.noreply.github.com>
-    description: Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN
+    vendor: gbomacfly
+    description: |-
+      Lightweight network IP scanner with web GUI
+      WatchYourLAN regularly scans your network, lists all devices and notifies
+      you about new ones. It records when devices were online, scans ports and
+      exports data to InfluxDB2 and Prometheus.
+
+      It runs as a background service. The web GUI is on port 8840.
+
+      This is a fork of aceberg/WatchYourLAN.
     homepage: https://github.com/gbomacfly/WatchYourLAN
     license: MIT
     section: utils
     dependencies:
     - arp-scan
     - tzdata
+    recommends:
+    # Used to update the MAC vendor database
+    - curl
+    - gawk
+    suggests:
+    # Used by the menu entry
+    - xdg-utils
     contents:
     - src: ./configs/watchyourlan.service
       dst: /lib/systemd/system/watchyourlan.service
+      file_info:
+        mode: 0644
+    - src: ./configs/open.sh
+      dst: /usr/lib/watchyourlan/open
+      file_info:
+        mode: 0755
+    - src: ./configs/io.github.gbomacfly.watchyourlan.desktop
+      dst: /usr/share/applications/io.github.gbomacfly.watchyourlan.desktop
+      file_info:
+        mode: 0644
+    - src: ./configs/io.github.gbomacfly.watchyourlan.metainfo.xml
+      dst: /usr/share/metainfo/io.github.gbomacfly.watchyourlan.metainfo.xml
+      file_info:
+        mode: 0644
+    - src: ../assets/logo.png
+      dst: /usr/share/icons/hicolor/512x512/apps/watchyourlan.png
+      file_info:
+        mode: 0644
+    - src: ./configs/copyright
+      dst: /usr/share/doc/watchyourlan/copyright
+      file_info:
+        mode: 0644
     scripts:
       postinstall: ./configs/postinstall.sh
+      preremove: ./configs/preremove.sh
+      postremove: ./configs/postremove.sh
 
   - id: alpine
     formats:
