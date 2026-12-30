@@ -1,3 +1,5 @@
+import { Host } from "./exports";
+
 // Path under which the web GUI is served, without a slash at the end. Empty at "/", but not
 // behind some reverse proxies such as the ingress of Home Assistant. The server puts it into
 // the <base> element of the page.
@@ -5,9 +7,19 @@ export const basePath = new URL(document.querySelector("base")?.href ?? "/", win
 
 export const apiPath = import.meta.env.DEV ? 'http://0.0.0.0:8840' : basePath;
 
+// Error answers are no data, so they must not get into the lists.
+const getJSON = async (url: string, options?: RequestInit) => {
+  const res = await fetch(url, options);
+  if (!res.ok) {
+    throw new Error((options?.method ?? "GET") + " " + url + " failed: " + res.status);
+  }
+
+  return res.json();
+};
+
 export const apiGetAllHosts = async () => {
   const url = apiPath+'/api/all';
-  const hosts = await (await fetch(url)).json();
+  const hosts = await getJSON(url);
 
   return hosts;
 };
@@ -15,7 +27,7 @@ export const apiGetAllHosts = async () => {
 export const apiGetConfig = async () => {
 
   const url = apiPath+'/api/config';
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -34,7 +46,7 @@ export interface Ifaces {
 export const apiGetIfaces = async (): Promise<Ifaces> => {
 
   const url = apiPath+'/api/ifaces';
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -42,22 +54,17 @@ export const apiGetIfaces = async (): Promise<Ifaces> => {
 // Saves the interfaces, separated by spaces, and starts a scan.
 export const apiSetIfaces = async (ifaces:string): Promise<Ifaces> => {
 
-  const res = await fetch(apiPath+'/api/ifaces', {
+  return getJSON(apiPath+'/api/ifaces', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ Ifaces: ifaces }),
   });
-  if (!res.ok) {
-    throw new Error("Setting the interfaces failed: " + res.status);
-  }
-
-  return res.json();
 };
 
 export const apiSetColor = async (color:string) => {
 
   const url = apiPath+'/api/config/color/'+color;
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -65,7 +72,7 @@ export const apiSetColor = async (color:string) => {
 export const apiGetVersion = async () => {
 
   const url = apiPath+'/api/version';
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -79,23 +86,18 @@ export const apiTestNotify = async () => {
 // Changes only the given fields and returns the updated host.
 export const apiUpdateHost = async (id:number, changes:{ Name?: string, Known?: number }) => {
 
-  const res = await fetch(apiPath+'/api/host/'+id, {
+  return getJSON(apiPath+'/api/host/'+id, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(changes),
   });
-  if (!res.ok) {
-    throw new Error("Updating host " + id + " failed: " + res.status);
-  }
-
-  return res.json();
 };
 
 export const apiSetTags = async (id:number, tags:string[]) => {
 
   const encoded = tags.map(t => encodeURIComponent(t)).join(',');
   const url = apiPath+'/api/tags/'+id+'/'+encoded;
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -103,23 +105,23 @@ export const apiSetTags = async (id:number, tags:string[]) => {
 export const apiGetTags = async (): Promise<string[]> => {
 
   const url = apiPath+'/api/tags';
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
 
-export const apiGetHost = async (id:string) => {
+// Undefined if there is no such host.
+export const apiGetHost = async (id:string): Promise<Host | undefined> => {
 
-  const url = apiPath+'/api/host/'+id;
-  const res = await (await fetch(url)).json();
+  const res = await fetch(apiPath+'/api/host/'+id);
 
-  return res;
+  return res.ok ? res.json() : undefined;
 };
 
 export const apiDelHost = async (id:number) => {
 
   const url = apiPath+'/api/host/del/'+id;
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -127,16 +129,13 @@ export const apiDelHost = async (id:number) => {
 // Removes all devices that are offline, except known ones and those with tags.
 export const apiCleanup = async () => {
 
-  const res = await fetch(apiPath+'/api/cleanup', { method: 'POST' });
-  if (!res.ok) {
-    throw new Error("Removing offline devices failed: " + res.status);
-  }
+  await getJSON(apiPath+'/api/cleanup', { method: 'POST' });
 };
 
 export const apiPortScan = async (ip:string, port:number) => {
 
   const url = apiPath+'/api/port/'+ip+'/'+port;
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -144,21 +143,21 @@ export const apiPortScan = async (ip:string, port:number) => {
 export const apiGetBanner = async (ip:string, port:number): Promise<string> => {
 
   const url = apiPath+'/api/banner/'+ip+'/'+port;
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
 
 export const apiGetHistory = async (mac:string) => {
   const url = apiPath+'/api/history/'+mac+'/?num=210';
-  const hosts = await (await fetch(url)).json();
+  const hosts = await getJSON(url);
 
   return hosts;
 };
 
 export const apiGetHistoryByDate = async (mac:string, date: string) => {
   const url = apiPath+'/api/history/'+mac+'/'+date;
-  const hosts = await (await fetch(url)).json();
+  const hosts = await getJSON(url);
 
   return hosts;
 };
@@ -166,7 +165,7 @@ export const apiGetHistoryByDate = async (mac:string, date: string) => {
 export const apiWOL = async (mac:string) => {
 
   const url = apiPath+'/api/wol/'+mac;
-  const res = await (await fetch(url)).json();
+  const res = await getJSON(url);
 
   return res;
 };
@@ -176,11 +175,11 @@ export const apiWOL = async (mac:string) => {
 export const apiSavePortScan = async (id:number, begin:number, end:number, ports:{Port:number, Banner:string}[]) => {
 
   const url = apiPath+'/api/portscan/'+id;
-  const res = await (await fetch(url, {
+  const res = await getJSON(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ Begin: begin, End: end, Ports: ports }),
-  })).json();
+  });
 
   return res;
 };

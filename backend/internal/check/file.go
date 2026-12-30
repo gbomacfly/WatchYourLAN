@@ -17,8 +17,10 @@ func Path(path string) bool {
 		err = os.MkdirAll(dir, os.ModePerm)
 		IfError(err)
 
-		_, err = os.Create(path)
-		IfError(err)
+		file, err := os.Create(path)
+		if !IfError(err) {
+			IfError(file.Close())
+		}
 
 		return false
 	}

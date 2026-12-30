@@ -2,16 +2,18 @@ import { basePath } from "../functions/api";
 import { t } from "../functions/i18n";
 import { For } from "solid-js"
 import Filter from "../components/Filter"
-import { allHosts, setShow, show } from "../functions/exports"
+import { allHosts, setShow } from "../functions/exports"
 import { stripeClass, stripeColor } from "../functions/ifaceColors"
 import MacHistory from "../components/MacHistory"
 import HistShow from "../components/HistShow"
+import { search } from "../functions/view"
 
 function History() {
 
-  const showStr = localStorage.getItem("histShow") as string;
-  setShow(+showStr);
-  (show() === 0 || isNaN(show())) ? setShow(200) : '';
+  search(""); // there is no search field on this page
+
+  const saved = Number(localStorage.getItem("histShow"));
+  setShow(saved >= 1 ? saved : 200);
 
   return (
     <div class="relative rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">

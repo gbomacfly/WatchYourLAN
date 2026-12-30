@@ -3,9 +3,7 @@ package influx
 import (
 	"context"
 	"crypto/tls"
-	"fmt"
 	"log/slog"
-	"strings"
 
 	"github.com/influxdata/influxdb-client-go/v2"
 
@@ -13,9 +11,12 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 )
 
-// Add - write data to InfluxDB2
-func Add(appConfig models.Conf, oneHist models.Host) {
-	var ctx context.Context
+// Add - write the state of all hosts to InfluxDB2
+func Add(appConfig models.Conf, hosts []models.Host) {
+
+	if len(hosts) == 0 {
+		return
+	}
 
 	client := influxdb2.NewClientWithOptions(appConfig.InfluxAddr, appConfig.InfluxToken,
 		influxdb2.DefaultOptions().
@@ -23,29 +24,19 @@ func Add(appConfig models.Conf, oneHist models.Host) {
 			SetTLSConfig(&tls.Config{
 				InsecureSkipVerify: appConfig.InfluxSkipTLS,
 			}))
+	defer client.Close()
 
-	ctx = context.Background()
-	ping, err := client.Ping(ctx)
-	if ping {
-		writeAPI := client.WriteAPIBlocking(appConfig.InfluxOrg, appConfig.InfluxBucket)
-
-		// Escape special characters in strings
-		oneHist.Name = strings.ReplaceAll(oneHist.Name, " ", "\\ ")
-		oneHist.Name = strings.ReplaceAll(oneHist.Name, ",", "\\,")
-		oneHist.Name = strings.ReplaceAll(oneHist.Name, "=", "\\=")
-		if oneHist.Name == "" {
-			oneHist.Name = "unknown"
-		}
-
-		line := fmt.Sprintf("WatchYourLAN,IP=%s,iface=%s,name=%s,mac=%s,known=%d state=%d", oneHist.IP, oneHist.Iface, oneHist.Name, oneHist.Mac, oneHist.Known, oneHist.Now)
-		// slog.Debug("Writing to InfluxDB", "line", line)
-
-		err = writeAPI.WriteRecord(context.Background(), line)
-		check.IfError(err)
-	} else {
-		slog.Error("Can't connect to InfluxDB server")
-		check.IfError(err)
+	ctx := context.Background()
+	if ping, err := client.Ping(ctx); !ping {
+		slog.Error("Can't connect to InfluxDB server", "error", err)
+		return
 	}
 
-	client.Close()
+	lines := make([]string, 0, len(hosts))
+	for _, host := range hosts {
+		lines = append(lines, line(host)) // line.go
+	}
+
+	writeAPI := client.WriteAPIBlocking(appConfig.InfluxOrg, appConfig.InfluxBucket)
+	check.IfError(writeAPI.WriteRecord(ctx, lines...))
 }

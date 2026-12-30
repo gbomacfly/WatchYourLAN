@@ -1,11 +1,11 @@
 import { t } from "../../functions/i18n";
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, For, onCleanup, Show } from "solid-js";
 import { allHosts, bkpHosts, editNames, tags, selectedIDs, setEditNames, setSelectedIDs } from "../../functions/exports";
 import Filter from "../Filter";
 import Search from "../Search";
 import { getHosts } from "../../functions/atstart";
-import { apiCleanup, apiDelHost, apiGetBanner, apiPortScan, apiSavePortScan, apiSetTags, basePath } from "../../functions/api";
-import { OFFLINE_STREAK, OFFLINE_TIMEOUT_MS } from "../../functions/portscan";
+import { apiCleanup, apiDelHost, apiSetTags, basePath } from "../../functions/api";
+import { portRange, scanPorts } from "../../functions/portscan";
 
 function CardHead() {
 
@@ -13,6 +13,7 @@ function CardHead() {
 
   const handleEditNames = (toggle: boolean) => {
     if (!toggle) {
+      stopScan = true; // its progress and the stop button disappear
       setTagsInput("");
       setSelectedIDs([]);
       getHosts();
@@ -20,7 +21,10 @@ function CardHead() {
     setEditNames(toggle);
   };
 
-  const allSelected = () => allHosts.length > 0 && selectedIDs().length === allHosts.length;
+  // Only what is on the screen. A filter or the search may have hidden selected hosts, and
+  // those must not be deleted or changed without being seen.
+  const selected = () => allHosts.filter(h => selectedIDs().includes(h.ID));
+  const allSelected = () => allHosts.length > 0 && selected().length === allHosts.length;
 
   const handleToggleSelectAll = () => {
     if (allSelected()) {
@@ -31,9 +35,7 @@ function CardHead() {
   };
 
   const handleDel = async () => {
-    const ids = selectedIDs();
-
-    for (let id of ids) {
+    for (const id of selected().map(h => h.ID)) {
       await apiDelHost(id);
     }
 
@@ -71,14 +73,9 @@ function CardHead() {
   const parsedTags = () => tagsInput().split(',').map(t => t.trim()).filter(t => t !== "");
 
   const handleSetTags = async () => {
-    const ids = selectedIDs();
     const newTags = parsedTags();
 
-    if (ids.length === 0) {
-      return;
-    }
-
-    for (let id of ids) {
+    for (const id of selected().map(h => h.ID)) {
       await apiSetTags(id, newTags);
     }
 
@@ -87,125 +84,50 @@ function CardHead() {
     await getHosts();
   };
 
-  // Bulk port scan across all currently selected hosts. Runs one host at a time (each
-  // host still scans its own port range sequentially, same as the single-host scan on
-  // the detail page) and saves results per host via the same /api/portscan endpoint, so
-  // reopening a host's detail page afterwards shows the freshly scanned ports as cached.
+  // Bulk port scan across all selected hosts, one after the other. The results are saved per
+  // host, so its detail page shows them afterwards.
   const [scanBegin, setScanBegin] = createSignal("");
   const [scanEnd, setScanEnd] = createSignal("");
   const [scanning, setScanning] = createSignal(false);
   const [scanStatus, setScanStatus] = createSignal("");
   let stopScan = false;
+  onCleanup(() => { stopScan = true; });
 
   const handlePortScan = async () => {
-    const ids = selectedIDs();
-    if (ids.length === 0) {
-      return;
-    }
+    // Copies, because the list changes while this is running
+    const hosts = selected().map(h => ({ ...h }));
 
-    let begin = Number(scanBegin());
-    if (Number.isNaN(begin) || begin < 1 || begin > 65535) {
-      begin = 1;
-    }
-    let end = Number(scanEnd());
-    if (Number.isNaN(end) || end < 1 || end > 65535) {
-      end = 65535;
-    }
+    const [begin, end] = portRange(scanBegin(), scanEnd());
 
     stopScan = false;
     setScanning(true);
 
-    // Wrapped so scanning() and scanStatus() always get reset when this finishes - even
-    // if something unexpected throws - rather than leaving the toolbar stuck in "scanning"
-    // forever with the button disabled and no way to recover short of reloading the page.
-    try {
-      for (let hi = 0; hi < ids.length; hi++) {
-        if (stopScan) {
-          break;
-        }
-        const id = ids[hi];
-        const host = allHosts.find(h => h.ID === id);
-        if (!host) {
-          continue;
-        }
-
-        // Skip hosts already known to be offline - no point spending ~3s per port
-        // finding out what a single check would already tell us. Now reflects each
-        // host's last ARP scan result (refreshed every minute, see atstart.ts), so this
-        // can occasionally be stale for a few seconds, but that's the same status the
-        // rest of the UI (online dot, filters, ...) already relies on everywhere else.
-        if (host.Now !== 1) {
-          setScanStatus(t("bulkOffline", { n: hi + 1, total: ids.length, name: host.Name || host.IP }));
-          continue;
-        }
-
-        const found: number[] = [];
-        const bannersMap: Record<number, string> = {};
-        const bannerFetches: Promise<void>[] = [];
-
-        // Counts consecutive checks that took about as long as the backend's own connect
-        // timeout without finding the port open - a strong sign this host stopped
-        // answering at all (e.g. it was switched off mid-scan), rather than genuinely
-        // having lots of closed ports (those come back fast). Once seen a few times in a
-        // row, stop wasting time on this host's remaining ports and move on to the next.
-        let slowStreak = 0;
-        let lastPort = begin - 1;
-        let wentOffline = false;
-
-        try {
-          for (let port = begin; port <= end; port++) {
-            if (stopScan) {
-              break;
-            }
-            setScanStatus(t("bulkPort", { n: hi + 1, total: ids.length, name: host.Name || host.IP, port }));
-
-            const startedAt = performance.now();
-            const open = await apiPortScan(host.IP, port);
-            const elapsed = performance.now() - startedAt;
-            lastPort = port;
-
-            if (open) {
-              slowStreak = 0;
-              found.push(port);
-              bannerFetches.push(
-                apiGetBanner(host.IP, port)
-                  .then(banner => { bannersMap[port] = banner || ""; })
-                  .catch(() => { bannersMap[port] = ""; })
-              );
-            } else if (elapsed >= OFFLINE_TIMEOUT_MS) {
-              slowStreak++;
-              if (slowStreak >= OFFLINE_STREAK) {
-                wentOffline = true;
-                setScanStatus(t("bulkUnreachable", { n: hi + 1, total: ids.length, name: host.Name || host.IP }));
-                break;
-              }
-            } else {
-              slowStreak = 0;
-            }
-          }
-
-          // Only persist a host's results once its own range finished or it was skipped
-          // for going offline (mirrors the single-host scan's rule) - if the user hit
-          // Stop mid-host, leave its previously saved results untouched rather than
-          // saving a partial scan as if complete. When it went offline, only the range
-          // actually checked (begin..lastPort) is persisted - the backend only replaces
-          // results within the range it's told was scanned, so ports never looked at
-          // (beyond lastPort) aren't wrongly marked as scanned-and-closed.
-          if (!stopScan) {
-            await Promise.all(bannerFetches);
-            const ports = found.map(port => ({ Port: port, Banner: bannersMap[port] ?? "" }));
-            await apiSavePortScan(id, begin, wentOffline ? lastPort : end, ports);
-          }
-        } catch (err) {
-          // A single host's scan/save failing outright shouldn't abort the whole batch -
-          // log it and move on to the next selected host.
-          console.error("Bulk port scan failed for host " + id, err);
-        }
+    for (const [i, host] of hosts.entries()) {
+      if (stopScan) {
+        break;
       }
-    } finally {
-      setScanning(false);
-      setScanStatus("");
+      const place = { n: i + 1, total: hosts.length, name: host.Name || host.IP };
+
+      // Skip hosts that were offline in the last ARP scan - no point spending ~3s per port
+      // finding out what we already know.
+      if (host.Now !== 1) {
+        setScanStatus(t("bulkOffline", place));
+        continue;
+      }
+
+      const { ended } = await scanPorts(host, begin, end, {
+        onPort: port => setScanStatus(t("bulkPort", { ...place, port })),
+        onOpen: () => {},
+        onBanner: () => {},
+        stopped: () => stopScan,
+      });
+      if (ended === "unreachable") {
+        setScanStatus(t("bulkUnreachable", place));
+      }
     }
+
+    setScanning(false);
+    setScanStatus("");
   };
 
   const handleStopScan = () => {
@@ -265,7 +187,7 @@ function CardHead() {
           <button
             type="button"
             onClick={handleSetTags}
-            disabled={selectedIDs().length === 0}
+            disabled={selected().length === 0}
             title={parsedTags().length === 0 ? t("removeTagsTitle") : t("setTagsTitle")}
             class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
           >
@@ -274,10 +196,11 @@ function CardHead() {
           <button
             type="button"
             onClick={handleDel}
+            disabled={selected().length === 0}
             title={t("deleteSelected")}
-            class="px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 whitespace-nowrap"
+            class="px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {t("delete")}
+            {t("delete")}{selected().length > 0 ? " (" + selected().length + ")" : ""}
           </button>
           <input
             type="text"
@@ -300,7 +223,7 @@ function CardHead() {
           <button
             type="button"
             onClick={handlePortScan}
-            disabled={selectedIDs().length === 0 || scanning()}
+            disabled={selected().length === 0 || scanning()}
             title={t("portScanTitle")}
             class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
           >

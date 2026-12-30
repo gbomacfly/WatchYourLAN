@@ -1,11 +1,7 @@
 import { t } from "../functions/i18n";
-import { searchFunc } from "../functions/search";
+import { search, searchText } from "../functions/view";
 
 function Search() {
-
-  const handleSearch = (s: string) => {
-      searchFunc(s);
-  };
 
   return (
     <div class="relative w-full sm:w-64">
@@ -13,7 +9,8 @@ function Search() {
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
       </svg>
       <input
-        onInput={e => handleSearch(e.target.value)}
+        value={searchText()}
+        onInput={e => search(e.target.value)}
         placeholder={t("searchPlaceholder")}
         aria-label={t("search")}
         class="w-full pl-9 pr-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"

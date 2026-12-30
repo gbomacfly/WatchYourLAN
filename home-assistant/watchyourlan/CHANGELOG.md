@@ -2,6 +2,11 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.22.0
+
+- Notifications can contain a link. Enter the address in the configuration of WatchYourLAN under **Address of this page**.
+- Many fixes: Filters, search and sorting work together, deleting only affects the devices you see, and port scans stay with their device. Changes made during a scan are no longer lost.
+
 ## 2.21.0
 
 - New page **Free IPs**: shows which addresses in your network are not in use.

@@ -48,7 +48,7 @@ function HostPage() {
     if (!id) {
       return undefined;
     }
-    return apiGetHost(id);
+    return apiGetHost(id).catch(() => undefined);
   });
 
   // Left/Right arrow keys step to the previous/next device, same as the buttons - but
@@ -87,7 +87,9 @@ function HostPage() {
   });
 
   return (
-    <Show when={currentHost()} fallback={<div class="text-sm text-slate-500 dark:text-slate-400">{t("loading")}</div>}>
+    <Show when={currentHost()} fallback={
+      <p role="status" class="text-sm text-slate-500 dark:text-slate-400">{currentHost.loading ? t("loading") : t("hostNotFound")}</p>
+    }>
       {(host) => (
         <div class="relative flex flex-col gap-4">
           <h1 class="sr-only">{host().Name || host().IP}</h1>
@@ -118,7 +120,10 @@ function HostPage() {
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             <HostCard host={host()}></HostCard>
-            <Ping IP={host().IP} host={host()}></Ping>
+            {/* Starts over for every device, a running scan belongs to the device it was started on */}
+            <Show when={host().ID} keyed>
+              <Ping host={host()}></Ping>
+            </Show>
           </div>
           <HistCard mac={host().Mac}></HistCard>
         </div>

@@ -4,6 +4,7 @@ import (
 	"log"
 	"log/slog"
 	"os"
+	"sync/atomic"
 	"time"
 
 	sqlite "github.com/aceberg/gorm-sqlite"
@@ -18,14 +19,12 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 )
 
-var db *gorm.DB
+// The connection can be replaced while the scan uses it, see Connect
+var current atomic.Pointer[gorm.DB]
 var gormConf *gorm.Config
 
 // Start working with DB
 func Start() {
-	var tab *gorm.DB
-	var err error
-
 	newLogger := logger.New(
 		log.New(os.Stdout, "\r\n", log.LstdFlags),
 		logger.Config{
@@ -44,43 +43,52 @@ func Start() {
 	}
 
 	Connect()
-
-	// Migrate the schema
-	tab = db.Table("now")
-	err = tab.AutoMigrate(&models.Host{})
-	check.IfError(err)
-
-	tab = db.Table("history")
-	err = tab.AutoMigrate(&models.Host{})
-	check.IfError(err)
 }
 
-// Connect - choose DB and connect
+// from starts a query on a table
+func from(table string) *gorm.DB {
+	return current.Load().Table(table)
+}
+
+// Connect - choose DB, connect and create or update its tables
 func Connect() {
-	var err error
-	var pgFail bool
 
 	if conf.AppConfig.UseDB == "postgres" {
-		db, err = gorm.Open(postgres.Open(conf.AppConfig.PGConnect), gormConf)
+		db, err := gorm.Open(postgres.Open(conf.AppConfig.PGConnect), gormConf)
 
-		if err != nil {
-			pgFail = true
-
-			slog.Error("PostgreSQL connection error:", "err", err)
-			slog.Warn("Falling back to SQLite")
-		} else {
+		if err == nil {
 			slog.Info("Connected to DB: PostgreSQL")
+			use(db)
+			return
 		}
+		slog.Error("PostgreSQL connection error:", "err", err)
+		slog.Warn("Falling back to SQLite")
 	}
 
-	if pgFail || conf.AppConfig.UseDB != "postgres" {
-
-		db, err = gorm.Open(sqlite.Open(conf.AppConfig.DBPath), gormConf)
-
-		if !check.IfError(err) {
-			slog.Info("Connected to DB: SQLite")
-			db.Exec("PRAGMA journal_mode = wal;")
-			db.Exec("PRAGMA busy_timeout = 5000;")
+	db, err := gorm.Open(sqlite.Open(conf.AppConfig.DBPath), gormConf)
+	if err != nil {
+		slog.Error("Can't open the DB", "path", conf.AppConfig.DBPath, "err", err)
+		if current.Load() == nil {
+			os.Exit(1)
 		}
+		return // keep using the old one
 	}
+	slog.Info("Connected to DB: SQLite")
+	db.Exec("PRAGMA journal_mode = wal;")
+	use(db)
+
+	// SQLite allows only one writer at a time. With several connections, writing would
+	// sometimes fail with "database is locked".
+	if pool, err := db.DB(); !check.IfError(err) {
+		pool.SetMaxOpenConns(1)
+	}
+	db.Exec("PRAGMA busy_timeout = 5000;") // other programs may use the file as well
+}
+
+func use(db *gorm.DB) {
+
+	for _, table := range []string{"now", "history"} {
+		check.IfError(db.Table(table).AutoMigrate(&models.Host{}))
+	}
+	current.Store(db)
 }

@@ -1,13 +1,13 @@
 import { t } from "../functions/i18n";
 import { For, onMount, createMemo, lazy, Show } from "solid-js";
 
-import { activeFilter, allHosts, appConfig, bkpHosts, hostsLoaded, setHistUpdOnFilter } from "../functions/exports";
+import { allHosts, appConfig, bkpHosts, hostsLoaded } from "../functions/exports";
 
 import TableRow from "../components/Body/TableRow";
 import TableHead from "../components/Body/TableHead";
 import CardHead from "../components/Body/CardHead";
 import { getHosts } from "../functions/atstart";
-import { filterFunc } from "../functions/filter";
+import { filterBy, filters, resetFilters } from "../functions/view";
 
 // Only needed until the first devices are found
 const NoHosts = lazy(() => import("../components/Body/NoHosts"));
@@ -32,7 +32,7 @@ function Body() {
   });
 
   const tiles = () => [
-    { label: t("total"), value: stats().total, color: "text-slate-800 dark:text-slate-100", field: "ID" as const, filterValue: 0 },
+    { label: t("total"), value: stats().total, color: "text-slate-800 dark:text-slate-100", field: null, filterValue: 0 },
     { label: t("online"), value: stats().online, color: "text-emerald-600 dark:text-emerald-400", field: "Now" as const, filterValue: 1 },
     { label: t("offline"), value: stats().offline, color: "text-slate-500 dark:text-slate-400", field: "Now" as const, filterValue: 0 },
     { label: t("known"), value: stats().known, color: "text-brand-600 dark:text-brand-400", field: "Known" as const, filterValue: 1 },
@@ -40,11 +40,14 @@ function Body() {
   ];
 
   const isActive = (tile: ReturnType<typeof tiles>[number]) =>
-    activeFilter().field === tile.field && activeFilter().value == tile.filterValue;
+    tile.field === null ? Object.keys(filters()).length === 0 : filters()[tile.field] === String(tile.filterValue);
 
   const handleTileClick = (tile: ReturnType<typeof tiles>[number]) => {
-    filterFunc(tile.field, tile.filterValue);
-    setHistUpdOnFilter(true);
+    if (tile.field === null) {
+      resetFilters();
+    } else {
+      filterBy(tile.field, tile.filterValue);
+    }
   };
 
   return (

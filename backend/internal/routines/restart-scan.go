@@ -2,24 +2,30 @@ package routines
 
 import (
 	"log/slog"
+	"sync"
 
 	"github.com/gbomacfly/WatchYourLAN/internal/conf"
 )
 
 var (
-	quitScan = make(chan bool)
+	rescan    = make(chan struct{}, 1)
+	startOnce sync.Once
 )
 
-// ScanRestart - start or update routines
+// ScanRestart - start the scan routine, or make it scan again right away. If a scan is
+// running, the next one starts when it has finished: two at the same time would add new
+// hosts twice.
 func ScanRestart() {
-
-	close(quitScan)
 
 	slog.Info("Restarting scan routine")
 	setLogLevel()
 
-	quitScan = make(chan bool)
-	go startScan(quitScan) // scan-routine.go
+	select {
+	case rescan <- struct{}{}:
+	default: // already requested
+	}
+
+	startOnce.Do(func() { go scanLoop(rescan, scan) }) // scan-routine.go
 }
 
 func setLogLevel() {

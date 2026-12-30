@@ -29,14 +29,14 @@ Gibt den Verlauf des Geräts mit dieser `mac` zurück, gefiltert nach `date`. Er
 GET /api/history/:mac?num=20
 ```
 
-Gibt nur die letzten 20 Einträge im Verlauf des Geräts mit dieser `mac` zurück.
+Gibt nur die letzten 20 Einträge im Verlauf des Geräts mit dieser `mac` zurück. Ohne `num` sind es 200.
 
 
 ```http
 GET /api/host/:id
 ```
 
-Gibt das Gerät mit dieser `id` als `json` zurück.
+Gibt das Gerät mit dieser `id` als `json` zurück, oder 404, wenn es das Gerät nicht gibt. Das gilt auch für alle anderen Anfragen mit einer `id`.
 
 
 ```http
@@ -179,7 +179,7 @@ Entfernt alle Geräte, die gerade offline sind. Bekannte Geräte, Geräte mit Ta
 GET /api/host/add/:mac?name=&ip=&hw=
 ```
 
-Fügt ein Gerät mit dieser `mac` hinzu. `name`, `ip` und `hw` (Hardware) sind optional. Gibt das Gerät zurück, oder das vorhandene, wenn die `mac` schon bekannt ist.
+Fügt ein Gerät mit dieser `mac` hinzu. `name`, `ip` und `hw` (Hardware) sind optional. Gibt das Gerät zurück, das vorhandene, wenn die `mac` schon bekannt ist, oder 400, wenn sie ungültig ist.
 
 
 ```http

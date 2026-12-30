@@ -22,13 +22,14 @@ Environment variables win: if one is set, it replaces changes made in the GUI af
 | `COLOR` | `light`, `dark` or `system` (follows the browser's OS-level preference) | system (in this fork's docker-compose.yml) |
 | `UI_LANGUAGE` | Language of the web GUI: `en`, `de` or `auto` (follows the browser, English if it uses another language) | auto |
 | `SHOUTRRR_URL` | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://nicholas-fedor.github.io/shoutrrr/) | |
+| `GUI_URL` | Address of the web GUI for the link in notifications (Example: `https://wyl.example.com`). If empty, the IP address of the device is used. | |
 
 ## Scan settings
 
 | Variable  | Description | Default |
 | --------  | ----------- | ------- |
 | `IFACES` | Interfaces to scan. Could be one or more, separated by space. See [VLANs and arp-scan](VLAN_ARP_SCAN.md). | |
-| `TIMEOUT` | Time between scans (seconds). WatchYourLAN checks once a minute whether a scan is due. | 120 |
+| `TIMEOUT` | Time between scans (seconds). At least 60. | 120 |
 | `ARP_ARGS` | Arguments for `arp-scan`. Enable `debug` log level to see resulting command. (Example: `-r 1`). See [VLANs and arp-scan](VLAN_ARP_SCAN.md). | |
 | `ARP_STRS` `ARP_STRS_JOINED` | See [VLANs and arp-scan](VLAN_ARP_SCAN.md). | |
 | `IFACE_COLORS` | Colors for the interfaces, as `INTERFACE=#RRGGBB` separated by `;` (Example: `br0=#2563eb;br1=#16a34a`). See [User Guide](USER_GUIDE.md#interface-colors). | |
@@ -76,6 +77,7 @@ The file is called `config_v2.yaml` and is in the config folder: `/data/WatchYou
 ```yaml
 arp_args: ""
 color: system
+gui_url: ""
 host: 0.0.0.0
 ifaces: enp4s0
 influx_addr: ""

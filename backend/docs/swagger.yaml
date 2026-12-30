@@ -1,5 +1,12 @@
 basePath: /api/
 definitions:
+  api.hostChanges:
+    properties:
+      known:
+        type: integer
+      name:
+        type: string
+    type: object
   api.ifacesRequest:
     properties:
       ifaces:
@@ -18,23 +25,16 @@ definitions:
           type: string
         type: array
     type: object
-  netifaces.Iface:
+  api.portScanSaveRequest:
     properties:
-      address:
-        description: IPv4 address with prefix length, for example 192.168.1.20/24
-        type: string
-      default:
-        description: has the default route, so it's most likely the right one
-        type: boolean
-      name:
-        type: string
-    type: object
-  api.hostChanges:
-    properties:
-      known:
+      begin:
         type: integer
-      name:
-        type: string
+      end:
+        type: integer
+      ports:
+        items:
+          $ref: '#/definitions/models.PortScanEntry'
+        type: array
     type: object
   models.Conf:
     properties:
@@ -52,7 +52,13 @@ definitions:
         type: string
       dirPath:
         type: string
+      guiURL:
+        description: GuiURL - address of the web GUI for links in notifications, empty is automatic
+        type: string
       host:
+        type: string
+      ifaceColors:
+        description: IfaceColors - colors of the interfaces, "eth0=#2563eb;wlan0=#16a34a" (see internal/ifacecolor)
         type: string
       ifaces:
         type: string
@@ -74,12 +80,8 @@ definitions:
         type: string
       logLevel:
         type: string
-      ifaceColors:
-        description: 'IfaceColors - colors of the interfaces, "eth0=#2563eb;wlan0=#16a34a" (see internal/ifacecolor)'
-        type: string
       macVendors:
-        description: MacVendors - custom vendor names, "PREFIX=Name" per line (see
-          internal/macvendor)
+        description: MacVendors - custom vendor names, "PREFIX=Name" per line (see internal/macvendor)
         type: string
       nodePath:
         type: string
@@ -113,8 +115,6 @@ definitions:
         type: string
       dns:
         type: string
-      group:
-        type: string
       hw:
         type: string
       id:
@@ -131,6 +131,29 @@ definitions:
         type: string
       now:
         type: integer
+      portScan:
+        $ref: '#/definitions/models.PortScanResult'
+      tags:
+        items:
+          type: string
+        type: array
+    type: object
+  models.PortScanEntry:
+    properties:
+      banner:
+        type: string
+      port:
+        type: integer
+    type: object
+  models.PortScanResult:
+    properties:
+      ports:
+        items:
+          $ref: '#/definitions/models.PortScanEntry'
+        type: array
+      scannedAt:
+        description: empty if the host was never scanned
+        type: string
     type: object
   models.Stat:
     properties:
@@ -145,6 +168,17 @@ definitions:
       unknown:
         type: integer
     type: object
+  netifaces.Iface:
+    properties:
+      address:
+        description: IPv4 address with prefix length, for example 192.168.1.20/24
+        type: string
+      default:
+        description: has the default route, so it's most likely the right one
+        type: boolean
+      name:
+        type: string
+    type: object
 info:
   contact:
     url: https://github.com/gbomacfly/WatchYourLAN
@@ -153,7 +187,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
   title: WatchYourLAN API
-  version: "0.1"
+  version: '0.1'
 paths:
   /all:
     get:
@@ -161,7 +195,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             items:
@@ -172,9 +206,7 @@ paths:
       - hosts
   /banner/{addr}/{port}:
     get:
-      description: 'Best-effort: connects to an already-open TCP port and reads whatever
-        greeting it offers (SSH/FTP/SMTP/...), or sends a minimal HTTP HEAD request
-        otherwise. Empty string if nothing useful came back.'
+      description: 'Best-effort: connects to an already-open TCP port and reads whatever greeting it offers (SSH/FTP/SMTP/...), or sends a minimal HTTP HEAD request otherwise. Empty string if nothing useful came back.'
       parameters:
       - description: IP address or hostname
         in: path
@@ -189,7 +221,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: banner text, possibly empty
           schema:
             type: string
@@ -217,7 +249,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             $ref: '#/definitions/models.Conf'
@@ -245,62 +277,28 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
+          schema:
+            type: string
+        '400':
+          description: invalid host id
+          schema:
+            type: string
+        '404':
+          description: host not found
           schema:
             type: string
       summary: Edit host
       tags:
       - hosts
-  /group/{id}/{name}:
-    get:
-      description: Assign a host to a group. Pass an empty trailing segment (e.g.
-        "/group/5/") to remove the host from its group
-      parameters:
-      - description: Host ID
-        in: path
-        name: id
-        required: true
-        type: string
-      - description: Group name, empty to unset
-        in: path
-        name: name
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/models.Host'
-      summary: Set host group
-      tags:
-      - hosts
-  /groups:
-    get:
-      description: Retrieve a sorted list of distinct, non-empty group names currently
-        in use
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            items:
-              type: string
-            type: array
-      summary: Get all groups
-      tags:
-      - hosts
   /history:
     get:
-      description: Retrieve the complete history of all hosts. Not recommended, the
-        output can be a lot
+      description: Retrieve the complete history of all hosts. Not recommended, the output can be a lot
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             items:
@@ -311,23 +309,21 @@ paths:
       - history
   /history/{mac}:
     get:
-      description: Retrieve the latest history entries for a specific host by MAC
-        address
+      description: Retrieve the latest history entries for a specific host by MAC address
       parameters:
       - description: MAC address of the host
         in: path
         name: mac
         required: true
         type: string
-      - description: Number of history entries to return
+      - description: Number of history entries to return, 200 if omitted
         in: query
         name: num
-        required: true
         type: integer
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             items:
@@ -338,13 +334,17 @@ paths:
       - history
   /history/{mac}/{date}:
     get:
-      description: |-
-        Retrieve history for a specific host on a given date
+      description: 'Retrieve history for a specific host on a given date
+
         The date format is flexible and can be:
+
         - Year only: `2025`
+
         - Year + month: `2025-09`
+
         - Full date: `2025-09-06`
-        - Full timestamp: `2025-09-06 00:58:26`
+
+        - Full timestamp: `2025-09-06 00:58:26`'
       parameters:
       - description: MAC address of the host
         in: path
@@ -359,7 +359,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             items:
@@ -368,57 +368,11 @@ paths:
       summary: Get history by date
       tags:
       - history
-  /host/{id}:
-    get:
-      description: Retrieve detailed information about a host by its unique ID
-      parameters:
-      - description: Host ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/models.Host'
-      summary: Get host by ID
-      tags:
-      - hosts
-    post:
-      consumes:
-      - application/json
-      description: Change a host's name and/or known status (0 or 1). Fields that
-        are not sent stay as they are
-      parameters:
-      - description: Host ID
-        in: path
-        name: id
-        required: true
-        type: string
-      - description: Fields to change
-        in: body
-        name: changes
-        required: true
-        schema:
-          $ref: '#/definitions/api.hostChanges'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/models.Host'
-      summary: Update host
-      tags:
-      - hosts
   /host/add/{mac}:
     get:
-      description: |-
-        Add host by MAC, with optional Name, IP, Hardware
-        Returns `models.Host` with this MAC form DB, either just added or existing
+      description: 'Add host by MAC, with optional Name, IP, Hardware
+
+        Returns `models.Host` with this MAC form DB, either just added or existing'
       parameters:
       - description: Host MAC
         in: path
@@ -440,10 +394,14 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             $ref: '#/definitions/models.Host'
+        '400':
+          description: invalid MAC address
+          schema:
+            type: string
       summary: Add host manually
       tags:
       - hosts
@@ -459,11 +417,80 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             type: string
+        '400':
+          description: invalid host id
+          schema:
+            type: string
+        '404':
+          description: host not found
+          schema:
+            type: string
       summary: Delete host
+      tags:
+      - hosts
+  /host/{id}:
+    get:
+      description: Retrieve detailed information about a host by its unique ID
+      parameters:
+      - description: Host ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Host'
+        '400':
+          description: invalid host id
+          schema:
+            type: string
+        '404':
+          description: host not found
+          schema:
+            type: string
+      summary: Get host by ID
+      tags:
+      - hosts
+    post:
+      consumes:
+      - application/json
+      description: Change a host's name and/or known status (0 or 1). Fields that are not sent stay as they are
+      parameters:
+      - description: Host ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to change
+        in: body
+        name: changes
+        required: true
+        schema:
+          $ref: '#/definitions/api.hostChanges'
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Host'
+        '400':
+          description: invalid host id or value
+          schema:
+            type: string
+        '404':
+          description: host not found
+          schema:
+            type: string
+      summary: Update host
       tags:
       - hosts
   /ifaces:
@@ -512,7 +539,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             type: string
@@ -536,11 +563,46 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: true if open, false if closed
           schema:
             type: boolean
       summary: Check port state
+      tags:
+      - network
+  /portscan/{id}:
+    post:
+      consumes:
+      - application/json
+      description: 'Persist the results of scanning a port range (open ports + banners) for a host, merging them into any previously saved results: existing entries inside [begin, end] are replaced, entries outside that range are kept as-is. The scan timestamp is set server-side to the time of saving.'
+      parameters:
+      - description: Host ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Scanned range and the open ports found within it
+        in: body
+        name: scan
+        required: true
+        schema:
+          $ref: '#/definitions/api.portScanSaveRequest'
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Host'
+        '400':
+          description: invalid host id or port range
+          schema:
+            type: string
+        '404':
+          description: host not found
+          schema:
+            type: string
+      summary: Save port scan results
       tags:
       - network
   /rescan:
@@ -549,7 +611,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             type: string
@@ -567,20 +629,67 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             $ref: '#/definitions/models.Stat'
       summary: Get network status
       tags:
       - system
+  /tags:
+    get:
+      description: Retrieve a sorted list of distinct, non-empty tags currently in use across all hosts
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            items:
+              type: string
+            type: array
+      summary: Get all tags
+      tags:
+      - hosts
+  /tags/{id}/{name}:
+    get:
+      description: Replace a host's tags with a comma-separated list (e.g. "Network,IoT"). Pass an empty trailing segment (e.g. "/tags/5/") to clear all tags
+      parameters:
+      - description: Host ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Comma-separated tag list, empty to clear
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Host'
+        '400':
+          description: invalid host id
+          schema:
+            type: string
+        '404':
+          description: host not found
+          schema:
+            type: string
+      summary: Set host tags
+      tags:
+      - hosts
   /version:
     get:
       description: Returns the current running version of the application
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: OK
           schema:
             type: string
@@ -599,11 +708,11 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        '200':
           description: true if sent successfully
           schema:
             type: boolean
       summary: Send Wake-on-LAN packet
       tags:
       - network
-swagger: "2.0"
+swagger: '2.0'

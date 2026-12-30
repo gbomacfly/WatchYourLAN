@@ -1,184 +1,77 @@
 import { t } from "../../functions/i18n";
-import { createEffect, createSignal, For, Show } from "solid-js";
-import { apiGetBanner, apiPortScan, apiSavePortScan } from "../../functions/api";
+import { createSignal, For, onCleanup, Show } from "solid-js";
+import { Host } from "../../functions/exports";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass, primaryBtnClass, secondaryBtnClass } from "../Config/formStyles";
 import { getWellKnownPortName } from "../../functions/wellKnownPorts";
-import { OFFLINE_STREAK, OFFLINE_TIMEOUT_MS } from "../../functions/portscan";
+import { portRange, scanPorts } from "../../functions/portscan";
 
-function Ping(_props: any) {
-
-  let stop = false;
-  let lastLoadedHostId: number | undefined;
+// Belongs to one host. HostPage creates it anew when another one is shown.
+function Ping(_props: { host: Host }) {
 
   const [beginStr, setBegin] = createSignal("");
   const [endStr, setEnd] = createSignal("");
-  const [curPort, setCurPort] = createSignal("");
-  const [foundPorts, setFoundPorts] = createSignal<number[]>([]);
-  // Banner grabbing is best-effort and can take a couple seconds per port (protocols that
-  // don't greet first need a timeout before we fall back to an HTTP request) - so it runs
-  // in the background per found port instead of blocking the scan loop. undefined = not
-  // fetched yet, "" = fetched but nothing came back, non-empty = the banner text.
-  const [banners, setBanners] = createSignal<Record<number, string | undefined>>({});
-  // When this scan's results were last saved (either loaded from a previous scan, or just
-  // persisted after finishing a fresh one) - empty means this host has never been scanned.
-  const [scannedAt, setScannedAt] = createSignal("");
+
+  // Starts with the results of the last scan
+  const cached = _props.host.PortScan?.Ports ?? [];
+  const [foundPorts, setFoundPorts] = createSignal<number[]>(cached.map(p => p.Port));
+  // undefined = not fetched yet, "" = fetched but nothing came back
+  const [banners, setBanners] = createSignal<Record<number, string | undefined>>(
+    Object.fromEntries(cached.map(p => [p.Port, p.Banner ?? ""])));
+  const [scannedAt, setScannedAt] = createSignal(_props.host.PortScan?.ScannedAt ?? ""); // empty = never
+
+  const [curPort, setCurPort] = createSignal(0); // 0 = no scan
+  const [rest, setRest] = createSignal<[number, number]>(); // what is left of a paused scan
   const [saving, setSaving] = createSignal(false);
-  // Set when the scan stopped early because the host stopped answering (rather than
-  // because the user hit Stop, or because it ran to completion) - see handleScan.
-  const [offlineNote, setOfflineNote] = createSignal("");
+  // Why the scan stopped early, unless the user stopped it
+  const [endNote, setEndNote] = createSignal("");
 
-  // Load a host's previously saved scan results whenever the host prop (re)loads or changes -
-  // e.g. arriving fresh on the page, or navigating from one host's detail page to another's.
-  // Skipped while a scan of this host is actively running, so it doesn't clobber live progress.
-  createEffect(() => {
-    const host = _props.host;
-    if (!host?.ID || host.ID === lastLoadedHostId || curPort() !== "") {
-      return;
-    }
-    lastLoadedHostId = host.ID;
+  let stop = false;
+  onCleanup(() => { stop = true; }); // what was checked so far is still saved
 
-    const cachedPorts = host.PortScan?.Ports ?? [];
-    setFoundPorts(cachedPorts.map((p: any) => p.Port));
-    const cachedBanners: Record<number, string | undefined> = {};
-    for (const p of cachedPorts) {
-      cachedBanners[p.Port] = p.Banner ?? "";
-    }
-    setBanners(cachedBanners);
-    setScannedAt(host.PortScan?.ScannedAt ?? "");
-  });
+  const running = () => curPort() !== 0 && rest() === undefined;
 
-  const fetchBanner = async (port: number) => {
-    try {
-      const banner = await apiGetBanner(_props.IP, port);
-      setBanners(prev => ({ ...prev, [port]: banner || "" }));
-      return banner;
-    } catch (err) {
-      console.error("Failed to fetch banner for port " + port, err);
-      setBanners(prev => ({ ...prev, [port]: "" }));
-      return "";
-    }
-  };
-
-  // Sends only the ports found within [begin, end] - the backend merges those into any
-  // previously saved results, replacing just that range and leaving ports outside it
-  // (found by an earlier, wider or differently-ranged scan) untouched.
-  const persistResults = async (begin: number, end: number) => {
-    if (!_props.host?.ID) {
-      return;
-    }
-    setSaving(true);
-    try {
-      const ports = foundPorts()
-        .filter(p => p >= begin && p <= end)
-        .map(port => ({ Port: port, Banner: banners()[port] ?? "" }));
-      const updated = await apiSavePortScan(_props.host.ID, begin, end, ports);
-      setScannedAt(updated?.PortScan?.ScannedAt ?? "");
-    } catch (err) {
-      console.error("Failed to save port scan results", err);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleScan = async () => {
+  const scan = async (begin: number, end: number) => {
     stop = false;
-
-    let begin = Number(beginStr());
-    if (Number.isNaN(begin) || begin < 1 || begin > 65535) {
-      begin = 1;
-    }
-    let end = Number(endStr());
-    if (Number.isNaN(end) || end < 1 || end > 65535) {
-      end = 65535;
-    }
-
-    // Only clear the ports within the range about to be (re)scanned - ports already
-    // found outside it (from an earlier scan of a different range) stay displayed.
-    const keptPorts = foundPorts().filter(p => p < begin || p > end);
-    const keptBanners = banners();
-    setFoundPorts(keptPorts);
-    setBanners(Object.fromEntries(keptPorts.map(p => [p, keptBanners[p]])));
+    setRest(undefined);
+    setEndNote("");
     setScannedAt("");
-    setOfflineNote("");
+    setCurPort(begin);
+    // Only clear the ports that are about to be (re)scanned, others stay displayed
+    setFoundPorts(foundPorts().filter(p => p < begin || p > end));
 
-    const bannerFetches: Promise<string>[] = [];
+    const { ended, last, saved } = await scanPorts(_props.host, begin, end, {
+      onPort: setCurPort,
+      onOpen: port => {
+        setBanners(prev => ({ ...prev, [port]: undefined }));
+        setFoundPorts([...foundPorts(), port].sort((a, b) => a - b));
+      },
+      onBanner: (port, banner) => setBanners(prev => ({ ...prev, [port]: banner })),
+      onSave: () => setSaving(true),
+      stopped: () => stop,
+    });
 
-    // Counts consecutive checks that took about as long as the backend's own connect
-    // timeout without finding the port open - a strong sign the host stopped answering
-    // at all, rather than genuinely having lots of closed ports (those come back fast).
-    let slowStreak = 0;
-    let lastPort = begin - 1;
-    let wentOffline = false;
-    let scanError = false;
-
-    try {
-      for (let i = begin; i <= end; i++) {
-
-        if (stop) {
-            break;
-        }
-        setCurPort(i.toString());
-
-        const startedAt = performance.now();
-        const portOpened = await apiPortScan(_props.IP, i);
-        const elapsed = performance.now() - startedAt;
-        lastPort = i;
-
-        if (portOpened) {
-          slowStreak = 0;
-          setFoundPorts([...foundPorts(), i].sort((a, b) => a - b));
-          bannerFetches.push(fetchBanner(i)); // fire-and-forget, doesn't block the scan
-        } else if (elapsed >= OFFLINE_TIMEOUT_MS) {
-          slowStreak++;
-          if (slowStreak >= OFFLINE_STREAK) {
-            wentOffline = true;
-            break;
-          }
-        } else {
-          slowStreak = 0;
-        }
-      }
-    } catch (err) {
-      // A request failing outright (rather than just resolving to "closed") shouldn't
-      // leave the UI stuck showing "Scanning port ..." forever - fall through to the
-      // same cleanup as a normal finish, just flagged so nothing gets silently saved
-      // as if the range had actually been fully scanned.
-      console.error("Port scan failed", err);
-      scanError = true;
+    setSaving(false);
+    setScannedAt(saved?.PortScan.ScannedAt ?? "");
+    if (ended === "stopped" && last < end) {
+      setRest([last + 1, end]);
+      return;
     }
-
-    // Only persist/finish a scan that ran to completion or stopped itself (offline
-    // detection, or an error) - not one that's merely paused by the user. curPort is
-    // only cleared here too, so a paused scan still shows the Stop/Continue control
-    // with the port it left off at, exactly as before this feature was added.
-    if (!stop) {
-      setCurPort("");
-      await Promise.all(bannerFetches).catch(() => { /* individual fetches already handle their own errors */ });
-
-      if (wentOffline) {
-        setOfflineNote(t("stoppedUnreachable", { port: lastPort }));
-      } else if (scanError) {
-        setOfflineNote(t("stoppedError"));
-      }
-
-      if (!scanError) {
-        // If the host went offline partway through, only the range actually checked
-        // (begin..lastPort) gets persisted - the backend only replaces results within
-        // the range it's told was scanned, so anything beyond lastPort (never looked
-        // at) is left alone rather than being wrongly marked as scanned-and-closed.
-        await persistResults(begin, wentOffline ? lastPort : end);
-      }
+    setCurPort(0);
+    if (ended === "unreachable") {
+      setEndNote(t("stoppedUnreachable", { port: last }));
+    } else if (ended === "error") {
+      setEndNote(t("stoppedError"));
     }
   };
 
   const handleStop = () => {
-    if (stop) {
-      setBegin(curPort());
-      handleScan();
+    const range = rest();
+    if (range) {
+      scan(...range);
     } else {
       stop = true;
     }
-  }
+  };
 
   return (
     <div class={cardClass}>
@@ -189,21 +82,21 @@ function Ping(_props: any) {
             onInput={e => setBegin(e.target.value)}></input>
           <input type="text" class={inputClass} placeholder="65535" aria-label={t("lastPort")}
             onInput={e => setEnd(e.target.value)}></input>
-          <button type="button" onClick={handleScan} class={primaryBtnClass + " whitespace-nowrap"}>{t("scan")}</button>
+          <button type="button" onClick={() => scan(...portRange(beginStr(), endStr()))} disabled={running()} class={primaryBtnClass + " whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"}>{t("scan")}</button>
         </div>
-        <Show when={curPort() != ""}>
+        <Show when={curPort() !== 0}>
           <div class="flex items-center justify-between mt-3 text-sm text-slate-500 dark:text-slate-400">
             <button type="button" onClick={handleStop} class={secondaryBtnClass}>{t("stopContinue")}</button>
             <div>{t("scanningPort", { port: curPort() })}</div>
           </div>
         </Show>
         <div role="status">
-        <Show when={curPort() == "" && offlineNote()}>
+        <Show when={curPort() === 0 && endNote()}>
           <div class="mt-3 text-xs text-amber-700 dark:text-amber-400 italic">
-            {offlineNote()}
+            {endNote()}
           </div>
         </Show>
-        <Show when={curPort() == "" && (scannedAt() || saving())}>
+        <Show when={(curPort() === 0 || rest()) && (scannedAt() || saving())}>
           <div class="mt-3 text-xs text-slate-500 dark:text-slate-400 italic">
             {saving() ? t("saving") : t("lastScan", { date: scannedAt() })}
           </div>
@@ -216,7 +109,7 @@ function Ping(_props: any) {
           return (
             <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1.5">
               <a
-                href={"http://" + _props.IP + ":" + port}
+                href={"http://" + _props.host.IP + ":" + port}
                 target="_blank"
                 title={t("portTitle", { port }) + (serviceName ? " · " + serviceName : "")}
                 class="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-baseline gap-1.5"

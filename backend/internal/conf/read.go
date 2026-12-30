@@ -28,6 +28,7 @@ func read(path string) (config models.Conf) {
 	viper.SetDefault("TRIM_HIST", 48)
 	viper.SetDefault("TRIM_OFFLINE", 0)
 	viper.SetDefault("SHOUTRRR_URL", "")
+	viper.SetDefault("GUI_URL", "")
 
 	viper.SetDefault("USE_DB", "sqlite")
 	viper.SetDefault("PG_CONNECT", "")
@@ -43,40 +44,47 @@ func read(path string) (config models.Conf) {
 
 	viper.AutomaticEnv() // Get ENVIRONMENT variables
 
-	config.Host = viper.Get("HOST").(string)
-	config.Port = viper.Get("PORT").(string)
-	config.Theme = viper.Get("THEME").(string)
-	config.Color = viper.Get("COLOR").(string)
+	config.Host = viper.GetString("HOST")
+	config.Port = viper.GetString("PORT")
+	config.Theme = viper.GetString("THEME")
+	config.Color = viper.GetString("COLOR")
 	config.Language = ValidLanguage(viper.GetString("UI_LANGUAGE"))
-	config.NodePath = viper.Get("NODEPATH").(string)
-	config.LogLevel = viper.Get("LOG_LEVEL").(string)
-	config.ArpArgs = viper.Get("ARP_ARGS").(string)
+	config.NodePath = viper.GetString("NODEPATH")
+	config.LogLevel = viper.GetString("LOG_LEVEL")
+	config.ArpArgs = viper.GetString("ARP_ARGS")
 	config.ArpStrs = viper.GetStringSlice("ARP_STRS")
-	config.Ifaces = viper.Get("IFACES").(string)
+	config.Ifaces = viper.GetString("IFACES")
 	config.MacVendors = viper.GetString("MAC_VENDORS")
 	config.IfaceColors = ifacecolor.Clean(viper.GetString("IFACE_COLORS"))
 	config.Timeout = viper.GetInt("TIMEOUT")
+	if config.Timeout < 1 { // not a number
+		config.Timeout = 120
+	}
 	config.TrimHist = viper.GetInt("TRIM_HIST")
 	config.TrimOffline = viper.GetInt("TRIM_OFFLINE")
-	config.ShoutURL = viper.Get("SHOUTRRR_URL").(string)
+	config.ShoutURL = viper.GetString("SHOUTRRR_URL")
+	config.GuiURL = viper.GetString("GUI_URL")
 
-	config.UseDB = viper.Get("USE_DB").(string)
-	config.PGConnect = viper.Get("PG_CONNECT").(string)
+	config.UseDB = viper.GetString("USE_DB")
+	config.PGConnect = viper.GetString("PG_CONNECT")
 
 	config.InfluxEnable = viper.GetBool("INFLUX_ENABLE")
 	config.InfluxSkipTLS = viper.GetBool("INFLUX_SKIP_TLS")
-	config.InfluxAddr, _ = viper.Get("INFLUX_ADDR").(string)
-	config.InfluxToken, _ = viper.Get("INFLUX_TOKEN").(string)
-	config.InfluxOrg, _ = viper.Get("INFLUX_ORG").(string)
-	config.InfluxBucket, _ = viper.Get("INFLUX_BUCKET").(string)
+	config.InfluxAddr = viper.GetString("INFLUX_ADDR")
+	config.InfluxToken = viper.GetString("INFLUX_TOKEN")
+	config.InfluxOrg = viper.GetString("INFLUX_ORG")
+	config.InfluxBucket = viper.GetString("INFLUX_BUCKET")
 
 	config.PrometheusEnable = viper.GetBool("PROMETHEUS_ENABLE")
 
-	joined := viper.Get("ARP_STRS_JOINED").(string)
-	// slog.Info("ARP_STRS_JOINED: " + joined)
-
+	joined := viper.GetString("ARP_STRS_JOINED")
 	if joined != "" {
-		config.ArpStrs = strings.Split(joined, ",")
+		config.ArpStrs = []string{}
+		for _, s := range strings.Split(joined, ",") {
+			if s = strings.TrimSpace(s); s != "" {
+				config.ArpStrs = append(config.ArpStrs, s)
+			}
+		}
 	}
 
 	return config

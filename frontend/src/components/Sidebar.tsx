@@ -1,9 +1,9 @@
 import { menuOpen, setMenuOpen } from "../functions/menu";
 import { t } from "../functions/i18n";
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { activeFilter, appConfig, tags, setAppConfig, setHistUpdOnFilter } from "../functions/exports";
+import { appConfig, tags, setAppConfig } from "../functions/exports";
 import { apiGetConfig, apiSetColor, basePath } from "../functions/api";
-import { filterFunc } from "../functions/filter";
+import { filterBy, filters, resetFilters } from "../functions/view";
 
 type ColorMode = "light" | "dark" | "system";
 
@@ -52,6 +52,13 @@ function Sidebar() {
     setColorMode(next);
     applyColor(next);
     apiSetColor(next);
+  };
+
+  // The history can be filtered as well. From all other pages, the link leads to the overview.
+  const stayOnList = (e: MouseEvent) => {
+    if (window.location.pathname.replace(/\/$/, "") === basePath + "/history") {
+      e.preventDefault();
+    }
   };
 
   const colorTitle = () => {
@@ -116,15 +123,14 @@ function Sidebar() {
             <a
               href={basePath + "/"}
               class={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm no-underline ${
-                activeFilter().field === "ID"
+                filters().Tags === undefined
                   ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
                   : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
               onClick={(e) => {
-                e.preventDefault();
-                filterFunc("ID", 0);
+                stayOnList(e);
+                resetFilters();
                 setMenuOpen(false);
-                setHistUpdOnFilter(true);
               }}
             >
               {t("all")}
@@ -134,16 +140,15 @@ function Sidebar() {
                 <a
                   href={basePath + "/"}
                   class={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm no-underline truncate ${
-                    activeFilter().field === "Tags" && activeFilter().value === tag
+                    filters().Tags === tag
                       ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
                       : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                   title={tag}
                   onClick={(e) => {
-                    e.preventDefault();
-                    filterFunc("Tags", tag);
+                    stayOnList(e);
+                    filterBy("Tags", tag);
                     setMenuOpen(false);
-                    setHistUpdOnFilter(true);
                   }}
                 >
                   {tag}

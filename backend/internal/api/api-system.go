@@ -2,6 +2,7 @@ package api
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
@@ -32,7 +33,7 @@ func getVersion(c *gin.Context) {
 // @Router       /rescan [get]
 func triggerRescan(c *gin.Context) {
 	routines.ScanRestart()
-	c.Status(http.StatusOK)
+	c.IndentedJSON(http.StatusOK, "OK")
 }
 
 // getConfig godoc
@@ -55,7 +56,7 @@ func getConfig(c *gin.Context) {
 // @Router       /notify_test [get]
 func notifyTest(c *gin.Context) {
 	notify.Test()
-	c.Status(http.StatusOK)
+	c.IndentedJSON(http.StatusOK, "OK")
 }
 
 // getStatus godoc
@@ -73,7 +74,7 @@ func getStatus(c *gin.Context) {
 	allHosts, _ := gdb.Select("now")
 
 	iface := c.Param("iface")
-	iface = iface[1:]
+	iface = strings.TrimPrefix(iface, "/")
 
 	if iface != "" && iface != "undefined" {
 		for _, host := range allHosts {

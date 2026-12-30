@@ -1,57 +1,33 @@
 import { apiGetAllHosts } from "./api";
-import { allHosts, setAllHosts, setBkpHosts, setHostsLoaded, setIfaces, setTags } from "./exports";
-import { filterAtStart, filterFunc } from "./filter";
-import { sortAtStart } from "./sort";
+import { bkpHosts, Host, setBkpHosts, setHostsLoaded, setIfaces, setTags } from "./exports";
+import { updateView } from "./view";
 
 export function runAtStart() {
   getHosts();
-  filterFunc("ID", 0); // reset filter
-
-  setInterval(() => {
-    getHosts();
-  }, 60000); // 60000 ms = 1 minute
+  setInterval(getHosts, 60000); // 60000 ms = 1 minute
 }
 
 export async function getHosts() {
-  const hosts = await apiGetAllHosts();
-
-  if (hosts !== null && hosts.length > 0) {
-    setAllHosts(hosts);
-    setBkpHosts(hosts);
-
-    listIfaces();
-    listTags();
-    sortAtStart();
-    filterAtStart();
+  let hosts: Host[];
+  try {
+    hosts = await apiGetAllHosts() ?? [];
+  } catch (err) {
+    console.error("Failed to load the hosts", err);
+    return; // keep showing the last known state
   }
+
+  setBkpHosts(hosts);
+  listIfaces();
+  listTags();
+  updateView();
   setHostsLoaded(true);
 }
 
 function listIfaces() {
-
-  let ifaces:string[] = [];
-
-  for (let host of allHosts) {
-    if (!ifaces.includes(host.Iface)) {
-      ifaces.push(host.Iface);
-    }
-  }
-
-  setIfaces(ifaces);
+  // Hosts that were added by hand have no interface
+  setIfaces([...new Set(bkpHosts().map(h => h.Iface))].filter(Boolean).sort((a, b) => a.localeCompare(b)));
 }
 
 function listTags() {
-
-  let tags:string[] = [];
-
-  for (let host of allHosts) {
-    for (let tag of host.Tags ?? []) {
-      if (!tags.includes(tag)) {
-        tags.push(tag);
-      }
-    }
-  }
-  tags.sort((a, b) => a.localeCompare(b));
-
-  setTags(tags);
+  setTags([...new Set(bkpHosts().flatMap(h => h.Tags ?? []))].sort((a, b) => a.localeCompare(b)));
 }

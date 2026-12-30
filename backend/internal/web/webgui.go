@@ -4,7 +4,10 @@ import (
 	"embed"
 	"html/template"
 	"log/slog"
+	"net"
 	"net/http"
+	"os"
+	"strings"
 
 	"github.com/gbomacfly/WatchYourLAN/internal/api"
 	"github.com/gbomacfly/WatchYourLAN/internal/check"
@@ -35,7 +38,7 @@ func Gui() {
 	check.IfError(err)
 	conf.AppConfig.Version = string(file)[8:]
 
-	address := conf.AppConfig.Host + ":" + conf.AppConfig.Port
+	address := net.JoinHostPort(strings.Trim(conf.AppConfig.Host, "[]"), conf.AppConfig.Port)
 
 	slog.Info(colorCyan + "\n=================================== " +
 		"\n  WatchYourLAN Version: " + conf.AppConfig.Version +
@@ -72,6 +75,8 @@ func Gui() {
 
 	api.Routes(router)
 
+	// Only returns if it failed, for example because the port is in use
 	err = router.Run(address)
-	check.IfError(err)
+	slog.Error("Web GUI stopped", "address", address, "error", err)
+	os.Exit(1)
 }

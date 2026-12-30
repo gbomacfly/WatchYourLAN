@@ -112,6 +112,7 @@ export const en = {
 
   // Device page
   loading: "Loading…",
+  hostNotFound: "This device was not found. It may have been removed from the list.",
   previous: "Previous",
   next: "Next",
   previousDevice: "Previous device",
@@ -160,6 +161,8 @@ export const en = {
   optionSystem: "System",
   colorHint: "\"System\" follows your operating system. You can also switch with the button at the bottom of the sidebar.",
   shoutrrrUrl: "Shoutrrr URL",
+  guiUrl: "Address of this page",
+  guiUrlHint: "For the link in notifications. Leave it empty to use the IP address of this device. Only needed behind a reverse proxy or in Home Assistant.",
   testNotification: "Test notification",
   supportTitle: "Support the original author",
   supportText: "WatchYourLAN was created by {aceberg}, and this fork builds on that work. Every {donation} to the original author is truly appreciated.",
@@ -318,6 +321,7 @@ export const de: Record<TextKey, string> = {
   bulkUnreachable: "({n}/{total}) {name}: nicht erreichbar, restliche Ports werden übersprungen",
 
   loading: "Lädt…",
+  hostNotFound: "Dieses Gerät wurde nicht gefunden. Vielleicht wurde es aus der Liste entfernt.",
   previous: "Vorheriges",
   next: "Nächstes",
   previousDevice: "Vorheriges Gerät",
@@ -364,6 +368,8 @@ export const de: Record<TextKey, string> = {
   optionSystem: "System",
   colorHint: "„System“ richtet sich nach deinem Betriebssystem. Umschalten kannst du auch mit dem Knopf unten in der Seitenleiste.",
   shoutrrrUrl: "Shoutrrr-URL",
+  guiUrl: "Adresse dieser Seite",
+  guiUrlHint: "Für den Link in Benachrichtigungen. Bleibt das Feld leer, wird die IP-Adresse dieses Geräts verwendet. Nur nötig hinter einem Reverse Proxy oder in Home Assistant.",
   testNotification: "Testbenachrichtigung",
   supportTitle: "Den ursprünglichen Autor unterstützen",
   supportText: "WatchYourLAN stammt von {aceberg}, dieser Fork baut darauf auf. Über jede {donation} freut sich der ursprüngliche Autor.",

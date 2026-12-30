@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.22.0" date="2026-12-30">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Notifications contain a link to the new device. Many fixes for filters, port scans and changes made during a scan.</p>
+        <p xml:lang="de">Benachrichtigungen enthalten einen Link zum neuen Gerät. Viele Fehler bei Filtern, Portscans und Änderungen während eines Scans sind behoben.</p>
+      </description>
+    </release>
     <release version="2.21.0" date="2026-12-30">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

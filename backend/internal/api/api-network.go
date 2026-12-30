@@ -4,7 +4,6 @@ import (
 	"log/slog"
 	"net/http"
 	"sort"
-	"strconv"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -90,23 +89,13 @@ type portScanSaveRequest struct {
 // @Param        id    path      string                true  "Host ID"
 // @Param        scan  body      portScanSaveRequest    true  "Scanned range and the open ports found within it"
 // @Success      200   {object}  models.Host
+// @Failure      400   {string}  string  "invalid host id or port range"
+// @Failure      404   {string}  string  "host not found"
 // @Router       /portscan/{id} [post]
 func savePortScan(c *gin.Context) {
 
-	idStr := c.Param("id")
-	id, err := strconv.Atoi(idStr)
-	if err != nil || id <= 0 {
-		c.IndentedJSON(http.StatusBadRequest, "invalid host id")
-		return
-	}
-
-	host := getHostByID(idStr) // functions.go
-	if host.ID != id {
-		// getHostByID/SelectByID silently returns a zero-value Host when nothing
-		// matches - without this check, saving against it would go on to INSERT a
-		// brand new, mostly-empty host row (gdb.Update uses GORM's Save, which
-		// creates when the primary key is unset) instead of failing loudly.
-		c.IndentedJSON(http.StatusNotFound, "host not found")
+	host, ok := findHost(c) // functions.go
+	if !ok {
 		return
 	}
 
@@ -146,15 +135,14 @@ func savePortScan(c *gin.Context) {
 	merged = append(merged, validPorts...)
 	sort.Slice(merged, func(i, j int) bool { return merged[i].Port < merged[j].Port })
 
-	host.PortScan = models.PortScanResult{
+	changes := gdb.Changes{}
+	changes.SetPortScan(models.PortScanResult{
 		ScannedAt: time.Now().Format("2006-01-02 15:04:05"),
 		Ports:     merged,
-	}
-
-	gdb.Update("now", host)
+	})
 	slog.Info("Saved port scan results", "host", host.Name, "range", []int{req.Begin, req.End}, "found", len(validPorts), "total", len(merged))
 
-	c.IndentedJSON(http.StatusOK, host)
+	saveHost(c, host.ID, changes)
 }
 
 // sendWOL godoc
@@ -170,12 +158,14 @@ func sendWOL(c *gin.Context) {
 	mac := c.Param("mac")
 
 	packet, err := gowol.NewMagicPacket(mac)
-
-	if !check.IfError(err) {
+	if err == nil {
 		err = packet.Send("255.255.255.255")
+	}
 
+	sent := !check.IfError(err)
+	if sent {
 		slog.Info("Wake-on-LAN: " + mac)
 	}
 
-	c.IndentedJSON(http.StatusOK, !check.IfError(err))
+	c.IndentedJSON(http.StatusOK, sent)
 }

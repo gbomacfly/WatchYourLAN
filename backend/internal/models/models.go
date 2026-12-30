@@ -133,7 +133,9 @@ type Conf struct {
 	// TrimOffline - remove unknown devices after this many days offline, 0 is never
 	TrimOffline int
 	ShoutURL    string
-	Version     string
+	// GuiURL - address of the web GUI for links in notifications, empty is automatic
+	GuiURL  string
+	Version string
 	// PostgreSQL
 	UseDB     string
 	PGConnect string

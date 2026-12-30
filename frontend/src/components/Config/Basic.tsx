@@ -52,6 +52,11 @@ function Basic() {
             <label class={labelClass} for="shout">{t("shoutrrrUrl")}</label>
             <textarea id="shout" name="shout" class={inputClass + " w-full"} rows="3" wrap="soft">{appConfig().ShoutURL}</textarea>
           </div>
+          <div>
+            <label class={labelClass} for="guiurl">{t("guiUrl")}</label>
+            <input id="guiurl" name="guiurl" type="text" class={inputClass} aria-describedby="guiurl-help" value={appConfig().GuiURL} placeholder="https://wyl.example.com"></input>
+            <p id="guiurl-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("guiUrlHint")}</p>
+          </div>
           <div class="flex items-center gap-2 pt-1">
             <button type="submit" class={primaryBtnClass}>{t("save")}</button>
             <button onClick={handleTestNotify} type="button" class={secondaryBtnClass}>{t("testNotification")}</button>

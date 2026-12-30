@@ -2,8 +2,8 @@ package api
 
 import (
 	"log/slog"
+	"net"
 	"net/http"
-	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -22,7 +22,11 @@ import (
 // @Success      200  {array}   models.Host
 // @Router       /all [get]
 func getAllHosts(c *gin.Context) {
-	allHosts, _ := gdb.Select("now")
+	allHosts, ok := gdb.Select("now")
+	if !ok {
+		c.IndentedJSON(http.StatusInternalServerError, "can't read the hosts")
+		return
+	}
 	c.IndentedJSON(http.StatusOK, allHosts)
 }
 
@@ -33,10 +37,14 @@ func getAllHosts(c *gin.Context) {
 // @Produce      json
 // @Param        id   path      string  true  "Host ID"
 // @Success      200  {object}  models.Host
+// @Failure      400  {string}  string  "invalid host id"
+// @Failure      404  {string}  string  "host not found"
 // @Router       /host/{id} [get]
 func getHost(c *gin.Context) {
-	idStr := c.Param("id")
-	host := getHostByID(idStr) // functions.go
+	host, ok := findHost(c) // functions.go
+	if !ok {
+		return
+	}
 	_, host.DNS = check.DNS(host)
 	c.IndentedJSON(http.StatusOK, host)
 }
@@ -48,10 +56,14 @@ func getHost(c *gin.Context) {
 // @Produce      json
 // @Param        id   path      string  true  "Host ID"
 // @Success      200  {string}  string  "OK"
+// @Failure      400  {string}  string  "invalid host id"
+// @Failure      404  {string}  string  "host not found"
 // @Router       /host/del/{id} [get]
 func delHost(c *gin.Context) {
-	idStr := c.Param("id")
-	host := getHostByID(idStr) // functions.go
+	host, ok := findHost(c) // functions.go
+	if !ok {
+		return
+	}
 	gdb.Delete("now", host.ID)
 	slog.Info("Deleting from DB", "host", host)
 	c.IndentedJSON(http.StatusOK, "OK")
@@ -79,29 +91,38 @@ func cleanupHosts(c *gin.Context) {
 // @Param        ip    query     string  false  "IP"
 // @Param        hw    query     string  false  "Hardware"
 // @Success      200  {object}  models.Host
+// @Failure      400  {string}  string  "invalid MAC address"
 // @Router       /host/add/{mac} [get]
 func addHost(c *gin.Context) {
 
-	mac := c.Param("mac")
+	address, err := net.ParseMAC(c.Param("mac"))
+	if err != nil {
+		c.IndentedJSON(http.StatusBadRequest, "invalid MAC address")
+		return
+	}
+	mac := address.String() // as arp-scan writes it, otherwise the host would be added again
 	hosts := gdb.SelectByMAC("now", mac)
 
 	if len(hosts) > 0 {
 		slog.Warn("Host with this MAC already exists", "host", hosts[0])
-	} else {
-		var host models.Host
-
-		host.Mac = mac
-		host.Name = c.Query("name")
-		host.IP = c.Query("ip")
-		host.Hw = c.Query("hw")
-
-		gdb.Update("now", host)
-		hosts = gdb.SelectByMAC("now", mac)
-
-		slog.Info("Added host to DB", "host", hosts[0])
+		c.IndentedJSON(http.StatusOK, hosts[0])
+		return
 	}
 
-	c.IndentedJSON(http.StatusOK, hosts[0])
+	host, ok := gdb.Create("now", models.Host{
+		Mac:  mac,
+		Name: c.Query("name"),
+		IP:   c.Query("ip"),
+		Hw:   c.Query("hw"),
+		Tags: models.TagList{},
+	})
+	if !ok {
+		c.IndentedJSON(http.StatusInternalServerError, "host was not saved")
+		return
+	}
+	slog.Info("Added host to DB", "host", host)
+
+	c.IndentedJSON(http.StatusOK, host)
 }
 
 // editHost godoc
@@ -113,22 +134,26 @@ func addHost(c *gin.Context) {
 // @Param        name   path      string  true  "New name for the host"
 // @Param        known  path      string  false "Pass 'toggle' to flip the known/unknown status"
 // @Success      200    {string}  string  "OK"
+// @Failure      400    {string}  string  "invalid host id"
+// @Failure      404    {string}  string  "host not found"
 // @Router       /edit/{id}/{name}/{known} [get]
 func editHost(c *gin.Context) {
 
-	idStr := c.Param("id")
-	name := c.Param("name")
-	toggleKnown := c.Param("known")
-
-	host := getHostByID(idStr) // functions.go
-
-	host.Name = name
-
-	if toggleKnown == "/toggle" {
-		host.Known = 1 - host.Known
+	host, ok := findHost(c) // functions.go
+	if !ok {
+		return
 	}
 
-	gdb.Update("now", host)
+	changes := gdb.Changes{}
+	changes.SetName(c.Param("name"))
+	if c.Param("known") == "/toggle" {
+		changes.SetKnown(1 - host.Known)
+	}
+
+	if !gdb.Update(host.ID, changes) {
+		c.IndentedJSON(http.StatusInternalServerError, "host was not saved")
+		return
+	}
 
 	c.IndentedJSON(http.StatusOK, "OK")
 }
@@ -139,21 +164,21 @@ type hostChanges struct {
 	Known *int
 }
 
-// apply sets the given fields on host. It returns false, and changes nothing, if a value
-// is not allowed.
-func (h hostChanges) apply(host *models.Host) bool {
+// columns returns the columns to change, or false if a value is not allowed.
+func (h hostChanges) columns() (changes gdb.Changes, ok bool) {
 	if h.Known != nil && *h.Known != 0 && *h.Known != 1 {
-		return false
+		return nil, false
 	}
 
+	changes = gdb.Changes{}
 	if h.Name != nil {
-		host.Name = *h.Name
+		changes.SetName(*h.Name)
 	}
 	if h.Known != nil {
-		host.Known = *h.Known
+		changes.SetKnown(*h.Known)
 	}
 
-	return true
+	return changes, true
 }
 
 // updateHost godoc
@@ -165,34 +190,29 @@ func (h hostChanges) apply(host *models.Host) bool {
 // @Param        id       path      string       true  "Host ID"
 // @Param        changes  body      hostChanges  true  "Fields to change"
 // @Success      200      {object}  models.Host
+// @Failure      400      {string}  string  "invalid host id or value"
+// @Failure      404      {string}  string  "host not found"
 // @Router       /host/{id} [post]
 func updateHost(c *gin.Context) {
 
-	id, err := strconv.Atoi(c.Param("id"))
-	if err != nil || id <= 0 {
-		c.IndentedJSON(http.StatusBadRequest, "invalid host id")
+	host, ok := findHost(c) // functions.go
+	if !ok {
 		return
 	}
 
-	var changes hostChanges
-	if err := c.ShouldBindJSON(&changes); check.IfError(err) {
+	var request hostChanges
+	if err := c.ShouldBindJSON(&request); check.IfError(err) {
 		c.IndentedJSON(http.StatusBadRequest, "invalid host payload")
 		return
 	}
 
-	host := gdb.SelectByID(id)
-	if host.ID != id { // zero value: nothing found, saving it would create a new host
-		c.IndentedJSON(http.StatusNotFound, "host not found")
-		return
-	}
-
-	if !changes.apply(&host) {
+	changes, ok := request.columns()
+	if !ok {
 		c.IndentedJSON(http.StatusBadRequest, "known must be 0 or 1")
 		return
 	}
-	gdb.Update("now", host)
 
-	c.IndentedJSON(http.StatusOK, host)
+	saveHost(c, host.ID, changes)
 }
 
 // setHostTags godoc
@@ -203,19 +223,22 @@ func updateHost(c *gin.Context) {
 // @Param        id    path      string  true  "Host ID"
 // @Param        name  path      string  true  "Comma-separated tag list, empty to clear"
 // @Success      200   {object}  models.Host
+// @Failure      400   {string}  string  "invalid host id"
+// @Failure      404   {string}  string  "host not found"
 // @Router       /tags/{id}/{name} [get]
 func setHostTags(c *gin.Context) {
 
-	idStr := c.Param("id")
-	tagsParam := strings.TrimPrefix(c.Param("name"), "/")
+	host, ok := findHost(c) // functions.go
+	if !ok {
+		return
+	}
+	tags := parseTags(strings.TrimPrefix(c.Param("name"), "/"))
 
-	host := getHostByID(idStr) // functions.go
-	host.Tags = parseTags(tagsParam)
+	changes := gdb.Changes{}
+	changes.SetTags(tags)
+	slog.Info("Set host tags", "host", host.Name, "tags", tags)
 
-	gdb.Update("now", host)
-	slog.Info("Set host tags", "host", host.Name, "tags", host.Tags)
-
-	c.IndentedJSON(http.StatusOK, host)
+	saveHost(c, host.ID, changes)
 }
 
 // parseTags splits a comma-separated tag string into a trimmed, non-empty TagList

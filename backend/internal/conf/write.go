@@ -34,6 +34,7 @@ func Write(config models.Conf) {
 	viper.Set("TRIM_HIST", config.TrimHist)
 	viper.Set("TRIM_OFFLINE", config.TrimOffline)
 	viper.Set("SHOUTRRR_URL", config.ShoutURL)
+	viper.Set("GUI_URL", config.GuiURL)
 
 	viper.Set("USE_DB", config.UseDB)
 	viper.Set("PG_CONNECT", config.PGConnect)

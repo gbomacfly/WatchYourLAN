@@ -161,64 +161,17 @@ const docTemplate = `{
                         "schema": {
                             "type": "string"
                         }
-                    }
-                }
-            }
-        },
-        "/group/{id}/{name}": {
-            "get": {
-                "description": "Assign a host to a group. Pass an empty trailing segment (e.g. \"/group/5/\") to remove the host from its group",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "hosts"
-                ],
-                "summary": "Set host group",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Host ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
                     },
-                    {
-                        "type": "string",
-                        "description": "Group name, empty to unset",
-                        "name": "name",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
+                    "400": {
+                        "description": "invalid host id",
                         "schema": {
-                            "$ref": "#/definitions/models.Host"
+                            "type": "string"
                         }
-                    }
-                }
-            }
-        },
-        "/groups": {
-            "get": {
-                "description": "Retrieve a sorted list of distinct, non-empty group names currently in use",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "hosts"
-                ],
-                "summary": "Get all groups",
-                "responses": {
-                    "200": {
-                        "description": "OK",
+                    },
+                    "404": {
+                        "description": "host not found",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "type": "string"
-                            }
+                            "type": "string"
                         }
                     }
                 }
@@ -267,10 +220,9 @@ const docTemplate = `{
                     },
                     {
                         "type": "integer",
-                        "description": "Number of history entries to return",
+                        "description": "Number of history entries to return, 200 if omitted",
                         "name": "num",
-                        "in": "query",
-                        "required": true
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -368,6 +320,12 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/models.Host"
                         }
+                    },
+                    "400": {
+                        "description": "invalid MAC address",
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 }
             }
@@ -394,6 +352,18 @@ const docTemplate = `{
                 "responses": {
                     "200": {
                         "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "invalid host id",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "host not found",
                         "schema": {
                             "type": "string"
                         }
@@ -426,6 +396,18 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/models.Host"
                         }
+                    },
+                    "400": {
+                        "description": "invalid host id",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "host not found",
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 }
             },
@@ -453,10 +435,10 @@ const docTemplate = `{
                         "description": "Fields to change",
                         "name": "changes",
                         "in": "body",
-                        "required": true,
                         "schema": {
                             "$ref": "#/definitions/api.hostChanges"
-                        }
+                        },
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -464,6 +446,18 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/models.Host"
+                        }
+                    },
+                    "400": {
+                        "description": "invalid host id or value",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "host not found",
+                        "schema": {
+                            "type": "string"
                         }
                     }
                 }
@@ -505,10 +499,10 @@ const docTemplate = `{
                         "description": "Interfaces",
                         "name": "ifaces",
                         "in": "body",
-                        "required": true,
                         "schema": {
                             "$ref": "#/definitions/api.ifacesRequest"
-                        }
+                        },
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -586,6 +580,59 @@ const docTemplate = `{
                 }
             }
         },
+        "/portscan/{id}": {
+            "post": {
+                "description": "Persist the results of scanning a port range (open ports + banners) for a host, merging them into any previously saved results: existing entries inside [begin, end] are replaced, entries outside that range are kept as-is. The scan timestamp is set server-side to the time of saving.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "network"
+                ],
+                "summary": "Save port scan results",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Host ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Scanned range and the open ports found within it",
+                        "name": "scan",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/api.portScanSaveRequest"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Host"
+                        }
+                    },
+                    "400": {
+                        "description": "invalid host id or port range",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "host not found",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
         "/rescan": {
             "get": {
                 "description": "Manually trigger rescan",
@@ -629,6 +676,77 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/models.Stat"
+                        }
+                    }
+                }
+            }
+        },
+        "/tags": {
+            "get": {
+                "description": "Retrieve a sorted list of distinct, non-empty tags currently in use across all hosts",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "hosts"
+                ],
+                "summary": "Get all tags",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/tags/{id}/{name}": {
+            "get": {
+                "description": "Replace a host's tags with a comma-separated list (e.g. \"Network,IoT\"). Pass an empty trailing segment (e.g. \"/tags/5/\") to clear all tags",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "hosts"
+                ],
+                "summary": "Set host tags",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Host ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Comma-separated tag list, empty to clear",
+                        "name": "name",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Host"
+                        }
+                    },
+                    "400": {
+                        "description": "invalid host id",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "host not found",
+                        "schema": {
+                            "type": "string"
                         }
                     }
                 }
@@ -685,6 +803,17 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "api.hostChanges": {
+            "type": "object",
+            "properties": {
+                "known": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
         "api.ifacesRequest": {
             "type": "object",
             "properties": {
@@ -712,30 +841,20 @@ const docTemplate = `{
                 }
             }
         },
-        "netifaces.Iface": {
+        "api.portScanSaveRequest": {
             "type": "object",
             "properties": {
-                "address": {
-                    "description": "IPv4 address with prefix length, for example 192.168.1.20/24",
-                    "type": "string"
-                },
-                "default": {
-                    "description": "has the default route, so it's most likely the right one",
-                    "type": "boolean"
-                },
-                "name": {
-                    "type": "string"
-                }
-            }
-        },
-        "api.hostChanges": {
-            "type": "object",
-            "properties": {
-                "known": {
+                "begin": {
                     "type": "integer"
                 },
-                "name": {
-                    "type": "string"
+                "end": {
+                    "type": "integer"
+                },
+                "ports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PortScanEntry"
+                    }
                 }
             }
         },
@@ -763,7 +882,15 @@ const docTemplate = `{
                 "dirPath": {
                     "type": "string"
                 },
+                "guiURL": {
+                    "description": "GuiURL - address of the web GUI for links in notifications, empty is automatic",
+                    "type": "string"
+                },
                 "host": {
+                    "type": "string"
+                },
+                "ifaceColors": {
+                    "description": "IfaceColors - colors of the interfaces, \"eth0=#2563eb;wlan0=#16a34a\" (see internal/ifacecolor)",
                     "type": "string"
                 },
                 "ifaces": {
@@ -793,10 +920,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "logLevel": {
-                    "type": "string"
-                },
-                "ifaceColors": {
-                    "description": "IfaceColors - colors of the interfaces, \"eth0=#2563eb;wlan0=#16a34a\" (see internal/ifacecolor)",
                     "type": "string"
                 },
                 "macVendors": {
@@ -850,9 +973,6 @@ const docTemplate = `{
                 "dns": {
                     "type": "string"
                 },
-                "group": {
-                    "type": "string"
-                },
                 "hw": {
                     "type": "string"
                 },
@@ -876,6 +996,41 @@ const docTemplate = `{
                 },
                 "now": {
                     "type": "integer"
+                },
+                "portScan": {
+                    "$ref": "#/definitions/models.PortScanResult"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "models.PortScanEntry": {
+            "type": "object",
+            "properties": {
+                "banner": {
+                    "type": "string"
+                },
+                "port": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.PortScanResult": {
+            "type": "object",
+            "properties": {
+                "ports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PortScanEntry"
+                    }
+                },
+                "scannedAt": {
+                    "description": "empty if the host was never scanned",
+                    "type": "string"
                 }
             }
         },
@@ -896,6 +1051,22 @@ const docTemplate = `{
                 },
                 "unknown": {
                     "type": "integer"
+                }
+            }
+        },
+        "netifaces.Iface": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "description": "IPv4 address with prefix length, for example 192.168.1.20/24",
+                    "type": "string"
+                },
+                "default": {
+                    "description": "has the default route, so it's most likely the right one",
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
                 }
             }
         }

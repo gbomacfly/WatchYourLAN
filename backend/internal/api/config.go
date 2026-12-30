@@ -14,26 +14,37 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/routines"
 )
 
-// Not the Referer header, because Home Assistant tells browsers not to send it
-// The page shows what was saved: "settings", or "scan" if this also started a scan.
+// backToConfig shows the config page again, with a note about what was saved: "settings", or
+// "scan" if this also started a scan. The Referer header can't be used for the way back,
+// because Home Assistant tells browsers not to send it.
 func backToConfig(c *gin.Context, saved string) {
 	c.Redirect(http.StatusFound, basepath.Of(c.Request)+"/config?saved="+saved)
 }
 
+// setText changes a setting to the value from the form. If the field was not sent at all, for
+// example by a client that doesn't know it, the setting stays as it is.
+func setText(c *gin.Context, field string, setting *string) {
+	if value, ok := c.GetPostForm(field); ok {
+		*setting = strings.TrimSpace(value)
+	}
+}
+
 func saveConfigHandler(c *gin.Context) {
 
-	conf.AppConfig.Host = c.PostForm("host")
-	conf.AppConfig.Port = c.PostForm("port")
-	conf.AppConfig.Theme = c.PostForm("theme")
-	conf.AppConfig.Color = c.PostForm("color")
-
-	// Only touch this when it was sent, so clients that don't know the field can't reset it
+	setText(c, "host", &conf.AppConfig.Host)
+	setText(c, "theme", &conf.AppConfig.Theme)
+	setText(c, "color", &conf.AppConfig.Color)
+	setText(c, "node", &conf.AppConfig.NodePath)
+	setText(c, "shout", &conf.AppConfig.ShoutURL)
+	setText(c, "guiurl", &conf.AppConfig.GuiURL)
 	if language, ok := c.GetPostForm("language"); ok {
 		conf.AppConfig.Language = conf.ValidLanguage(language)
 	}
 
-	conf.AppConfig.NodePath = c.PostForm("node")
-	conf.AppConfig.ShoutURL = c.PostForm("shout")
+	// With an invalid port, the web GUI would not start again
+	if port, err := strconv.Atoi(c.PostForm("port")); err == nil && port > 0 && port < 65536 {
+		conf.AppConfig.Port = strconv.Itoa(port)
+	}
 
 	conf.Write(conf.AppConfig)
 
@@ -56,32 +67,26 @@ func setColorHandler(c *gin.Context) {
 
 func saveSettingsHandler(c *gin.Context) {
 
-	conf.AppConfig.LogLevel = c.PostForm("log")
-	conf.AppConfig.ArpArgs = c.PostForm("arpargs")
-	conf.AppConfig.Ifaces = c.PostForm("ifaces")
-
-	// Only touch this when it was sent, so clients that don't know the field can't wipe it
-	if macVendors, ok := c.GetPostForm("macvendors"); ok {
-		conf.AppConfig.MacVendors = strings.TrimSpace(strings.ReplaceAll(macVendors, "\r\n", "\n"))
-	}
+	setText(c, "log", &conf.AppConfig.LogLevel)
+	setText(c, "arpargs", &conf.AppConfig.ArpArgs)
+	setText(c, "ifaces", &conf.AppConfig.Ifaces)
+	setText(c, "macvendors", &conf.AppConfig.MacVendors)
+	conf.AppConfig.MacVendors = strings.ReplaceAll(conf.AppConfig.MacVendors, "\r\n", "\n")
 
 	if ifaceColors, ok := c.GetPostForm("ifacecolors"); ok {
 		conf.AppConfig.IfaceColors = ifacecolor.Clean(ifaceColors)
 	}
 
-	useDB := c.PostForm("usedb")
-	pgConnect := c.PostForm("pgconnect")
-
+	useDB, pgConnect := conf.AppConfig.UseDB, conf.AppConfig.PGConnect
+	setText(c, "usedb", &conf.AppConfig.UseDB)
+	setText(c, "pgconnect", &conf.AppConfig.PGConnect)
 	if useDB != conf.AppConfig.UseDB || pgConnect != conf.AppConfig.PGConnect {
-		conf.AppConfig.UseDB = c.PostForm("usedb")
-		conf.AppConfig.PGConnect = c.PostForm("pgconnect")
 		gdb.Connect()
 	}
 
-	timeout := c.PostForm("timeout")
-	trimHist := c.PostForm("trim")
-	conf.AppConfig.Timeout, _ = strconv.Atoi(timeout)
-	conf.AppConfig.TrimHist, _ = strconv.Atoi(trimHist)
+	// A time of 0 would mean scanning all the time, or removing the whole history
+	conf.AppConfig.Timeout = atLeast(1, c.PostForm("timeout"), conf.AppConfig.Timeout) // functions.go
+	conf.AppConfig.TrimHist = atLeast(1, c.PostForm("trim"), conf.AppConfig.TrimHist)
 
 	// Only touch this when it was sent, so clients that don't know the field can't reset it.
 	// Empty or invalid means 0, so nothing is removed by accident.
@@ -89,11 +94,12 @@ func saveSettingsHandler(c *gin.Context) {
 		conf.AppConfig.TrimOffline, _ = strconv.Atoi(trimOffline)
 	}
 
-	arpStrs := c.PostFormArray("arpstrs")
-	conf.AppConfig.ArpStrs = []string{}
-	for _, s := range arpStrs {
-		if s != "" {
-			conf.AppConfig.ArpStrs = append(conf.AppConfig.ArpStrs, s)
+	if arpStrs, ok := c.GetPostFormArray("arpstrs"); ok {
+		conf.AppConfig.ArpStrs = []string{}
+		for _, s := range arpStrs {
+			if s = strings.TrimSpace(s); s != "" {
+				conf.AppConfig.ArpStrs = append(conf.AppConfig.ArpStrs, s)
+			}
 		}
 	}
 

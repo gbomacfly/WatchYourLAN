@@ -2,12 +2,14 @@ package api
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/gin-gonic/gin"
 
 	"github.com/gbomacfly/WatchYourLAN/internal/gdb"
 )
+
+// defaultHistory is the number of entries if the request doesn't say how many
+const defaultHistory = 200
 
 // getHistory godoc
 // @Summary      Get full history
@@ -27,14 +29,12 @@ func getHistory(c *gin.Context) {
 // @Tags         history
 // @Produce      json
 // @Param        mac   path      string  true "MAC address of the host"
-// @Param        num   query     int     true "Number of history entries to return"
+// @Param        num   query     int     false "Number of history entries to return, 200 if omitted"
 // @Success      200   {array}   models.Host
 // @Router       /history/{mac} [get]
 func getHistoryByMAC(c *gin.Context) {
 	mac := c.Param("mac")
-	numStr := c.Query("num")
-	num, _ := strconv.Atoi(numStr)
-	hosts := gdb.SelectLatest(mac, num)
+	hosts := gdb.SelectLatest(mac, atLeast(1, c.Query("num"), defaultHistory)) // functions.go
 	c.IndentedJSON(http.StatusOK, hosts)
 }
 

@@ -8,7 +8,7 @@ This fork downloads Wireshark's `manuf` vendor database automatically on startup
 
 ```
 INFO Updating arp-scan MAC vendor database url=https://www.wireshark.org/download/automated/data/manuf
-INFO OUI vendor database updated path=/usr/share/arp-scan/ieee-oui.txt lines=38512
+INFO OUI vendor database updated path=/usr/share/arp-scan/ieee-oui.txt lines=59279
 ```
 
 If it's missing, the container likely has no outbound internet access - the last vendor database it had (baked into the image, or a previously downloaded one) keeps being used, nothing breaks.

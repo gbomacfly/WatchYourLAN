@@ -45,6 +45,7 @@ export interface Conf {
 	TrimHist:  number;
 	TrimOffline: number;
 	ShoutURL:  string;
+	GuiURL:    string;
 	UseDB:     string;
 	PGConnect: string;
 	// InfluxDB
@@ -92,6 +93,7 @@ export const emptyConf:Conf = {
 	TrimHist: 48,
 	TrimOffline: 0,
 	ShoutURL: "",
+	GuiURL: "",
 	UseDB: "",
 	PGConnect: "",
 	InfluxEnable:  false,
@@ -103,6 +105,7 @@ export const emptyConf:Conf = {
 	PrometheusEnable: false,
 };
 
+// All hosts are in bkpHosts, allHosts has only those that the lists show (see view.ts)
 export const [allHosts, setAllHosts] = createStore<Host[]>([]);
 export const [bkpHosts, setBkpHosts] = createSignal<Host[]>([]);
 
@@ -112,16 +115,10 @@ export const [hostsLoaded, setHostsLoaded] = createSignal(false);
 export const [ifaces, setIfaces] = createSignal<string[]>([]);
 export const [tags, setTags] = createSignal<string[]>([]);
 
-// Tracks whatever filter is currently applied (via the Filter selects or the Sidebar's
-// tag list), so both can reflect/highlight the same state regardless of where it was set.
-export const [activeFilter, setActiveFilter] = createSignal<{ field: string, value: any }>({ field: "ID", value: 0 });
-
 export const [appConfig, setAppConfig] = createSignal<Conf>(emptyConf);
 
 export const [editNames, setEditNames] = createSignal(false);
 
 export const [show, setShow] = createSignal<number>(200);
-
-export const [histUpdOnFilter, setHistUpdOnFilter] = createSignal(false);
 
 export const [selectedIDs, setSelectedIDs] = createSignal<number[]>([]);

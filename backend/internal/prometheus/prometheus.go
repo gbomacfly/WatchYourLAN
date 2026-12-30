@@ -31,17 +31,22 @@ var up = promauto.NewGaugeVec(prometheus.GaugeOpts{
 	Help:      "Whether the host is up (1 for yes, 0 for no)",
 }, []string{"ip", "iface", "name", "mac", "known"})
 
-// Add a Prometheus metric
-func Add(oneHist models.Host) {
-	if oneHist.Name == "" {
-		oneHist.Name = "unknown"
-	}
+// Set replaces all metrics by those of the given hosts. So hosts that were removed, and old
+// names or addresses, don't stay forever.
+func Set(hosts []models.Host) {
+	up.Reset()
 
-	up.With(prometheus.Labels{
-		"ip":    oneHist.IP,
-		"iface": oneHist.Iface,
-		"name":  oneHist.Name,
-		"mac":   oneHist.Mac,
-		"known": strconv.Itoa(oneHist.Known),
-	}).Set(float64(oneHist.Now))
+	for _, host := range hosts {
+		if host.Name == "" {
+			host.Name = "unknown"
+		}
+
+		up.With(prometheus.Labels{
+			"ip":    host.IP,
+			"iface": host.Iface,
+			"name":  host.Name,
+			"mac":   host.Mac,
+			"known": strconv.Itoa(host.Known),
+		}).Set(float64(host.Now))
+	}
 }

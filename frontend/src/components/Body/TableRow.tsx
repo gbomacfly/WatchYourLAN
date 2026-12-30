@@ -7,21 +7,30 @@ import { updateHost } from "../../functions/hosts";
 import { stripeClass, stripeColor } from "../../functions/ifaceColors";
 import IfaceName from "../IfaceName";
 
-import { debounce } from "@solid-primitives/scheduled";
+import { saveLater } from "../../functions/saveLater";
 
 function TableRow(_props: any) {
 
-  const [name, setName] = createSignal(_props.host.Name);
+  // What is being typed, until it is saved. The answer to an earlier save must not replace it.
+  const [typed, setTyped] = createSignal<string>();
+  const name = () => typed() ?? _props.host.Name;
 
   const online = () => _props.host.Now === 1;
   const known = () => _props.host.Known === 1;
 
-  const saveName = debounce((id: number, val: string) => {
-    updateHost(id, { Name: val }).catch(err => console.error("Failed to save name", err));
+  const saveName = saveLater(async (id: number, val: string) => {
+    try {
+      await updateHost(id, { Name: val });
+      if (typed() === val) {
+        setTyped(undefined);
+      }
+    } catch (err) {
+      console.error("Failed to save name", err);
+    }
   }, 300);
 
   const handleInput = (n: string) => {
-    setName(n);
+    setTyped(n);
     saveName(_props.host.ID, n);
   };
 

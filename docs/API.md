@@ -28,14 +28,14 @@ Returns only history of a device with this `mac` filtered by `date`. `date` form
 GET /api/history/:mac?num=20
 ```
 
-Returns only last 20 lines of history of a device with this `mac`.
+Returns only last 20 lines of history of a device with this `mac`. Without `num`, it is 200.
 
 
 ```http
 GET /api/host/:id
 ```
 
-Returns host with this `id` in `json`.
+Returns host with this `id` in `json`, or 404 if there is no such host. This also applies to all other requests with an `id`.
 
 
 ```http
@@ -171,7 +171,7 @@ Removes all hosts that are offline now. Known hosts, hosts with tags and hosts t
 GET /api/host/add/:mac?name=&ip=&hw=
 ```
 
-Add a host by `mac`. `name`, `ip` and `hw` (hardware) are optional. Returns the host, or the existing one if this `mac` is already known.
+Add a host by `mac`. `name`, `ip` and `hw` (hardware) are optional. Returns the host, the existing one if this `mac` is already known, or 400 if it is not a valid MAC address.
 
 
 ```http

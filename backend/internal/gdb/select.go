@@ -11,7 +11,7 @@ import (
 // Select - get all hosts
 func Select(table string) (dbHosts []models.Host, ok bool) {
 
-	tab := db.Table(table)
+	tab := from(table)
 	err := tab.Find(&dbHosts).Error
 
 	return dbHosts, !check.IfError(err)
@@ -20,7 +20,7 @@ func Select(table string) (dbHosts []models.Host, ok bool) {
 // SelectByID - get host by ID
 func SelectByID(id int) (host models.Host) {
 
-	tab := db.Table("now")
+	tab := from("now")
 	tab.First(&host, id)
 
 	return host
@@ -33,14 +33,14 @@ func SelectByID(id int) (host models.Host) {
 // knows about.
 func ExistsByIP(ip string) bool {
 	var count int64
-	db.Table("now").Where("\"IP\" = ?", ip).Count(&count)
+	from("now").Where("\"IP\" = ?", ip).Count(&count)
 	return count > 0
 }
 
 // SelectByMAC - get all hosts by MAC
 func SelectByMAC(table, mac string) (hosts []models.Host) {
 
-	tab := db.Table(table)
+	tab := from(table)
 	tab.Where("\"MAC\" = ?", mac).Find(&hosts)
 
 	return hosts
@@ -49,7 +49,7 @@ func SelectByMAC(table, mac string) (hosts []models.Host) {
 // SelectByDate - get all hosts by MAC and DATE
 func SelectByDate(mac, date string) (hosts []models.Host) {
 
-	tab := db.Table("history")
+	tab := from("history")
 	tab.
 		Where("\"MAC\" = ?", mac).
 		Where("\"DATE\" LIKE ?", date+"%").
@@ -61,7 +61,7 @@ func SelectByDate(mac, date string) (hosts []models.Host) {
 // SelectLatest - get latest hosts by MAC
 func SelectLatest(mac string, number int) (hosts []models.Host) {
 
-	tab := db.Table("history")
+	tab := from("history")
 	tab.
 		Where("\"MAC\" = ?", mac).
 		Order("\"DATE\" DESC").
@@ -78,7 +78,7 @@ func SelectLatest(mac string, number int) (hosts []models.Host) {
 func SelectTags() (tags []string) {
 
 	var raw []string
-	tab := db.Table("now")
+	tab := from("now")
 	tab.
 		Where("\"GROUPNAME\" <> ?", "").
 		Pluck("GROUPNAME", &raw)

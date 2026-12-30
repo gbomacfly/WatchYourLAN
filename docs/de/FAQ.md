@@ -9,7 +9,7 @@ Dieser Fork lädt beim Start automatisch die Herstellerdatenbank `manuf` von Wir
 
 ```
 INFO Updating arp-scan MAC vendor database url=https://www.wireshark.org/download/automated/data/manuf
-INFO OUI vendor database updated path=/usr/share/arp-scan/ieee-oui.txt lines=38512
+INFO OUI vendor database updated path=/usr/share/arp-scan/ieee-oui.txt lines=59279
 ```
 
 Fehlt die zweite Zeile, hat der Container wahrscheinlich keinen Internetzugang. Dann wird einfach die letzte vorhandene Datenbank weiterbenutzt.

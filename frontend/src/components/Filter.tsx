@@ -1,51 +1,44 @@
 import { t } from "../functions/i18n";
-import { createSignal, For } from "solid-js";
-import { Host, ifaces, setHistUpdOnFilter } from "../functions/exports";
-import { filterFunc } from "../functions/filter";
+import { For, JSX } from "solid-js";
+import { ifaces } from "../functions/exports";
+import { filterBy, FilterField, filters, resetFilters } from "../functions/view";
 
 const selectClass = "px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500";
 
+function FilterSelect(props: { field: FilterField, label: string, title: string, children: JSX.Element }) {
+  return (
+    <select
+      onChange={e => filterBy(props.field, e.currentTarget.value)}
+      class={selectClass}
+      title={props.title}
+      aria-label={props.title}
+    >
+      <option value="" disabled selected={filters()[props.field] === undefined}>{props.label}</option>
+      {props.children}
+    </select>
+  )
+}
+
 function Filter() {
-  type FilterEvent = Event & {
-    currentTarget: HTMLSelectElement;
-    target: HTMLSelectElement;
-  };
 
-  const [selectValue, setSelectValue] = createSignal("");
-
-  const handleFilter = (field: keyof Host, event: FilterEvent) => {
-    const value = event.target ? event.target.value : 0;
-    filterFunc(field, value);
-    setHistUpdOnFilter(true);
-  };
-
-  const handleReset = () => {
-    filterFunc("ID", 0);
-    setSelectValue("something");
-    setSelectValue("");
-    setHistUpdOnFilter(true);
-  };
+  const option = (field: FilterField, value: string, label: string) =>
+    <option value={value} selected={filters()[field] === value}>{label}</option>;
 
   return (
     <div class="flex flex-wrap items-center gap-2">
-      <select onChange={(event)=>{handleFilter("Iface", event)}} class={selectClass} title={t("filterIface")} aria-label={t("filterIface")} value={selectValue()}>
-        <option value="" selected disabled>{t("iface")}</option>
-        <For each={ifaces()}>{(iface) =>
-          <option value={iface}>{iface}</option>
-        }</For>
-      </select>
-      <select onChange={(event)=>{handleFilter("Known", event)}} class={selectClass} title={t("filterKnown")} aria-label={t("filterKnown")} value={selectValue()}>
-        <option value="" selected disabled>{t("known")}</option>
-        <option value={1}>{t("known")}</option>
-        <option value={0}>{t("unknown")}</option>
-      </select>
-      <select onChange={(event)=>{handleFilter("Now", event)}} class={selectClass} title={t("filterOnline")} aria-label={t("filterOnline")} value={selectValue()}>
-        <option value="" selected disabled>{t("online")}</option>
-        <option value={1}>{t("online")}</option>
-        <option value={0}>{t("offline")}</option>
-      </select>
+      <FilterSelect field="Iface" label={t("iface")} title={t("filterIface")}>
+        <For each={ifaces()}>{iface => option("Iface", iface, iface)}</For>
+      </FilterSelect>
+      <FilterSelect field="Known" label={t("known")} title={t("filterKnown")}>
+        {option("Known", "1", t("known"))}
+        {option("Known", "0", t("unknown"))}
+      </FilterSelect>
+      <FilterSelect field="Now" label={t("online")} title={t("filterOnline")}>
+        {option("Now", "1", t("online"))}
+        {option("Now", "0", t("offline"))}
+      </FilterSelect>
       <button
-        onClick={handleReset}
+        onClick={resetFilters}
         title={t("resetFilter")}
         class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20"
       >

@@ -80,6 +80,8 @@ WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://nicholas-fedor.githu
 2. Klicke auf **Speichern**.
 3. Prüfe mit **Testbenachrichtigung**, ob es klappt.
 
+Die Nachricht enthält einen Link zur Seite des neuen Geräts. Darin steht die IP-Adresse des Rechners, auf dem WatchYourLAN läuft. Öffnest du die Weboberfläche unter einer anderen Adresse, zum Beispiel hinter einem Reverse Proxy, trage sie bei **Adresse dieser Seite** ein. In Home Assistant gibt es nur einen Link, wenn du eine Adresse einträgst, und er führt immer genau dorthin.
+
 ## Eigene Herstellernamen
 
 Fehlt der Hersteller eines Geräts oder sagt er nichts aus, zum Beispiel bei virtuellen Maschinen oder Selbstgebautem, kannst du unter **Konfiguration > Scan-Einstellungen > Eigene MAC-Hersteller** einen eigenen festlegen. Wie das geht, steht in der [FAQ](FAQ.md#eigene-herstellernamen-festlegen).

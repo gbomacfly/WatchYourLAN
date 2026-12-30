@@ -1,13 +1,12 @@
 import { t } from "../functions/i18n";
-import { setShow, show } from "../functions/exports";
+import { setShow } from "../functions/exports";
 
 function HistShow(_props: any) {
 
   const handleSaveShow = (showStr: string) => {
     localStorage.setItem(_props.name, showStr);
 
-    setShow(+showStr);
-    show() == 0 ? setShow(200) : '';
+    setShow(Math.trunc(+showStr) > 0 ? +showStr : 200);
   };
 
   return (

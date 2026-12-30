@@ -1,6 +1,7 @@
 package routines
 
 import (
+	"strings"
 	"time"
 
 	"github.com/gbomacfly/WatchYourLAN/internal/arp"
@@ -14,37 +15,31 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/prometheus"
 )
 
-func startScan(quit chan bool) {
-	var lastDate, nowDate, plusDate time.Time
-	var foundHosts []models.Host
+const minPause = time.Minute
 
+// scanLoop runs one scan after the other, never two at the same time. The first one, and
+// those that were requested, start right away, all others after the configured time.
+func scanLoop(requests <-chan struct{}, scan func()) {
 	for {
 		select {
-		case <-quit:
-			return
-		default:
-			nowDate = time.Now()
-			plusDate = lastDate.Add(time.Duration(conf.AppConfig.Timeout) * time.Second)
-
-			if nowDate.After(plusDate) {
-
-				foundHosts = arp.Scan(conf.AppConfig.Ifaces, conf.AppConfig.ArpArgs, conf.AppConfig.ArpStrs)
-
-				// Make map of found hosts
-				foundHostsMap := make(map[string]models.Host)
-				for _, fHost := range foundHosts {
-					foundHostsMap[fHost.Mac] = fHost
-				}
-
-				compareHosts(foundHostsMap)
-				removeExpired() // cleanup.go
-
-				lastDate = time.Now()
-			}
-
-			time.Sleep(time.Duration(1) * time.Minute)
+		case <-requests:
+		case <-time.After(max(time.Duration(conf.AppConfig.Timeout)*time.Second, minPause)):
 		}
+		scan()
 	}
+}
+
+func scan() {
+	foundHosts := arp.Scan(conf.AppConfig.Ifaces, conf.AppConfig.ArpArgs, conf.AppConfig.ArpStrs)
+
+	// Make map of found hosts
+	foundHostsMap := make(map[string]models.Host)
+	for _, fHost := range foundHosts {
+		foundHostsMap[strings.ToLower(fHost.Mac)] = fHost
+	}
+
+	compareHosts(foundHostsMap)
+	removeExpired() // cleanup.go
 }
 
 func compareHosts(foundHostsMap map[string]models.Host) {
@@ -55,59 +50,56 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 	}
 
 	vendors := macvendor.Parse(conf.AppConfig.MacVendors)
+	states := make([]models.Host, 0, len(allHosts)) // for the history and the metrics
 
 	for _, aHost := range allHosts {
+		changes := gdb.Changes{}
 
-		fHost, exists := foundHostsMap[aHost.Mac]
+		mac := strings.ToLower(aHost.Mac)
+		fHost, exists := foundHostsMap[mac]
 		if exists {
-
 			aHost.Iface = fHost.Iface
 			aHost.IP = fHost.IP
-			aHost.Date = fHost.Date
 			aHost.Now = 1
+			changes.SetFound(fHost)
 
-			// Keep Hardware in sync with arp-scan's current vendor lookup, so an
-			// updated OUI database (see internal/oui) actually improves already-known
-			// hosts too, not just newly discovered ones. Only overwrite when arp-scan
-			// found something - never blank out a previously resolved value.
-			if fHost.Hw != "" {
-				aHost.Hw = fHost.Hw
-			}
-
-			// Retry DNS resolution for hosts that still have no name - e.g. statically
-			// configured devices whose reverse DNS entry wasn't there yet (or didn't
-			// exist at all) the first time this host was discovered. Only fills in a
-			// blank name, never touches one that was resolved before or set by hand via
-			// the UI, so manual renames are never overwritten on a later scan.
-			if aHost.Name == "" {
-				if name, dns := check.DNS(aHost); name != "" {
-					aHost.Name = name
-					aHost.DNS = dns
-				}
-			}
-
-			delete(foundHostsMap, aHost.Mac)
-
+			delete(foundHostsMap, mac)
 		} else {
 			aHost.Now = 0
+			changes.SetOffline()
 		}
 
-		// Custom names win over arp-scan's lookup, for offline hosts too
+		// Keep Hardware in sync with arp-scan's current vendor lookup, so an updated OUI
+		// database (see internal/oui) actually improves already-known hosts too, not just
+		// newly discovered ones. Only overwrite when arp-scan found something - never blank
+		// out a previously resolved value. Custom names win, for offline hosts too.
+		hw := fHost.Hw
 		if name, ok := vendors.Lookup(aHost.Mac); ok {
-			aHost.Hw = name
+			hw = name
 		}
-		gdb.Update("now", aHost)
+		if hw != "" && hw != aHost.Hw {
+			aHost.Hw = hw
+			changes.SetHw(hw)
+		}
 
-		aHost.ID = 0
-		aHost.Date = time.Now().Format("2006-01-02 15:04:05")
-		gdb.Update("history", aHost)
+		if !gdb.Update(aHost.ID, changes) {
+			continue // deleted since the scan was started
+		}
 
-		if conf.AppConfig.InfluxEnable {
-			influx.Add(conf.AppConfig, aHost)
+		// Retry DNS resolution for hosts that still have no name - e.g. statically
+		// configured devices whose reverse DNS entry wasn't there yet (or didn't exist at
+		// all) the first time this host was discovered. Only fills in a blank name, never
+		// touches one that was resolved before or set by hand via the UI, so manual renames
+		// are never overwritten on a later scan.
+		if exists && aHost.Name == "" {
+			if name, dns := check.DNS(aHost); name != "" {
+				aHost.Name = name
+				aHost.DNS = dns
+				gdb.SetFirstName(aHost.ID, name, dns)
+			}
 		}
-		if conf.AppConfig.PrometheusEnable {
-			prometheus.Add(aHost)
-		}
+
+		states = append(states, aHost)
 	}
 
 	for _, fHost := range foundHostsMap {
@@ -117,8 +109,30 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 		}
 
 		fHost.Name, fHost.DNS = check.DNS(fHost)
-		notify.Unknown(fHost) // Log and Shoutrrr
 
-		gdb.Update("now", fHost)
+		host, ok := gdb.Create("now", fHost)
+		if ok {
+			states = append(states, host)
+		}
+		notify.Unknown(host) // Log and Shoutrrr
+	}
+
+	record(states)
+}
+
+// record adds the current state of all hosts to the history and the metrics
+func record(hosts []models.Host) {
+	date := time.Now().Format("2006-01-02 15:04:05")
+
+	for _, host := range hosts {
+		host.Date = date
+		gdb.Create("history", host)
+	}
+
+	if conf.AppConfig.InfluxEnable {
+		influx.Add(conf.AppConfig, hosts)
+	}
+	if conf.AppConfig.PrometheusEnable {
+		prometheus.Set(hosts)
 	}
 }

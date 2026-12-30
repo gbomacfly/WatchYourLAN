@@ -1,39 +1,18 @@
 import { t } from "../../functions/i18n";
 import { TextKey } from "../../functions/texts";
-import { createSignal, For } from "solid-js";
-import { Host } from "../../functions/exports";
+import { For } from "solid-js";
 import { columnClass } from "./columns";
-import { sortAscending, sortByAnyField } from "../../functions/sort";
+import { sortBy, SortField, sorting } from "../../functions/view";
 
 function TableHead() {
 
-  // The keys are also what sorting and localStorage use, only the labels are translated.
-  const columns: [string, TextKey, string][] = [
-    ["Name", "name", ""], ["Iface", "iface", columnClass.iface], ["IP", "ip", ""], ["MAC", "mac", columnClass.mac],
-    ["Hardware", "hardware", columnClass.hardware], ["Date", "date", columnClass.date], ["Known", "known", ""], ["On", "online", columnClass.online],
+  const columns: [SortField, TextKey, string][] = [
+    ["Name", "name", ""], ["Iface", "iface", columnClass.iface], ["IP", "ip", ""], ["Mac", "mac", columnClass.mac],
+    ["Hw", "hardware", columnClass.hardware], ["Date", "date", columnClass.date], ["Known", "known", ""], ["Now", "online", columnClass.online],
   ];
 
-  const ariaSort = (key: string) =>
-    key !== sortField() ? undefined : sortAscending() ? "ascending" : "descending";
-
-  const [sortField, setSortField] = createSignal<string>('');
-
-  const showSort = () => {
-    let field = localStorage.getItem("sortField") as string;
-    field === "Mac" ? field = "MAC" : '';
-    field === "Hw" ? field = "Hardware" : '';
-    field === "Now" ? field = "On" : '';
-    setSortField(field);
-  };
-  showSort();
-
-  const handleSort = (sortBy: string) => {
-    setSortField(sortBy);
-    sortBy === "MAC" ? sortBy = "Mac" : '';
-    sortBy === "Hardware" ? sortBy = "Hw" : '';
-    sortBy === "On" ? sortBy = "Now" : '';
-    sortByAnyField(sortBy as keyof Host);
-  };
+  const ariaSort = (field: SortField) =>
+    field !== sorting().field ? undefined : sorting().ascending ? "ascending" : "descending";
 
   return (
     <thead>
@@ -42,11 +21,11 @@ function TableHead() {
         <For each={columns}>{([key, label, visibility]) =>
           <th
             aria-sort={ariaSort(key)}
-            class={"px-2 sm:px-3.5 py-2 font-semibold select-none " + visibility + " " + (key === sortField() ? "text-brand-600 dark:text-brand-400" : "")}
+            class={"px-2 sm:px-3.5 py-2 font-semibold select-none " + visibility + " " + (key === sorting().field ? "text-brand-600 dark:text-brand-400" : "")}
           >
             <button
               type="button"
-              onClick={[handleSort, key]}
+              onClick={() => sortBy(key)}
               title={t("sortBy", { label: t(label) })}
               class="inline-flex items-center gap-1 hover:text-slate-700 dark:hover:text-slate-300"
             >

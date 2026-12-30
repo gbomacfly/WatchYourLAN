@@ -79,6 +79,8 @@ WatchYourLAN can tell you about new devices through [Shoutrrr](https://nicholas-
 2. Click **Save**.
 3. Click **Test notification** to check it.
 
+The message contains a link to the page of the new device. It uses the IP address of the device WatchYourLAN runs on. If you open the web GUI at a different address, for example behind a reverse proxy, enter it in **Address of this page**. In Home Assistant, there is only a link if you enter an address, and it always leads to that address.
+
 ## Custom vendor names
 
 If the vendor of a device is missing or not helpful, for example for virtual machines or homemade hardware, set your own under **Configuration > Scan settings > Custom MAC vendors**. The [FAQ](FAQ.md#allow-custom-mac-vendor-overrides) explains how.

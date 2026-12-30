@@ -26,6 +26,11 @@ func DNS(host models.Host) (name, dns string) {
 	var resolver net.Resolver
 	dnsNames, _ := resolver.LookupAddr(ctx, host.IP)
 
+	// The names end with a dot, for example "nas.fritz.box."
+	for i := range dnsNames {
+		dnsNames[i] = strings.TrimSuffix(dnsNames[i], ".")
+	}
+
 	if len(dnsNames) > 0 {
 		name = dnsNames[0]
 		dns = strings.Join(dnsNames, " ")

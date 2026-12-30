@@ -87,6 +87,9 @@ nfpms:
     dependencies:
     - arp-scan
     - tzdata
+    # Used to update the MAC vendor database
+    - curl
+    - gawk
     contents:
     - src: ./configs/watchyourlan
       dst: /etc/init.d/watchyourlan

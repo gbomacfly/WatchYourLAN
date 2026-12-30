@@ -6,7 +6,7 @@ import { cardBodyClass, cardClass, cardHeaderClass, inputClass } from "../Config
 import { updateHost } from "../../functions/hosts";
 import { tags as allTags } from "../../functions/exports";
 
-import { debounce } from "@solid-primitives/scheduled";
+import { saveLater } from "../../functions/saveLater";
 
 function Row(_props: any) {
   return (
@@ -254,7 +254,7 @@ function HostCard(_props: any) {
 
   // The ID is passed along, so a name is still saved to the right device if the user moves
   // on to the next one within the delay.
-  const saveName = debounce((id: number, val: string) => {
+  const saveName = saveLater((id: number, val: string) => {
     updateHost(id, { Name: val }).catch(err => console.error("Failed to save name", err));
   }, 300);
 

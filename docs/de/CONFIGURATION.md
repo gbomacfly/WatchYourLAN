@@ -23,13 +23,14 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `COLOR` | `light`, `dark` oder `system` (richtet sich nach dem Betriebssystem) | system (in der docker-compose.yml dieses Forks) |
 | `UI_LANGUAGE` | Sprache der Weboberfläche: `en`, `de` oder `auto` (richtet sich nach dem Browser, bei anderen Sprachen Englisch) | auto |
 | `SHOUTRRR_URL` | Adresse für Benachrichtigungen über [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr). Beispiele für Discord, E-Mail, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram und andere stehen in der [Shoutrrr-Dokumentation](https://nicholas-fedor.github.io/shoutrrr/). | |
+| `GUI_URL` | Adresse der Weboberfläche für den Link in Benachrichtigungen, zum Beispiel `https://wyl.example.com`. Ist sie leer, wird die IP-Adresse des Geräts verwendet. | |
 
 ## Scan-Einstellungen
 
 | Variable | Beschreibung | Standard |
 | -------- | ------------ | -------- |
 | `IFACES` | Schnittstellen, die gescannt werden, mit Leerzeichen getrennt. Siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md). | |
-| `TIMEOUT` | Zeit zwischen zwei Scans in Sekunden. WatchYourLAN prüft einmal pro Minute, ob ein Scan fällig ist. | 120 |
+| `TIMEOUT` | Zeit zwischen zwei Scans in Sekunden. Mindestens 60. | 120 |
 | `ARP_ARGS` | Zusätzliche Argumente für `arp-scan`, zum Beispiel `-r 1`. Mit dem Log-Level `debug` siehst du den fertigen Befehl. Siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md). | |
 | `ARP_STRS` `ARP_STRS_JOINED` | Siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md). | |
 | `IFACE_COLORS` | Farben der Schnittstellen als `SCHNITTSTELLE=#RRGGBB`, getrennt mit `;`, zum Beispiel `br0=#2563eb;br1=#16a34a`. Siehe [Bedienung](USER_GUIDE.md#farben-der-schnittstellen). | |
@@ -78,6 +79,7 @@ Die Datei heißt `config_v2.yaml` und liegt im Konfigurationsordner: `/data/Watc
 ```yaml
 arp_args: ""
 color: system
+gui_url: ""
 host: 0.0.0.0
 ifaces: enp4s0
 influx_addr: ""

@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.22.0] - 2026-12-30
+### Added
+- Notifications contain a link to the page of the new device. The address is found automatically. Behind a reverse proxy, set it in the configuration or with `GUI_URL`.
+### Fixed
+- **Overview:** Deleting, tagging or port scanning several devices also affected selected devices that a filter or the search had hidden. Now only the visible ones are changed, and the delete button shows how many.
+- Filters, search and sorting work together, and stay when the list refreshes. Before, sorting removed the filter, and deleting characters in the search did not bring devices back.
+- A name typed right before leaving the page or clicking **Done** is saved.
+- **Device page:** After going to the next device during a port scan, the scan continued with the new device and the results were mixed up. The history also still showed the previous device.
+- Port scans that are stopped keep the ports found so far. Before, pausing and continuing lost them.
+- Unknown devices get a message instead of an empty page.
+- **Scan:** Only one scan runs at a time. Saving the settings or requesting a scan could start several in parallel.
+- Names, tags and port scan results changed while a scan was running could be lost, and deleted devices could come back.
+- Unexpected output of `arp-scan` no longer stops the whole program.
+- `ARP_ARGS` with several arguments, and additional spaces between interfaces.
+- **Settings:** An empty or invalid timeout, history limit or port no longer replaces the current value. A timeout of 0 scanned all the time, a history limit of 0 removed the whole history.
+- Changing the database in the configuration creates the tables in the new one.
+- A port without quotes in `config_v2.yaml` no longer prevents the start.
+- If the web GUI can't start, for example because its port is in use, the program ends with an error, so systemd restarts it.
+- **API:** Requests for unknown devices answer with status 404. Some of them created an empty device. MAC addresses are checked and written like those from scans, so devices added by hand are not found a second time.
+- The API documentation under `/swagger/index.html` was out of date.
+- **InfluxDB:** One request per scan instead of one per device. Devices without an address or interface are written as well.
+- **Prometheus:** Removed devices and old names or addresses disappear from the metrics.
+- Names from DNS no longer end with a dot. Existing names stay as they are.
+- The Alpine package also installs `curl` and `gawk`, which are needed to update the vendor database.
+
 ## [Fork 2.21.0] - 2026-12-30
 ### Added
 - **Free IPs** page: shows the free address ranges and a map of all addresses for each scanned network.
