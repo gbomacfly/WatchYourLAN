@@ -62,7 +62,14 @@ Hast du WatchYourLAN schon aus einer heruntergeladenen `.deb`-Datei installiert,
 
 Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (v5, v6, v7) und `arm64`. Sie brauchen `arp-scan` und `tzdata`. `curl` und `gawk` halten die Herstellerdatenbank aktuell.
 
-Das `.rpm`-Paket installiert denselben systemd-Dienst wie das `.deb`-Paket.
+Für Fedora lädst du die `.rpm`-Datei für dein Gerät herunter und führst im Download-Ordner aus:
+
+```sh
+sudo dnf install ./watchyourlan_*_linux_amd64.rpm
+sudo systemctl enable --now watchyourlan
+```
+
+Öffne danach `http://<dein-server>:8840` und [stelle die Schnittstelle ein](#schnittstelle-einstellen). Zum Aktualisieren installierst du die neue `.rpm`-Datei genauso. Der laufende Dienst startet dabei von selbst neu, und deine Daten bleiben erhalten. `dnf` meldet, dass es die OpenPGP-Prüfung übersprungen hat, weil die Pakete nicht signiert sind.
 
 ## Home Assistant
 
