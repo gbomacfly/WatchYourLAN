@@ -23,6 +23,9 @@ function Scan() {
             <label class={labelClass} for="ifaces">{t("interfaces")}</label>
             <input id="ifaces" name="ifaces" type="text" class={inputClass} aria-describedby="ifaces-help" value={ifaces()} onInput={e => setIfaces(e.currentTarget.value)}></input>
             <p id="ifaces-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("interfacesHint")}</p>
+            <Show when={(found()?.Missing ?? []).length > 0}>
+              <p class="mt-1 text-xs text-red-700 dark:text-red-400">{t("ifaceMissing", { names: found()!.Missing.join(", ") })}</p>
+            </Show>
             <Show when={(found()?.Found ?? []).length > 0}>
               <p id="ifaces-found" class="mt-2 text-xs text-slate-500 dark:text-slate-400">{t("interfacesFound")}</p>
               <div role="group" aria-labelledby="ifaces-found" class="mt-1 flex flex-wrap gap-2">

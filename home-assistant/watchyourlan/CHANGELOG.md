@@ -2,6 +2,10 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.19.0
+
+- Select several network interfaces at once when you set up WatchYourLAN.
+
 ## 2.18.0
 
 - Remove devices that are offline with the new **Clean up** button, or automatically after a number of days.

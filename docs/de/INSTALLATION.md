@@ -167,11 +167,13 @@ Zum Scannen sind Root-Rechte nötig. Für macOS gibt es keine Builds.
 WatchYourLAN muss wissen, welche Netzwerkschnittstelle es scannen soll. Ohne sie erscheinen keine Geräte.
 
 1. Öffne WatchYourLAN. Solange keine Schnittstelle eingestellt ist, zeigt die Übersicht die gefundenen mit ihren Adressen.
-2. Klicke auf die deines Heimnetzes. Die empfohlene ist meistens richtig.
+2. Wähle die Schnittstelle deines Heimnetzes und klicke auf **Scan starten**. Die empfohlene ist schon ausgewählt und meistens richtig.
 
-Die ersten Geräte erscheinen meist innerhalb einer Minute. Später änderst du die Schnittstelle in der Konfiguration unter **Scan-Einstellungen > Interfaces**. Mehrere Netze scannst du, indem du mehrere auswählst. Zu VLANs siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md).
+   Um mehrere Netze zu scannen, wähle mehrere aus, zum Beispiel `br0` und `br1`.
 
-**Docker:** Du kannst die Schnittstelle auch als `IFACES` setzen, zum Beispiel in der `.env`. Sie ersetzt dann bei jedem Start die Auswahl aus der Weboberfläche.
+Die ersten Geräte erscheinen meist innerhalb einer Minute. Später änderst du die Schnittstellen in der Konfiguration unter **Scan-Einstellungen > Interfaces**. Gibt es eine davon auf dem Gerät nicht mehr, steht dort ein Hinweis. Ein Gerät, das über mehrere Schnittstellen gefunden wird, erscheint nur einmal in der Liste. Zu VLANs siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md).
+
+**Docker:** Du kannst die Schnittstellen auch als `IFACES` setzen, zum Beispiel in der `.env`. Mehrere trennst du mit Leerzeichen: `IFACES=br0 br1`. Das ersetzt dann bei jedem Start die Auswahl aus der Weboberfläche.
 
 ### Den Namen selbst herausfinden
 

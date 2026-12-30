@@ -3,7 +3,7 @@ import { apiGetConfig, apiGetIfaces, apiSetIfaces, basePath, Iface } from "../..
 import { getHosts } from "../../functions/atstart";
 import { appConfig, setAppConfig } from "../../functions/exports";
 import { docsUrl, lang, rich, t } from "../../functions/i18n";
-import { cardBodyClass, cardClass, cardHeaderClass, primaryBtnClass, secondaryBtnClass } from "../Config/formStyles";
+import { cardBodyClass, cardClass, cardHeaderClass, checkboxClass, primaryBtnClass, secondaryBtnClass } from "../Config/formStyles";
 
 const code = (text: string) => () =>
   <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{text}</code>;
@@ -30,10 +30,20 @@ function NoHosts() {
       : missing().length > 0 ? t("ifaceMissing", { names: missing().join(", ") })
       : t("noIface");
 
-  const choose = async (iface: Iface) => {
+  // Until something is clicked: the valid ones from the config, otherwise the recommended one
+  const [clicked, setClicked] = createSignal<string[]>();
+  const selected = () => {
+    const names = appConfig().Ifaces.split(/\s+/);
+    const valid = found().filter(i => names.includes(i.Name));
+    return clicked() ?? (valid.length > 0 ? valid : found().filter(i => i.Default).slice(0, 1)).map(i => i.Name);
+  };
+  const toggle = (iface: Iface) =>
+    setClicked(found().map(i => i.Name).filter(n => n === iface.Name ? !selected().includes(n) : selected().includes(n)));
+
+  const start = async () => {
     setFailed(false);
     try {
-      mutate(await apiSetIfaces(iface.Name));
+      mutate(await apiSetIfaces(selected().join(" ")));
       setAppConfig(await apiGetConfig());
     } catch {
       setFailed(true);
@@ -66,14 +76,21 @@ function NoHosts() {
           >
             <p>{missing().length > 0 ? t("ifaceMissingText") : t("noIfaceText")}</p>
             <Show when={found().length > 0} fallback={steps()}>
-              <p id="choose-iface">{t("chooseIface")}</p>
-              <div role="group" aria-labelledby="choose-iface" class="flex flex-wrap gap-2">
+              <fieldset class="space-y-2">
+                <legend class="mb-2">{t("chooseIface")}</legend>
                 <For each={found()}>{iface =>
-                  <button type="button" class={iface.Default ? primaryBtnClass : secondaryBtnClass} onClick={[choose, iface]}>
-                    {iface.Name} ({iface.Address}){iface.Default ? " – " + t("ifaceRecommended") : ""}
-                  </button>
+                  <label class="flex items-center gap-2 w-fit cursor-pointer">
+                    <input type="checkbox" class={checkboxClass} checked={selected().includes(iface.Name)} onChange={() => toggle(iface)}></input>
+                    <span><span class="font-medium">{iface.Name}</span> ({iface.Address}){iface.Default ? " – " + t("ifaceRecommended") : ""}</span>
+                  </label>
                 }</For>
-              </div>
+              </fieldset>
+              <button
+                type="button"
+                class={primaryBtnClass + " disabled:opacity-40 disabled:cursor-not-allowed"}
+                disabled={selected().length === 0}
+                onClick={start}
+              >{t("startScan")}</button>
             </Show>
             <Show when={failed()}>
               <p role="alert" class="text-red-700 dark:text-red-400">{t("ifaceSaveFailed")}</p>

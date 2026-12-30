@@ -5,7 +5,7 @@
 ## Setup
 
 1. Start the app and click **Open Web UI**. To have it in the sidebar, turn on **Show in sidebar**.
-2. Choose the network interface of your home network. The recommended one is usually right.
+2. Select the network interface of your home network and click **Start scan**. The recommended one is already selected and usually right. To scan several networks, select more than one.
 
 The first devices usually show up within a minute.
 

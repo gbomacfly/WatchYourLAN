@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.19.0" date="2026-12-30">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Select several network interfaces at once when you set up WatchYourLAN.</p>
+        <p xml:lang="de">Wähle beim Einrichten mehrere Netzwerkschnittstellen auf einmal aus.</p>
+      </description>
+    </release>
     <release version="2.18.0" date="2026-12-30">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.19.0] - 2026-12-30
+### Added
+- Select several network interfaces at once when you set up WatchYourLAN. So far, this was only possible in the configuration.
+- The configuration shows if one of the interfaces does not exist on the device.
+
 ## [Fork 2.18.0] - 2026-12-30
 ### Added
 - **Clean up** button in the overview: removes all devices that are offline, after asking. Known devices and devices with tags are kept.

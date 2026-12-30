@@ -166,11 +166,13 @@ Scanning needs root rights. There are no macOS builds.
 WatchYourLAN needs to know which network interface to scan. Without it, no devices show up.
 
 1. Open WatchYourLAN. As long as no interface is set, the overview lists the ones it found, with their addresses.
-2. Click the one of your home network. The recommended one is usually right.
+2. Select the interface of your home network and click **Start scan**. The recommended one is already selected and usually right.
 
-The first devices usually show up within a minute. You can change the interface later in the configuration under **Scan settings > Interfaces**. To scan several networks, select more than one. For VLANs, see [VLANs and arp-scan](VLAN_ARP_SCAN.md).
+   To scan several networks, select more than one, for example `br0` and `br1`.
 
-**Docker:** You can also set the interface as `IFACES`, for example in `.env`. It then replaces the choice from the web GUI at every start.
+The first devices usually show up within a minute. You can change the interfaces later in the configuration under **Scan settings > Interfaces**. If one of them no longer exists on the device, you see a message there. A device that is found through several interfaces is only listed once. For VLANs, see [VLANs and arp-scan](VLAN_ARP_SCAN.md).
+
+**Docker:** You can also set the interfaces as `IFACES`, for example in `.env`. Separate several with spaces: `IFACES=br0 br1`. This then replaces the choice from the web GUI at every start.
 
 ### Finding the name yourself
 
