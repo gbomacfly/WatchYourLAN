@@ -43,6 +43,7 @@ function App() {
 
   const Config = lazy(() => import("./pages/Config"));
   const History = lazy(() => import("./pages/History"));
+  const FreeIPs = lazy(() => import("./pages/FreeIPs"));
   const HostPage = lazy(() => import("./pages/HostPage"));
 
   return (
@@ -60,6 +61,7 @@ function App() {
       <main ref={mainRef} id="content" tabIndex={-1} class="focus:outline-none px-3 sm:px-6 lg:px-8 py-4 lg:py-8">
         <Router base={basePath}>
           <Route path="/" component={Body}/>
+          <Route path="/ips" component={FreeIPs}/>
           <Route path="/config" component={Config}/>
           <Route path="/history" component={History}/>
           <Route path="/host/:id" component={HostPage}/>

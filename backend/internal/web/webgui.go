@@ -65,6 +65,8 @@ func Gui() {
 	router.GET("/config/", indexHandler)   // index.go
 	router.GET("/history", indexHandler)   // index.go
 	router.GET("/history/", indexHandler)  // index.go
+	router.GET("/ips", indexHandler)       // index.go
+	router.GET("/ips/", indexHandler)      // index.go
 	router.GET("/host/*any", indexHandler) // index.go
 	router.GET("/metrics", prometheus.Handler())
 

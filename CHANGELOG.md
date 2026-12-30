@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.21.0] - 2026-12-30
+### Added
+- **Free IPs** page: shows the free address ranges and a map of all addresses for each scanned network.
+- The running version is shown at the bottom of the sidebar, with a link to the changelog.
+- After saving the configuration, a message confirms it and says if a new scan was started.
+### Fixed
+- On phones, the menu now closes after choosing a page.
+- Interfaces such as `docker0` can be selected in the configuration once they are set as interfaces to scan.
+
 ## [Fork 2.20.0] - 2026-12-30
 ### Added
 - Optional colors for the network interfaces: they mark the devices of each interface in the overview, the history and on the device page. You can choose them in the scan settings or with `IFACE_COLORS`. Off by default.

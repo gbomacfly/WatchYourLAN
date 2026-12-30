@@ -62,6 +62,16 @@ Scanne nur Geräte, bei denen du das darfst.
 
 ![Verlauf mit den Online- und Offline-Zeiten aller Geräte](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history-de.png)
 
+## Freie IPs
+
+**Freie IPs** zeigt, welche Adressen in deinem Netz nicht benutzt werden, zum Beispiel um einem Gerät eine feste Adresse zu geben. Für jedes gescannte Netz siehst du die freien Bereiche und eine Karte aller Adressen. Ein Klick auf eine belegte Adresse öffnet das Gerät.
+
+- **Frei** heißt, dass unter dieser Adresse bisher kein Gerät gefunden wurde.
+- Geräte, die **offline** sind, zählen als belegt, weil sie ihre Adresse vielleicht wieder brauchen. Alte entfernst du mit **Aufräumen**.
+- Dein Router kann eine freie Adresse trotzdem von sich aus vergeben. Nimm für feste Adressen eine außerhalb seines DHCP-Bereichs.
+
+Bei Netzen mit mehr als 1022 Adressen siehst du nur die freien Bereiche. Netze, die nur über `ARP_STRS` gescannt werden, erscheinen hier nicht.
+
 ## Benachrichtigungen
 
 WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/) melden. Damit gehen Telegram, Discord, E-Mail, Gotify, ntfy und viele andere Dienste.

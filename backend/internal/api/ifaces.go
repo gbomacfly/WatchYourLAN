@@ -29,7 +29,7 @@ type ifacesRequest struct {
 // @Router       /ifaces [get]
 func getIfaces(c *gin.Context) {
 	c.IndentedJSON(http.StatusOK, ifacesResponse{
-		Found:   netifaces.List(),
+		Found:   netifaces.List(strings.Fields(conf.AppConfig.Ifaces)...),
 		Missing: netifaces.Missing(conf.AppConfig.Ifaces),
 	})
 }

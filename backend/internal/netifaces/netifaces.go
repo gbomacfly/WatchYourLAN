@@ -4,6 +4,7 @@ package netifaces
 import (
 	"net"
 	"os"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -20,7 +21,8 @@ type Iface struct {
 var virtual = []string{"docker", "br-", "veth", "hassio", "virbr", "vnet", "cni", "flannel", "cali", "podman", "lxcbr", "lxdbr"}
 
 // List returns the interfaces that make sense to scan, the one with the default route first.
-func List() []Iface {
+// Interfaces of containers and virtual machines are only listed if their names are given.
+func List(always ...string) []Iface {
 	list := []Iface{}
 
 	all, err := net.Interfaces()
@@ -32,7 +34,8 @@ func List() []Iface {
 
 	for _, iface := range all {
 		// arp-scan needs a hardware address, so VPN tunnels are left out too
-		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 || len(iface.HardwareAddr) == 0 || isVirtual(iface.Name) {
+		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 || len(iface.HardwareAddr) == 0 ||
+			(isVirtual(iface.Name) && !slices.Contains(always, iface.Name)) {
 			continue
 		}
 		if address := ipv4(iface); address != "" {

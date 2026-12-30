@@ -61,6 +61,16 @@ Only scan devices that you are allowed to scan.
 
 ![History page with online and offline times of each device](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png)
 
+## Free IPs
+
+**Free IPs** shows which addresses in your network are not in use, for example to give a device a fixed address. For each scanned network, you see the free ranges and a map of all addresses. Click a taken address to open its device.
+
+- **Free** means that no device has been found at this address so far.
+- Devices that are **offline** count as taken, because they may want their address back. Remove old ones with **Clean up**.
+- Your router can still hand out a free address by itself. For fixed addresses, choose one outside of its DHCP range.
+
+Networks with more than 1022 addresses only show the free ranges. Networks that are only scanned with `ARP_STRS` don't show up here.
+
 ## Notifications
 
 WatchYourLAN can tell you about new devices through [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/), which supports Telegram, Discord, email, Gotify, ntfy and many more.

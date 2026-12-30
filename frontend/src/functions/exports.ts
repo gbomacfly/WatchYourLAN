@@ -33,6 +33,7 @@ export interface Conf {
 	Color:     string;
 	Language:  string;
 	DirPath:   string;
+	Version:   string;
 	Timeout:   number;
 	NodePath:  string;
 	LogLevel:  string;
@@ -79,6 +80,7 @@ export const emptyConf:Conf = {
 	Color:   "",
 	Language: "",
 	DirPath: "",
+	Version: "",
 	Timeout: 120,
 	NodePath: "",
 	LogLevel: "",

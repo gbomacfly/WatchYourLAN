@@ -15,8 +15,9 @@ import (
 )
 
 // Not the Referer header, because Home Assistant tells browsers not to send it
-func backToConfig(c *gin.Context) {
-	c.Redirect(http.StatusFound, basepath.Of(c.Request)+"/config")
+// The page shows what was saved: "settings", or "scan" if this also started a scan.
+func backToConfig(c *gin.Context, saved string) {
+	c.Redirect(http.StatusFound, basepath.Of(c.Request)+"/config?saved="+saved)
 }
 
 func saveConfigHandler(c *gin.Context) {
@@ -36,7 +37,7 @@ func saveConfigHandler(c *gin.Context) {
 
 	conf.Write(conf.AppConfig)
 
-	backToConfig(c)
+	backToConfig(c, "settings")
 }
 
 func setColorHandler(c *gin.Context) {
@@ -100,7 +101,7 @@ func saveSettingsHandler(c *gin.Context) {
 
 	routines.ScanRestart()
 
-	backToConfig(c)
+	backToConfig(c, "scan")
 }
 
 func saveInfluxHandler(c *gin.Context) {
@@ -117,7 +118,7 @@ func saveInfluxHandler(c *gin.Context) {
 
 	conf.Write(conf.AppConfig)
 
-	backToConfig(c)
+	backToConfig(c, "settings")
 }
 
 func savePrometheusHandler(c *gin.Context) {
@@ -127,5 +128,5 @@ func savePrometheusHandler(c *gin.Context) {
 
 	conf.Write(conf.AppConfig)
 
-	backToConfig(c)
+	backToConfig(c, "settings")
 }

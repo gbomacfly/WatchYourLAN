@@ -2,6 +2,12 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.21.0
+
+- New page **Free IPs**: shows which addresses in your network are not in use.
+- The version is shown at the bottom of the sidebar, and saving the configuration is confirmed.
+- On phones, the menu now closes after choosing a page.
+
 ## 2.20.0
 
 - Give each network interface its own color, to tell the devices of several networks apart.

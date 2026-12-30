@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.21.0" date="2026-12-30">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>A new page shows which IP addresses in your network are free.</p>
+        <p xml:lang="de">Eine neue Seite zeigt, welche IP-Adressen in deinem Netz frei sind.</p>
+      </description>
+    </release>
     <release version="2.20.0" date="2026-12-30">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>
