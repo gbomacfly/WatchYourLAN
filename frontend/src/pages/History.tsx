@@ -3,6 +3,7 @@ import { t } from "../functions/i18n";
 import { For } from "solid-js"
 import Filter from "../components/Filter"
 import { allHosts, setShow, show } from "../functions/exports"
+import { stripeClass, stripeColor } from "../functions/ifaceColors"
 import MacHistory from "../components/MacHistory"
 import HistShow from "../components/HistShow"
 
@@ -25,7 +26,7 @@ function History() {
         <table class="block sm:table min-w-full text-sm">
           <tbody class="block sm:table-row-group">
           <For each={allHosts}>{(host, index) =>
-            <tr class="block sm:table-row py-1 border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+            <tr style={stripeColor(host.Iface)} class={stripeClass() + "block sm:table-row py-1 border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"}>
               <td class="hidden sm:table-cell px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{index()+1}.</td>
               <td class="block sm:table-cell px-3.5 py-1 sm:py-2 whitespace-nowrap">
                 <div class="flex flex-col items-start leading-6">

@@ -74,6 +74,9 @@ definitions:
         type: string
       logLevel:
         type: string
+      ifaceColors:
+        description: 'IfaceColors - colors of the interfaces, "eth0=#2563eb;wlan0=#16a34a" (see internal/ifacecolor)'
+        type: string
       macVendors:
         description: MacVendors - custom vendor names, "PREFIX=Name" per line (see
           internal/macvendor)

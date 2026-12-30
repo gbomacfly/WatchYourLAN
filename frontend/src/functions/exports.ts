@@ -40,6 +40,7 @@ export interface Conf {
 	ArpArgs:   string;
 	ArpStrs:   string[];
 	MacVendors: string;
+	IfaceColors: string;
 	TrimHist:  number;
 	TrimOffline: number;
 	ShoutURL:  string;
@@ -85,6 +86,7 @@ export const emptyConf:Conf = {
 	ArpArgs: "",
 	ArpStrs: [],
 	MacVendors: "",
+	IfaceColors: "",
 	TrimHist: 48,
 	TrimOffline: 0,
 	ShoutURL: "",

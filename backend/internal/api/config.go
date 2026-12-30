@@ -10,6 +10,7 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/basepath"
 	"github.com/gbomacfly/WatchYourLAN/internal/conf"
 	"github.com/gbomacfly/WatchYourLAN/internal/gdb"
+	"github.com/gbomacfly/WatchYourLAN/internal/ifacecolor"
 	"github.com/gbomacfly/WatchYourLAN/internal/routines"
 )
 
@@ -61,6 +62,10 @@ func saveSettingsHandler(c *gin.Context) {
 	// Only touch this when it was sent, so clients that don't know the field can't wipe it
 	if macVendors, ok := c.GetPostForm("macvendors"); ok {
 		conf.AppConfig.MacVendors = strings.TrimSpace(strings.ReplaceAll(macVendors, "\r\n", "\n"))
+	}
+
+	if ifaceColors, ok := c.GetPostForm("ifacecolors"); ok {
+		conf.AppConfig.IfaceColors = ifacecolor.Clean(ifaceColors)
 	}
 
 	useDB := c.PostForm("usedb")

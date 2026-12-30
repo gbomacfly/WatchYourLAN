@@ -4,6 +4,8 @@ import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { columnClass } from "./columns";
 import { updateHost } from "../../functions/hosts";
+import { stripeClass, stripeColor } from "../../functions/ifaceColors";
+import IfaceName from "../IfaceName";
 
 import { debounce } from "@solid-primitives/scheduled";
 
@@ -43,7 +45,7 @@ function TableRow(_props: any) {
   };
 
   return (
-    <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+    <tr style={stripeColor(_props.host.Iface)} class={stripeClass() + "border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"}>
       <td class={columnClass.index + " px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums"}>{_props.index}.</td>
       <td class="px-2 sm:px-3.5 py-2 whitespace-nowrap">
         <div class="flex items-center gap-2.5">
@@ -74,7 +76,7 @@ function TableRow(_props: any) {
           </Show>
         </div>
       </td>
-      <td class={columnClass.iface + " px-3.5 py-2 text-slate-500 dark:text-slate-400"}>{_props.host.Iface}</td>
+      <td class={columnClass.iface + " px-3.5 py-2 text-slate-500 dark:text-slate-400"}><IfaceName name={_props.host.Iface}></IfaceName></td>
       <td class="px-2 sm:px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400">
         <a href={"http://" + _props.host.IP} target="_blank" class="hover:text-brand-600 dark:hover:text-brand-400">{_props.host.IP}</a>
       </td>

@@ -2,6 +2,10 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.20.0
+
+- Give each network interface its own color, to tell the devices of several networks apart.
+
 ## 2.19.0
 
 - Select several network interfaces at once when you set up WatchYourLAN.

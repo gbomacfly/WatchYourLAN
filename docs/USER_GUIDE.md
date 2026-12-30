@@ -30,6 +30,12 @@ WatchYourLAN can also do this by itself: under **Configuration > Scan settings >
 
 Known devices and devices with tags are always kept. To remove one of those, use **Edit** or its device page.
 
+### Interface colors
+
+If you scan several networks, you can give each interface its own color. Turn it on under **Configuration > Scan settings > Interface colors** and choose any color you like.
+
+In the overview and the history, each device then has a stripe in the color of its interface. Interfaces without a color stay as they are.
+
 ## Device page
 
 Here you can rename a device, edit its tags, mark it as known, wake it with **Wake-on-LAN** or delete it. Below that you see its online history for a day of your choice.

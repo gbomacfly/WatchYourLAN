@@ -13,3 +13,9 @@
     @apply text-slate-500 dark:text-slate-400;
   }
 }
+
+/* Colored stripe of an interface, see ifaceColors.ts. All Tailwind utilities are !important
+   here (see tailwind.config.js), so this has to be more specific than the border color. */
+tr.iface-stripe.iface-stripe {
+  border-left: 4px solid var(--iface-color) !important;
+}

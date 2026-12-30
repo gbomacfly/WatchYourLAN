@@ -1,3 +1,4 @@
+import IfaceName from "../IfaceName";
 import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { apiDelHost, apiSetTags, apiWOL, basePath } from "../../functions/api";
@@ -297,7 +298,7 @@ function HostCard(_props: any) {
           ></input>
         </Row>
         <Row label={t("dnsName")}>{_props.host.DNS}</Row>
-        <Row label={t("iface")}>{_props.host.Iface}</Row>
+        <Row label={t("iface")}><IfaceName name={_props.host.Iface}></IfaceName></Row>
         <Row label={t("ip")}>
           <a href={"http://" + _props.host.IP} target="_blank" class="font-mono text-brand-600 dark:text-brand-400 hover:underline">{_props.host.IP}</a>
         </Row>

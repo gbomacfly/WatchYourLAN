@@ -126,8 +126,10 @@ type Conf struct {
 	ArpStrs  []string
 	// MacVendors - custom vendor names, "PREFIX=Name" per line (see internal/macvendor)
 	MacVendors string
-	Timeout    int
-	TrimHist   int
+	// IfaceColors - colors of the interfaces, "eth0=#2563eb;wlan0=#16a34a" (see internal/ifacecolor)
+	IfaceColors string
+	Timeout     int
+	TrimHist    int
 	// TrimOffline - remove unknown devices after this many days offline, 0 is never
 	TrimOffline int
 	ShoutURL    string

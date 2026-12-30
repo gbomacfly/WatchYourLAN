@@ -2,6 +2,7 @@ import { rich, t } from "../../functions/i18n";
 import { createEffect, createResource, createSignal, For, Show } from "solid-js"
 import { appConfig } from "../../functions/exports"
 import { apiGetIfaces, apiPath } from "../../functions/api"
+import IfaceColors from "./IfaceColors"
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass, labelClass, primaryBtnClass, selectClass } from "./formStyles"
 
 function Scan() {
@@ -42,6 +43,7 @@ function Scan() {
               </div>
             </Show>
           </div>
+          <IfaceColors configured={names()}></IfaceColors>
           <div>
             <label class={labelClass} for="timeout">{t("timeout")}</label>
             <input id="timeout" name="timeout" type="number" class={inputClass} value={appConfig().Timeout}></input>

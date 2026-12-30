@@ -31,6 +31,12 @@ WatchYourLAN kann das auch von selbst: Trage unter **Konfiguration > Scan-Einste
 
 Bekannte Geräte und Geräte mit Tags bleiben immer erhalten. Willst du eines davon entfernen, nutze **Bearbeiten** oder seine Geräteseite.
 
+### Farben der Schnittstellen
+
+Scannst du mehrere Netze, kannst du jeder Schnittstelle eine eigene Farbe geben. Schalte sie unter **Konfiguration > Scan-Einstellungen > Farben der Interfaces** ein und wähle eine beliebige Farbe.
+
+In Übersicht und Verlauf bekommt dann jedes Gerät einen Streifen in der Farbe seiner Schnittstelle. Schnittstellen ohne Farbe bleiben, wie sie sind.
+
 ## Geräteseite
 
 Hier kannst du ein Gerät umbenennen, seine Tags bearbeiten, es als bekannt markieren, mit **Wake-on-LAN** aufwecken oder löschen. Darunter siehst du, wann es an einem Tag deiner Wahl online war.

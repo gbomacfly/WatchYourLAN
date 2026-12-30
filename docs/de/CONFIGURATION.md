@@ -32,6 +32,7 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `TIMEOUT` | Zeit zwischen zwei Scans in Sekunden. WatchYourLAN prüft einmal pro Minute, ob ein Scan fällig ist. | 120 |
 | `ARP_ARGS` | Zusätzliche Argumente für `arp-scan`, zum Beispiel `-r 1`. Mit dem Log-Level `debug` siehst du den fertigen Befehl. Siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md). | |
 | `ARP_STRS` `ARP_STRS_JOINED` | Siehe [VLANs und arp-scan](VLAN_ARP_SCAN.md). | |
+| `IFACE_COLORS` | Farben der Schnittstellen als `SCHNITTSTELLE=#RRGGBB`, getrennt mit `;`, zum Beispiel `br0=#2563eb;br1=#16a34a`. Siehe [Bedienung](USER_GUIDE.md#farben-der-schnittstellen). | |
 | `MAC_VENDORS` | Eigene Herstellernamen für MAC-Präfixe als `PREFIX=Name`, getrennt mit `;` oder Zeilenumbrüchen, zum Beispiel `BC:24:11=Proxmox VM;02:42=Docker`. Siehe [FAQ](FAQ.md#eigene-herstellernamen-festlegen). | |
 | `LOG_LEVEL` | `debug`, `info`, `warn` oder `error` | info |
 | `TRIM_HIST` | Verlauf nach so vielen Stunden löschen | 48 |
@@ -86,6 +87,7 @@ influx_org: ""
 influx_skip_tls: false
 influx_token: ""
 log_level: info
+iface_colors: br0=#2563eb;br1=#16a34a
 mac_vendors: BC:24:11=Proxmox VM;02:42=Docker
 pg_connect: ""
 port: "8840"

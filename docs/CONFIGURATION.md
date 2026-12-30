@@ -31,6 +31,7 @@ Environment variables win: if one is set, it replaces changes made in the GUI af
 | `TIMEOUT` | Time between scans (seconds). WatchYourLAN checks once a minute whether a scan is due. | 120 |
 | `ARP_ARGS` | Arguments for `arp-scan`. Enable `debug` log level to see resulting command. (Example: `-r 1`). See [VLANs and arp-scan](VLAN_ARP_SCAN.md). | |
 | `ARP_STRS` `ARP_STRS_JOINED` | See [VLANs and arp-scan](VLAN_ARP_SCAN.md). | |
+| `IFACE_COLORS` | Colors for the interfaces, as `INTERFACE=#RRGGBB` separated by `;` (Example: `br0=#2563eb;br1=#16a34a`). See [User Guide](USER_GUIDE.md#interface-colors). | |
 | `MAC_VENDORS` | Your own vendor names for MAC prefixes, as `PREFIX=Name` separated by `;` or line breaks (Example: `BC:24:11=Proxmox VM;02:42=Docker`). See [FAQ](FAQ.md#allow-custom-mac-vendor-overrides). | |
 | `LOG_LEVEL` | Log level: `debug`, `info`, `warn` or `error` | info |
 | `TRIM_HIST` | Remove history after (hours) | 48 |
@@ -84,6 +85,7 @@ influx_org: ""
 influx_skip_tls: false
 influx_token: ""
 log_level: info
+iface_colors: br0=#2563eb;br1=#16a34a
 mac_vendors: BC:24:11=Proxmox VM;02:42=Docker
 pg_connect: ""
 port: "8840"

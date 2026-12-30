@@ -6,6 +6,7 @@ import (
 	"github.com/spf13/viper"
 
 	"github.com/gbomacfly/WatchYourLAN/internal/check"
+	"github.com/gbomacfly/WatchYourLAN/internal/ifacecolor"
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 )
 
@@ -22,6 +23,7 @@ func read(path string) (config models.Conf) {
 	viper.SetDefault("ARP_STRS_JOINED", "")
 	viper.SetDefault("IFACES", "")
 	viper.SetDefault("MAC_VENDORS", "")
+	viper.SetDefault("IFACE_COLORS", "")
 	viper.SetDefault("TIMEOUT", 120)
 	viper.SetDefault("TRIM_HIST", 48)
 	viper.SetDefault("TRIM_OFFLINE", 0)
@@ -52,6 +54,7 @@ func read(path string) (config models.Conf) {
 	config.ArpStrs = viper.GetStringSlice("ARP_STRS")
 	config.Ifaces = viper.Get("IFACES").(string)
 	config.MacVendors = viper.GetString("MAC_VENDORS")
+	config.IfaceColors = ifacecolor.Clean(viper.GetString("IFACE_COLORS"))
 	config.Timeout = viper.GetInt("TIMEOUT")
 	config.TrimHist = viper.GetInt("TRIM_HIST")
 	config.TrimOffline = viper.GetInt("TRIM_OFFLINE")
