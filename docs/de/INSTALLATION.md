@@ -126,11 +126,11 @@ YES=1 BRIDGE=vmbr0 IP=192.168.1.50/24 GATEWAY=192.168.1.1 bash -c "$(wget -qO- h
 
 ## TrueNAS
 
-Auf TrueNAS-Versionen mit Docker-Apps (ab 24.10) kannst du WatchYourLAN als eigene App installieren:
+Auf TrueNAS-Versionen mit Docker-Apps (ab 24.10) kannst du WatchYourLAN als eigene App installieren. Getestet sind diese Schritte mit TrueNAS 25.10:
 
-1. Lege ein Dataset für die Daten an, zum Beispiel `tank/apps/watchyourlan`.
-2. Öffne **Apps > Discover Apps**, klicke auf das Drei-Punkte-Menü und wähle **Install via YAML**.
-3. Gib als Namen `watchyourlan` ein und füge das bei **Custom Config** ein. Passe Schnittstelle, Zeitzone und den Pfad zu deinem Dataset an:
+1. Öffne **Datasets**, wähle deinen Pool und klicke auf **Add Dataset**. Nenne es `watchyourlan` und lass die Standardwerte stehen.
+2. Öffne **Apps > Discover Apps**, klicke auf das Drei-Punkte-Menü und wähle **Install via YAML**. Fragt TrueNAS vorher nach einem Pool für Apps, wähle einen aus.
+3. Gib als Namen `watchyourlan` ein und füge das bei **Custom Config** ein. Passe den Pfad zu deinem Dataset und die Zeitzone an:
 
    ```yaml
    services:
@@ -139,15 +139,12 @@ Auf TrueNAS-Versionen mit Docker-Apps (ab 24.10) kannst du WatchYourLAN als eige
        network_mode: host
        restart: unless-stopped
        environment:
-         IFACES: "eth0"
          TZ: "Europe/Berlin"
        volumes:
-         - /mnt/tank/apps/watchyourlan:/data/WatchYourLAN
+         - /mnt/tank/watchyourlan:/data/WatchYourLAN
    ```
 
-4. Klicke auf **Save** und öffne `http://<truenas-ip>:8840`.
-
-Den Namen der Schnittstelle findest du in TrueNAS unter **Network**. Nutzt du eine Bridge, trage die Bridge ein, zum Beispiel `br0`.
+4. Klicke auf **Save**. Sobald die App läuft, öffne `http://<truenas-ip>:8840` und [wähle die Schnittstelle](#schnittstelle-einstellen).
 
 ## Homebrew unter Linux
 
