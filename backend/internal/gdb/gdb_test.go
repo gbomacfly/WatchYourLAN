@@ -42,7 +42,7 @@ func TestUpdateOnlyChangesItsColumns(t *testing.T) {
 	}
 
 	found := Changes{}
-	found.SetFound(models.Host{IP: "192.168.1.6", Iface: "eth0", Date: "2026-12-30 10:01:00"})
+	found.SetFound(models.Host{IP: "192.168.1.6", Addresses: models.TagList{"192.168.1.6", "10.0.0.6"}, Iface: "eth0", Date: "2026-12-30 10:01:00"})
 	if !Update(host.ID, found) {
 		t.Fatal("not updated")
 	}
@@ -53,7 +53,8 @@ func TestUpdateOnlyChangesItsColumns(t *testing.T) {
 		len(got.PortScan.Ports) != 1 || got.PortScan.Ports[0].Port != 22 {
 		t.Errorf("the changes of the user are lost: %+v", got)
 	}
-	if got.IP != "192.168.1.6" || got.Iface != "eth0" || got.Date != "2026-12-30 10:01:00" || got.Now != 1 || got.Hw != "Vendor" {
+	if got.IP != "192.168.1.6" || got.Iface != "eth0" || got.Date != "2026-12-30 10:01:00" || got.Now != 1 || got.Hw != "Vendor" ||
+		!slices.Equal(got.Addresses, models.TagList{"192.168.1.6", "10.0.0.6"}) {
 		t.Errorf("the changes of the scan are lost: %+v", got)
 	}
 
@@ -126,4 +127,27 @@ func TestConnectAgain(t *testing.T) {
 		t.Errorf("ok %v, hosts %v, want an empty table", ok, hosts)
 	}
 	create(t, models.Host{Mac: "aa:bb:cc:dd:ee:ff"})
+}
+
+// A database from a version before 2.23.0 has no column for the addresses
+func TestUpgrade(t *testing.T) {
+	open(t)
+	host := create(t, models.Host{Mac: "aa:bb:cc:dd:ee:ff", Name: "nas", IP: "192.168.1.5"})
+	for _, table := range []string{"now", "history"} {
+		if err := current.Load().Exec("ALTER TABLE " + table + " DROP COLUMN \"ADDRESSES\"").Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	Connect()
+
+	hosts, ok := Select("now")
+	if !ok || len(hosts) != 1 || hosts[0].Name != "nas" || len(hosts[0].Addresses) != 0 {
+		t.Fatalf("ok %v, unexpected hosts %+v", ok, hosts)
+	}
+	found := Changes{}
+	found.SetFound(models.Host{IP: "192.168.1.5", Addresses: models.TagList{"192.168.1.5"}})
+	if !Update(host.ID, found) || len(SelectByID(host.ID).Addresses) != 1 {
+		t.Error("addresses were not saved")
+	}
 }

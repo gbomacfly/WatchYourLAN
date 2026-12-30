@@ -3,7 +3,7 @@ import { t } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { columnClass } from "./columns";
-import { updateHost } from "../../functions/hosts";
+import { otherAddresses, updateHost } from "../../functions/hosts";
 import { stripeClass, stripeColor } from "../../functions/ifaceColors";
 import IfaceName from "../IfaceName";
 
@@ -54,7 +54,7 @@ function TableRow(_props: any) {
   };
 
   return (
-    <tr style={stripeColor(_props.host.Iface)} class={stripeClass() + "border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"}>
+    <tr id={"host-" + _props.host.ID} style={stripeColor(_props.host.Iface)} class={stripeClass() + "border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"}>
       <td class={columnClass.index + " px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums"}>{_props.index}.</td>
       <td class="px-2 sm:px-3.5 py-2 whitespace-nowrap">
         <div class="flex items-center gap-2.5">
@@ -88,6 +88,9 @@ function TableRow(_props: any) {
       <td class={columnClass.iface + " px-3.5 py-2 text-slate-500 dark:text-slate-400"}><IfaceName name={_props.host.Iface}></IfaceName></td>
       <td class="px-2 sm:px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400">
         <a href={"http://" + _props.host.IP} target="_blank" class="hover:text-brand-600 dark:hover:text-brand-400">{_props.host.IP}</a>
+        <Show when={otherAddresses(_props.host).length > 0}>
+          <span class="ml-1 text-xs" title={t("otherIps") + ": " + otherAddresses(_props.host).slice(0, 20).join(", ")}>+{otherAddresses(_props.host).length}</span>
+        </Show>
       </td>
       <td class={columnClass.mac + " px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400"}>{_props.host.Mac}</td>
       <td class={columnClass.hardware + " px-3.5 py-2 text-slate-500 dark:text-slate-400 max-w-[13rem] truncate"} title={_props.host.Hw}>{_props.host.Hw}</td>

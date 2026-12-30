@@ -3,7 +3,7 @@ import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { apiDelHost, apiSetTags, apiWOL, basePath } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass } from "../Config/formStyles";
-import { updateHost } from "../../functions/hosts";
+import { otherAddresses, updateHost } from "../../functions/hosts";
 import { tags as allTags } from "../../functions/exports";
 
 import { saveLater } from "../../functions/saveLater";
@@ -302,6 +302,15 @@ function HostCard(_props: any) {
         <Row label={t("ip")}>
           <a href={"http://" + _props.host.IP} target="_blank" class="font-mono text-brand-600 dark:text-brand-400 hover:underline">{_props.host.IP}</a>
         </Row>
+        <Show when={otherAddresses(_props.host).length > 0}>
+          <Row label={t("otherIps")}>
+            <span class="flex flex-wrap justify-end gap-x-3 max-h-40 overflow-y-auto">
+              <For each={otherAddresses(_props.host)}>{ip =>
+                <a href={"http://" + ip} target="_blank" class="font-mono text-brand-600 dark:text-brand-400 hover:underline">{ip}</a>
+              }</For>
+            </span>
+          </Row>
+        </Show>
         <Row label={t("mac")}>
           <span class="font-mono">{_props.host.Mac}</span>
         </Row>

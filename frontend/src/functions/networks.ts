@@ -1,5 +1,6 @@
 import { Iface } from "./api";
 import { Host } from "./exports";
+import { otherAddresses } from "./hosts";
 
 export type AddressState = "free" | "online" | "offline" | "self";
 
@@ -60,14 +61,15 @@ export function networksOf(ifaces: Iface[], hosts: Host[]): Network[] {
 
   for (const network of networks.values()) {
     for (const host of hosts) {
-      const n = toNumber(host.IP);
-      if (n === undefined || n < network.first || n > network.last) {
-        continue;
-      }
-      // Several devices can have had the same address, the one that is online counts
-      const known = network.used.get(n);
-      if (!known || (known.state === "offline" && host.Now === 1)) {
-        network.used.set(n, { state: host.Now === 1 ? "online" : "offline", host });
+      for (const n of [host.IP, ...otherAddresses(host)].map(toNumber)) {
+        if (n === undefined || n < network.first || n > network.last) {
+          continue;
+        }
+        // Several devices can have had the same address, the one that is online counts
+        const known = network.used.get(n);
+        if (!known || (known.state === "offline" && host.Now === 1)) {
+          network.used.set(n, { state: host.Now === 1 ? "online" : "offline", host });
+        }
       }
     }
 

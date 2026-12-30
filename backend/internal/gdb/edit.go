@@ -46,6 +46,7 @@ func (c Changes) SetFound(found models.Host) {
 	c["IFACE"] = found.Iface
 	c["IP"] = found.IP
 	c["DATE"] = found.Date
+	c["ADDRESSES"], _ = found.Addresses.Value()
 }
 
 // Update - change a host. Returns false if it doesn't exist, for example because it was

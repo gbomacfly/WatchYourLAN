@@ -12,3 +12,6 @@ export async function updateHost(id: number, changes: { Name?: string, Known?: n
 
   return updated;
 }
+
+// Addresses of a device besides its main one. Older entries don't have the list yet.
+export const otherAddresses = (host: Host) => (host.Addresses ?? []).filter(ip => ip !== host.IP);

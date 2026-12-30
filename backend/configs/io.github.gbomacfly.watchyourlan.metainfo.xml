@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.23.0" date="2026-12-30">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Devices with several IP addresses show all of them, and they no longer appear as free.</p>
+        <p xml:lang="de">Geräte mit mehreren IP-Adressen zeigen alle davon, und sie erscheinen nicht mehr als frei.</p>
+      </description>
+    </release>
     <release version="2.22.0" date="2026-12-30">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

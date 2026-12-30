@@ -967,6 +967,13 @@ const docTemplate = `{
         "models.Host": {
             "type": "object",
             "properties": {
+                "addresses": {
+                    "description": "Addresses - all IPs that answered with this MAC in the last scan that found the host, IP included",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
                 "date": {
                     "type": "string"
                 },

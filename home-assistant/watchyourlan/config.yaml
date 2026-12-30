@@ -1,6 +1,6 @@
 name: "WatchYourLAN"
 # Also the tag of the image. Must be the version from backend/internal/web/public/version.
-version: "2.22.0"
+version: "2.23.0"
 slug: "watchyourlan"
 description: "Network IP scanner with web GUI. Lists all devices and notifies you about new ones."
 url: "https://github.com/gbomacfly/WatchYourLAN"

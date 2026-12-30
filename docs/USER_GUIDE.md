@@ -40,7 +40,9 @@ In the overview and the history, each device then has a stripe in the color of i
 
 Here you can rename a device, edit its tags, mark it as known, wake it with **Wake-on-LAN** or delete it. Below that you see its online history for a day of your choice.
 
-Use the **←** and **→** keys to go to the previous or next device.
+Use the **←** and **→** keys to go to the previous or next device. **Back to the overview** leads to its place in the list.
+
+If a device has several IP addresses, for example a router with one in every network, the overview shows their number next to the main address. The others are listed on the device page under **Other IPs**.
 
 ![Device page with details, port scan results and online history](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png)
 
@@ -65,7 +67,9 @@ Only scan devices that you are allowed to scan.
 
 **Free IPs** shows which addresses in your network are not in use, for example to give a device a fixed address. For each scanned network, you see the free ranges and a map of all addresses. Click a taken address to open its device.
 
-- **Free** means that no device has been found at this address so far.
+- **Free** means that no device has been found at this address so far. Devices that are switched off or don't answer can still use it. Make sure before you assign an address.
+- Devices with several addresses take up all of them that answered in the last scan.
+- Only IPv4 is supported, because `arp-scan` can't find IPv6 addresses.
 - Devices that are **offline** count as taken, because they may want their address back. Remove old ones with **Clean up**.
 - Your router can still hand out a free address by itself. For fixed addresses, choose one outside of its DHCP range.
 

@@ -113,6 +113,8 @@ export const en = {
   // Device page
   loading: "Loading…",
   hostNotFound: "This device was not found. It may have been removed from the list.",
+  backToOverview: "Back to the overview",
+  otherIps: "Other IPs",
   previous: "Previous",
   next: "Next",
   previousDevice: "Previous device",
@@ -322,6 +324,8 @@ export const de: Record<TextKey, string> = {
 
   loading: "Lädt…",
   hostNotFound: "Dieses Gerät wurde nicht gefunden. Vielleicht wurde es aus der Liste entfernt.",
+  backToOverview: "Zurück zur Übersicht",
+  otherIps: "Weitere IPs",
   previous: "Vorheriges",
   next: "Nächstes",
   previousDevice: "Vorheriges Gerät",

@@ -41,7 +41,9 @@ In Übersicht und Verlauf bekommt dann jedes Gerät einen Streifen in der Farbe 
 
 Hier kannst du ein Gerät umbenennen, seine Tags bearbeiten, es als bekannt markieren, mit **Wake-on-LAN** aufwecken oder löschen. Darunter siehst du, wann es an einem Tag deiner Wahl online war.
 
-Mit den Tasten **←** und **→** wechselst du zum vorherigen oder nächsten Gerät.
+Mit den Tasten **←** und **→** wechselst du zum vorherigen oder nächsten Gerät. **Zurück zur Übersicht** führt an seine Stelle in der Liste.
+
+Hat ein Gerät mehrere IP-Adressen, zum Beispiel ein Router mit einer in jedem Netz, zeigt die Übersicht ihre Anzahl neben der Hauptadresse. Die anderen stehen auf der Geräteseite unter **Weitere IPs**.
 
 ![Geräteseite mit Details, Portscan-Ergebnissen und Online-Verlauf](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device-de.png)
 
@@ -66,7 +68,9 @@ Scanne nur Geräte, bei denen du das darfst.
 
 **Freie IPs** zeigt, welche Adressen in deinem Netz nicht benutzt werden, zum Beispiel um einem Gerät eine feste Adresse zu geben. Für jedes gescannte Netz siehst du die freien Bereiche und eine Karte aller Adressen. Ein Klick auf eine belegte Adresse öffnet das Gerät.
 
-- **Frei** heißt, dass unter dieser Adresse bisher kein Gerät gefunden wurde.
+- **Frei** heißt, dass unter dieser Adresse bisher kein Gerät gefunden wurde. Geräte, die ausgeschaltet sind oder nicht antworten, können sie trotzdem benutzen. Prüfe das, bevor du eine Adresse vergibst.
+- Geräte mit mehreren Adressen belegen alle, die beim letzten Scan geantwortet haben.
+- Nur IPv4 wird unterstützt, weil `arp-scan` keine IPv6-Adressen findet.
 - Geräte, die **offline** sind, zählen als belegt, weil sie ihre Adresse vielleicht wieder brauchen. Alte entfernst du mit **Aufräumen**.
 - Dein Router kann eine freie Adresse trotzdem von sich aus vergeben. Nimm für feste Adressen eine außerhalb seines DHCP-Bereichs.
 

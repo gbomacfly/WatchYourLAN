@@ -1,9 +1,9 @@
 import { t } from "../functions/i18n";
 import { useNavigate, useParams } from "@solidjs/router";
-import { createResource, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createResource, onCleanup, onMount, Show } from "solid-js";
 
-import { apiGetHost } from "../functions/api";
-import { allHosts, Host } from "../functions/exports";
+import { apiGetHost, basePath } from "../functions/api";
+import { allHosts, Host, setLastHostID } from "../functions/exports";
 import { secondaryBtnClass } from "../components/Config/formStyles";
 
 import HostCard from "../components/HostPage/HostCard";
@@ -51,6 +51,13 @@ function HostPage() {
     return apiGetHost(id).catch(() => undefined);
   });
 
+  createEffect(() => {
+    const host = currentHost();
+    if (host) {
+      setLastHostID(host.ID);
+    }
+  });
+
   // Left/Right arrow keys step to the previous/next device, same as the buttons - but
   // only when focus isn't in a text field, so typing a device name, a tag, a port
   // range, or picking a history date doesn't accidentally navigate away.
@@ -87,6 +94,8 @@ function HostPage() {
   });
 
   return (
+    <>
+    <a href={basePath + "/"} class="inline-block mb-3 text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline">{t("backToOverview")}</a>
     <Show when={currentHost()} fallback={
       <p role="status" class="text-sm text-slate-500 dark:text-slate-400">{currentHost.loading ? t("loading") : t("hostNotFound")}</p>
     }>
@@ -129,6 +138,7 @@ function HostPage() {
         </div>
       )}
     </Show>
+    </>
   )
 }
 

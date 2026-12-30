@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.23.0] - 2026-12-30
+### Added
+- Devices with several IP addresses: the overview shows how many there are, the device page lists them, and the search finds them. The API returns them as `Addresses`.
+- **Back to the overview** on the device page. The overview then shows the place in the list where the device is, instead of the start.
+### Fixed
+- **Free IPs** showed addresses as free that were in use, if a device has several addresses with the same MAC address, for example a router with one in every network. Now all of them count as taken after the next scan.
+- The main address of such a device stays the same as long as it answers.
+
 ## [Fork 2.22.0] - 2026-12-30
 ### Added
 - Notifications contain a link to the page of the new device. The address is found automatically. Behind a reverse proxy, set it in the configuration or with `GUI_URL`.

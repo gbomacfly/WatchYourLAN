@@ -111,6 +111,11 @@ definitions:
     type: object
   models.Host:
     properties:
+      addresses:
+        description: Addresses - all IPs that answered with this MAC in the last scan that found the host, IP included
+        items:
+          type: string
+        type: array
       date:
         type: string
       dns:

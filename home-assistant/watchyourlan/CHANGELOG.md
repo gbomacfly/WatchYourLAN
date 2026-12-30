@@ -2,6 +2,11 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.23.0
+
+- Devices with several IP addresses show all of them, and **Free IPs** no longer lists them as free.
+- The device page leads back to the same place in the overview.
+
 ## 2.22.0
 
 - Notifications can contain a link. Enter the address in the configuration of WatchYourLAN under **Address of this page**.

@@ -1,7 +1,7 @@
 import { t } from "../functions/i18n";
-import { For, onMount, createMemo, lazy, Show } from "solid-js";
+import { For, onMount, createEffect, createMemo, lazy, Show } from "solid-js";
 
-import { allHosts, appConfig, bkpHosts, hostsLoaded } from "../functions/exports";
+import { allHosts, appConfig, bkpHosts, hostsLoaded, lastHostID, setLastHostID } from "../functions/exports";
 
 import TableRow from "../components/Body/TableRow";
 import TableHead from "../components/Body/TableHead";
@@ -16,6 +16,21 @@ function Body() {
 
   onMount(() => {
     getHosts();
+  });
+
+  // Coming from the page of a device: back to its place in the list, not to the start
+  createEffect(() => {
+    const id = lastHostID();
+    if (id === 0 || allHosts.length === 0) {
+      return;
+    }
+    setLastHostID(0);
+    // After the router has scrolled to the top
+    setTimeout(() => {
+      const row = document.getElementById("host-" + id);
+      row?.scrollIntoView({ block: "center" });
+      row?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    });
   });
 
   // Port is only empty until the config has arrived

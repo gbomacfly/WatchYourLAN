@@ -165,6 +165,10 @@ type Host struct {
 	Tags  TagList `gorm:"column:GROUPNAME"`
 
 	PortScan PortScanResult `gorm:"column:PORTSCAN"`
+
+	// Addresses - all IPs that answered with this MAC in the last scan that found the host,
+	// IP included. A router, for example, often has one in every network.
+	Addresses TagList `gorm:"column:ADDRESSES"`
 }
 
 // Stat - status

@@ -1,6 +1,7 @@
 package routines
 
 import (
+	"slices"
 	"strings"
 	"time"
 
@@ -32,17 +33,45 @@ func scanLoop(requests <-chan struct{}, scan func()) {
 func scan() {
 	foundHosts := arp.Scan(conf.AppConfig.Ifaces, conf.AppConfig.ArpArgs, conf.AppConfig.ArpStrs)
 
-	// Make map of found hosts
-	foundHostsMap := make(map[string]models.Host)
-	for _, fHost := range foundHosts {
-		foundHostsMap[strings.ToLower(fHost.Mac)] = fHost
-	}
-
-	compareHosts(foundHostsMap)
+	compareHosts(byMAC(foundHosts))
 	removeExpired() // cleanup.go
 }
 
-func compareHosts(foundHostsMap map[string]models.Host) {
+// byMAC groups the results of a scan by device. A device is found several times if it has
+// several addresses, in the same network or in others.
+func byMAC(foundHosts []models.Host) map[string][]models.Host {
+	found := make(map[string][]models.Host)
+
+	for _, fHost := range foundHosts {
+		mac := strings.ToLower(fHost.Mac)
+		found[mac] = append(found[mac], fHost)
+	}
+
+	return found
+}
+
+// merge makes one host out of all that was found for a device. Its main address stays the
+// same as long as it answers, otherwise it would change with every scan.
+func merge(found []models.Host, currentIP string) models.Host {
+	host := found[0]
+
+	for _, fHost := range found {
+		if fHost.IP == currentIP {
+			host = fHost
+		}
+	}
+
+	host.Addresses = models.TagList{}
+	for _, fHost := range found {
+		if !slices.Contains(host.Addresses, fHost.IP) {
+			host.Addresses = append(host.Addresses, fHost.IP)
+		}
+	}
+
+	return host
+}
+
+func compareHosts(foundHosts map[string][]models.Host) {
 
 	allHosts, ok := gdb.Select("now")
 	if !ok {
@@ -56,14 +85,16 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 		changes := gdb.Changes{}
 
 		mac := strings.ToLower(aHost.Mac)
-		fHost, exists := foundHostsMap[mac]
+		fHost := models.Host{}
+		found, exists := foundHosts[mac]
 		if exists {
+			fHost = merge(found, aHost.IP)
 			aHost.Iface = fHost.Iface
 			aHost.IP = fHost.IP
 			aHost.Now = 1
 			changes.SetFound(fHost)
 
-			delete(foundHostsMap, mac)
+			delete(foundHosts, mac)
 		} else {
 			aHost.Now = 0
 			changes.SetOffline()
@@ -102,7 +133,8 @@ func compareHosts(foundHostsMap map[string]models.Host) {
 		states = append(states, aHost)
 	}
 
-	for _, fHost := range foundHostsMap {
+	for _, found := range foundHosts {
+		fHost := merge(found, "")
 
 		if name, ok := vendors.Lookup(fHost.Mac); ok {
 			fHost.Hw = name
@@ -126,6 +158,7 @@ func record(hosts []models.Host) {
 
 	for _, host := range hosts {
 		host.Date = date
+		host.Addresses = nil // only needed for the current state
 		gdb.Create("history", host)
 	}
 

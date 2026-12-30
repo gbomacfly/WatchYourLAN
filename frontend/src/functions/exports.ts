@@ -24,6 +24,7 @@ export interface Host {
 	Now:   number;
 	Tags:  string[];
 	PortScan: PortScanResult;
+	Addresses: string[] | null; // all IPs of the device, IP included
 };
 
 export interface Conf {
@@ -72,6 +73,7 @@ export const emptyHost:Host = {
 	Now:   0,
 	Tags:  [],
 	PortScan: { ScannedAt: "", Ports: [] },
+	Addresses: [],
 };
 
 export const emptyConf:Conf = {
@@ -122,3 +124,6 @@ export const [editNames, setEditNames] = createSignal(false);
 export const [show, setShow] = createSignal<number>(200);
 
 export const [selectedIDs, setSelectedIDs] = createSignal<number[]>([]);
+
+// Host whose page was opened last, so the overview can show its place in the list again
+export const [lastHostID, setLastHostID] = createSignal(0);
