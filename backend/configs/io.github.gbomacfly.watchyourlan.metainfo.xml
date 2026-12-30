@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.18.0" date="2026-12-30">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Remove devices that are offline with one click, or automatically after a number of days.</p>
+        <p xml:lang="de">Entferne Geräte, die offline sind, mit einem Klick oder automatisch nach einigen Tagen.</p>
+      </description>
+    </release>
     <release version="2.17.0" date="2026-12-29">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

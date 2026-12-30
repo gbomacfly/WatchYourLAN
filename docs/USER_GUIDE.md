@@ -22,6 +22,14 @@ Click **Done** when you are done.
 
 > **Note:** A deleted device comes back as a new, unknown device if it is found again in a later scan.
 
+### Removing offline devices
+
+Click **Clean up** to remove all devices that are offline, for example after you switched to another interface. The button only appears if there are any, and it asks before it removes something. The current filter doesn't matter.
+
+WatchYourLAN can also do this by itself: under **Configuration > Scan settings > Remove offline devices after (days)**, enter for example `30`. This is off by default. If no device is online at all, nothing is removed, because then the scan probably doesn't work.
+
+Known devices and devices with tags are always kept. To remove one of those, use **Edit** or its device page.
+
 ## Device page
 
 Here you can rename a device, edit its tags, mark it as known, wake it with **Wake-on-LAN** or delete it. Below that you see its online history for a day of your choice.

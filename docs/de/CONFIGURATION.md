@@ -35,6 +35,7 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `MAC_VENDORS` | Eigene Herstellernamen für MAC-Präfixe als `PREFIX=Name`, getrennt mit `;` oder Zeilenumbrüchen, zum Beispiel `BC:24:11=Proxmox VM;02:42=Docker`. Siehe [FAQ](FAQ.md#eigene-herstellernamen-festlegen). | |
 | `LOG_LEVEL` | `debug`, `info`, `warn` oder `error` | info |
 | `TRIM_HIST` | Verlauf nach so vielen Stunden löschen | 48 |
+| `TRIM_OFFLINE` | Geräte aus der Liste entfernen, die so viele Tage offline sind. `0` bedeutet nie. Bekannte Geräte und Geräte mit Tags bleiben immer erhalten. | 0 |
 | `HIST_IN_DB` | Seit 2.1.3 veraltet. Der Verlauf liegt immer in der Datenbank. Mit `TRIM_HIST` hältst du sie klein. | |
 | `USE_DB` | `sqlite` oder `postgres` | sqlite |
 | `PG_CONNECT` | Adresse der PostgreSQL-Datenbank, zum Beispiel `postgres://username:password@192.168.0.1:5432/dbname?sslmode=disable`. [Alle Parameter](https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters) | |
@@ -92,6 +93,7 @@ prometheus_enable: false
 shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
 timeout: 60
 trim_hist: 48
+trim_offline: 0
 ui_language: auto
 use_db: sqlite
 ```

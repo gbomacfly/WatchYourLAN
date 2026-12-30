@@ -79,6 +79,11 @@ function Scan() {
             <input id="trim" name="trim" type="number" class={inputClass} value={appConfig().TrimHist}></input>
           </div>
           <div>
+            <label class={labelClass} for="trimoffline">{t("trimOffline")}</label>
+            <input id="trimoffline" name="trimoffline" type="number" min="0" class={inputClass} aria-describedby="trimoffline-help" value={appConfig().TrimOffline}></input>
+            <p id="trimoffline-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("trimOfflineHint")}</p>
+          </div>
+          <div>
             <label class={labelClass} for="usedb">{t("useDb")}</label>
             <select id="usedb" name="usedb" class={selectClass}>
               <Show

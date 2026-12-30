@@ -124,6 +124,15 @@ export const apiDelHost = async (id:number) => {
   return res;
 };
 
+// Removes all devices that are offline, except known ones and those with tags.
+export const apiCleanup = async () => {
+
+  const res = await fetch(apiPath+'/api/cleanup', { method: 'POST' });
+  if (!res.ok) {
+    throw new Error("Removing offline devices failed: " + res.status);
+  }
+};
+
 export const apiPortScan = async (ip:string, port:number) => {
 
   const url = apiPath+'/api/port/'+ip+'/'+port;

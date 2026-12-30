@@ -1,10 +1,10 @@
 import { t } from "../../functions/i18n";
 import { createSignal, For, Show } from "solid-js";
-import { allHosts, editNames, tags, selectedIDs, setEditNames, setSelectedIDs } from "../../functions/exports";
+import { allHosts, bkpHosts, editNames, tags, selectedIDs, setEditNames, setSelectedIDs } from "../../functions/exports";
 import Filter from "../Filter";
 import Search from "../Search";
 import { getHosts } from "../../functions/atstart";
-import { apiDelHost, apiGetBanner, apiPortScan, apiSavePortScan, apiSetTags, basePath } from "../../functions/api";
+import { apiCleanup, apiDelHost, apiGetBanner, apiPortScan, apiSavePortScan, apiSetTags, basePath } from "../../functions/api";
 import { OFFLINE_STREAK, OFFLINE_TIMEOUT_MS } from "../../functions/portscan";
 
 function CardHead() {
@@ -38,6 +38,34 @@ function CardHead() {
     }
 
     window.location.href = basePath + '/';
+  };
+
+  // Same rule as the backend (internal/cleanup). Independent of the current filter.
+  const removable = () => bkpHosts().filter(h => h.Now === 0 && h.Known === 0 && (h.Tags ?? []).length === 0 && h.Date !== "").length;
+
+  const [confirmCleanup, setConfirmCleanup] = createSignal(false);
+  const [cleanupFailed, setCleanupFailed] = createSignal(false);
+  let cleanupButton: HTMLButtonElement | undefined;
+  let cancelButton: HTMLButtonElement | undefined;
+
+  const handleAskCleanup = () => {
+    setCleanupFailed(false);
+    setConfirmCleanup(true);
+    cancelButton?.focus(); // not on the button that removes
+  };
+
+  const handleCancelCleanup = () => {
+    setConfirmCleanup(false);
+    cleanupButton?.focus();
+  };
+
+  const handleCleanup = async () => {
+    try {
+      await apiCleanup();
+      window.location.href = basePath + '/';
+    } catch {
+      setCleanupFailed(true);
+    }
   };
 
   const parsedTags = () => tagsInput().split(',').map(t => t.trim()).filter(t => t !== "");
@@ -191,7 +219,19 @@ function CardHead() {
         <Search></Search>
         <Show
           when={editNames()}
-          fallback={
+          fallback={<>
+            <Show when={removable() > 0}>
+              <button
+                ref={cleanupButton}
+                type="button"
+                title={t("cleanupTitle")}
+                aria-expanded={confirmCleanup()}
+                onClick={handleAskCleanup}
+                class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              >
+                {t("cleanup")}
+              </button>
+            </Show>
             <button
               title={t("editTitle")}
               onClick={[handleEditNames, true]}
@@ -199,7 +239,7 @@ function CardHead() {
             >
               {t("edit")}
             </button>
-          }
+          </>}
         >
           <button
             type="button"
@@ -285,6 +325,39 @@ function CardHead() {
           </button>
         </Show>
       </div>
+      <Show when={confirmCleanup() && !editNames() && removable() > 0}>
+        <div
+          role="group"
+          aria-labelledby="cleanup-question"
+          aria-describedby="cleanup-text"
+          class="w-full rounded-lg border border-slate-200 dark:border-slate-700 p-3 text-sm space-y-2"
+        >
+          <p id="cleanup-question" class="font-medium">
+            {removable() === 1 ? t("cleanupQuestionOne") : t("cleanupQuestion", { n: removable() })}
+          </p>
+          <p id="cleanup-text" class="text-slate-600 dark:text-slate-300">{t("cleanupText")}</p>
+          <Show when={cleanupFailed()}>
+            <p role="alert" class="text-red-700 dark:text-red-400">{t("cleanupFailed")}</p>
+          </Show>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleCleanup}
+              class="px-3 py-2 rounded-lg bg-red-700 text-white font-medium hover:bg-red-800"
+            >
+              {t("cleanupConfirm")}
+            </button>
+            <button
+              ref={cancelButton}
+              type="button"
+              onClick={handleCancelCleanup}
+              class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+            >
+              {t("cancel")}
+            </button>
+          </div>
+        </div>
+      </Show>
       <Show when={editNames() && scanning()}>
         <div class="text-xs text-slate-500 dark:text-slate-400 italic sm:ml-auto">
           {t("bulkRunning", { status: scanStatus() })}

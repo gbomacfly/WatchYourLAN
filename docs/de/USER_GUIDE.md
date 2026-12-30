@@ -23,6 +23,14 @@ Mit **Fertig** beendest du das Bearbeiten.
 
 > **Hinweis:** Wird ein gelöschtes Gerät bei einem späteren Scan wieder gefunden, erscheint es als neues, unbekanntes Gerät.
 
+### Offline-Geräte entfernen
+
+Mit **Aufräumen** entfernst du alle Geräte, die offline sind, zum Beispiel nach dem Wechsel auf eine andere Schnittstelle. Der Knopf erscheint nur, wenn es welche gibt, und fragt vor dem Entfernen nach. Der aktuelle Filter spielt dabei keine Rolle.
+
+WatchYourLAN kann das auch von selbst: Trage unter **Konfiguration > Scan-Einstellungen > Offline-Geräte entfernen nach (Tagen)** zum Beispiel `30` ein. Standardmäßig ist das aus. Ist gar kein Gerät online, wird nichts entfernt, weil dann vermutlich der Scan nicht funktioniert.
+
+Bekannte Geräte und Geräte mit Tags bleiben immer erhalten. Willst du eines davon entfernen, nutze **Bearbeiten** oder seine Geräteseite.
+
 ## Geräteseite
 
 Hier kannst du ein Gerät umbenennen, seine Tags bearbeiten, es als bekannt markieren, mit **Wake-on-LAN** aufwecken oder löschen. Darunter siehst du, wann es an einem Tag deiner Wahl online war.

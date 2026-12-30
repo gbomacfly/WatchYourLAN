@@ -128,8 +128,10 @@ type Conf struct {
 	MacVendors string
 	Timeout    int
 	TrimHist   int
-	ShoutURL   string
-	Version    string
+	// TrimOffline - remove unknown devices after this many days offline, 0 is never
+	TrimOffline int
+	ShoutURL    string
+	Version     string
 	// PostgreSQL
 	UseDB     string
 	PGConnect string

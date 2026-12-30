@@ -18,6 +18,7 @@ func Routes(router *gin.Engine) {
 		r0.POST("/host/:id", updateHost)           // api-hosts.go
 		r0.GET("/host/del/:id", delHost)           // api-hosts.go
 		r0.GET("/host/add/:mac", addHost)          // api-hosts.go
+		r0.POST("/cleanup", cleanupHosts)          // api-hosts.go
 		r0.GET("/tags/:id/*name", setHostTags)     // api-hosts.go
 		r0.GET("/tags", getTags)                   // api-hosts.go
 

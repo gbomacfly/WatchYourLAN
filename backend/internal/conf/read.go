@@ -24,6 +24,7 @@ func read(path string) (config models.Conf) {
 	viper.SetDefault("MAC_VENDORS", "")
 	viper.SetDefault("TIMEOUT", 120)
 	viper.SetDefault("TRIM_HIST", 48)
+	viper.SetDefault("TRIM_OFFLINE", 0)
 	viper.SetDefault("SHOUTRRR_URL", "")
 
 	viper.SetDefault("USE_DB", "sqlite")
@@ -53,6 +54,7 @@ func read(path string) (config models.Conf) {
 	config.MacVendors = viper.GetString("MAC_VENDORS")
 	config.Timeout = viper.GetInt("TIMEOUT")
 	config.TrimHist = viper.GetInt("TRIM_HIST")
+	config.TrimOffline = viper.GetInt("TRIM_OFFLINE")
 	config.ShoutURL = viper.Get("SHOUTRRR_URL").(string)
 
 	config.UseDB = viper.Get("USE_DB").(string)

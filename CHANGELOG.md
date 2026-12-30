@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.18.0] - 2026-12-30
+### Added
+- **Clean up** button in the overview: removes all devices that are offline, after asking. Known devices and devices with tags are kept.
+- Remove offline devices automatically after a number of days, in the configuration or with `TRIM_OFFLINE`. Off by default.
+- API: `POST /api/cleanup`.
+
 ## [Fork 2.17.0] - 2026-12-29
 ### Added
 - A [script for Proxmox VE](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#proxmox-ve) that creates a container with WatchYourLAN.

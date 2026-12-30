@@ -77,6 +77,12 @@ func saveSettingsHandler(c *gin.Context) {
 	conf.AppConfig.Timeout, _ = strconv.Atoi(timeout)
 	conf.AppConfig.TrimHist, _ = strconv.Atoi(trimHist)
 
+	// Only touch this when it was sent, so clients that don't know the field can't reset it.
+	// Empty or invalid means 0, so nothing is removed by accident.
+	if trimOffline, ok := c.GetPostForm("trimoffline"); ok {
+		conf.AppConfig.TrimOffline, _ = strconv.Atoi(trimOffline)
+	}
+
 	arpStrs := c.PostFormArray("arpstrs")
 	conf.AppConfig.ArpStrs = []string{}
 	for _, s := range arpStrs {

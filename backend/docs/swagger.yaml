@@ -95,6 +95,9 @@ definitions:
         type: integer
       trimHist:
         type: integer
+      trimOffline:
+        description: TrimOffline - remove unknown devices after this many days offline, 0 is never
+        type: integer
       useDB:
         description: PostgreSQL
         type: string
@@ -190,6 +193,21 @@ paths:
       summary: Grab a port's greeting banner
       tags:
       - network
+  /cleanup:
+    post:
+      description: Removes all hosts that are offline now. Known hosts, hosts with tags and hosts that were never seen are kept.
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            additionalProperties:
+              type: integer
+            type: object
+      summary: Remove offline hosts
+      tags:
+      - hosts
   /config:
     get:
       description: Returns the current configuration used by the app

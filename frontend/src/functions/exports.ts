@@ -41,6 +41,7 @@ export interface Conf {
 	ArpStrs:   string[];
 	MacVendors: string;
 	TrimHist:  number;
+	TrimOffline: number;
 	ShoutURL:  string;
 	UseDB:     string;
 	PGConnect: string;
@@ -85,6 +86,7 @@ export const emptyConf:Conf = {
 	ArpStrs: [],
 	MacVendors: "",
 	TrimHist: 48,
+	TrimOffline: 0,
 	ShoutURL: "",
 	UseDB: "",
 	PGConnect: "",

@@ -161,6 +161,13 @@ Show status (Total number of hosts, online/offline, known/unknown). The `iface` 
 
 
 ```http
+POST /api/cleanup
+```
+
+Removes all hosts that are offline now. Known hosts, hosts with tags and hosts that were never seen are kept. Returns their number, for example `{"removed": 4}`.
+
+
+```http
 GET /api/host/add/:mac?name=&ip=&hw=
 ```
 

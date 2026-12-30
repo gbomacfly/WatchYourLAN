@@ -37,6 +37,7 @@ func startScan(quit chan bool) {
 				}
 
 				compareHosts(foundHostsMap)
+				removeExpired() // cleanup.go
 
 				lastDate = time.Now()
 			}

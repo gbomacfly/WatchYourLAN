@@ -169,6 +169,13 @@ Zeigt, wie viele Geräte es insgesamt gibt und wie viele online, offline, bekann
 
 
 ```http
+POST /api/cleanup
+```
+
+Entfernt alle Geräte, die gerade offline sind. Bekannte Geräte, Geräte mit Tags und solche, die noch nie gesehen wurden, bleiben erhalten. Gibt die Anzahl zurück, zum Beispiel `{"removed": 4}`.
+
+
+```http
 GET /api/host/add/:mac?name=&ip=&hw=
 ```
 

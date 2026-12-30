@@ -34,6 +34,7 @@ Environment variables win: if one is set, it replaces changes made in the GUI af
 | `MAC_VENDORS` | Your own vendor names for MAC prefixes, as `PREFIX=Name` separated by `;` or line breaks (Example: `BC:24:11=Proxmox VM;02:42=Docker`). See [FAQ](FAQ.md#allow-custom-mac-vendor-overrides). | |
 | `LOG_LEVEL` | Log level: `debug`, `info`, `warn` or `error` | info |
 | `TRIM_HIST` | Remove history after (hours) | 48 |
+| `TRIM_OFFLINE` | Remove devices from the list after this many days offline. `0` means never. Known devices and devices with tags are always kept. | 0 |
 | `HIST_IN_DB` | DEPRECATED since 2.1.3. Now History is always stored in DB. Use TRIM_HIST to reduce DB size |  |
 | `USE_DB` | Either `sqlite` or `postgres` | sqlite |
 | `PG_CONNECT` | Address to connect to PostgreSQL. (Example: `postgres://username:password@192.168.0.1:5432/dbname?sslmode=disable`). Full list of URL parameters [here](https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters) | |
@@ -90,6 +91,7 @@ prometheus_enable: false
 shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
 timeout: 60
 trim_hist: 48
+trim_offline: 0
 ui_language: auto
 use_db: sqlite
 ```

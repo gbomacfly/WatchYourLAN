@@ -11,6 +11,7 @@ import (
 	"github.com/gbomacfly/WatchYourLAN/internal/check"
 	"github.com/gbomacfly/WatchYourLAN/internal/gdb"
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
+	"github.com/gbomacfly/WatchYourLAN/internal/routines"
 )
 
 // getAllHosts godoc
@@ -54,6 +55,17 @@ func delHost(c *gin.Context) {
 	gdb.Delete("now", host.ID)
 	slog.Info("Deleting from DB", "host", host)
 	c.IndentedJSON(http.StatusOK, "OK")
+}
+
+// cleanupHosts godoc
+// @Summary      Remove offline hosts
+// @Description  Removes all hosts that are offline now. Known hosts, hosts with tags and hosts that were never seen are kept.
+// @Tags         hosts
+// @Produce      json
+// @Success      200  {object}  map[string]int
+// @Router       /cleanup [post]
+func cleanupHosts(c *gin.Context) {
+	c.IndentedJSON(http.StatusOK, gin.H{"removed": routines.RemoveOffline()})
 }
 
 // addHost godoc

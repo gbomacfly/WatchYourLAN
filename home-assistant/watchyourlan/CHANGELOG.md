@@ -2,6 +2,10 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.18.0
+
+- Remove devices that are offline with the new **Clean up** button, or automatically after a number of days.
+
 ## 2.17.0
 
 - **Changed:** WatchYourLAN can now only be opened in Home Assistant, protected by its login. Port 8840 no longer answers other devices. If you use it, for example for Prometheus or the API, turn on the option **Direct access without login**.

@@ -80,6 +80,29 @@ const docTemplate = `{
                 }
             }
         },
+        "/cleanup": {
+            "post": {
+                "description": "Removes all hosts that are offline now. Known hosts, hosts with tags and hosts that were never seen are kept.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "hosts"
+                ],
+                "summary": "Remove offline hosts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/config": {
             "get": {
                 "description": "Returns the current configuration used by the app",
@@ -799,6 +822,10 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "trimHist": {
+                    "type": "integer"
+                },
+                "trimOffline": {
+                    "description": "TrimOffline - remove unknown devices after this many days offline, 0 is never",
                     "type": "integer"
                 },
                 "useDB": {
