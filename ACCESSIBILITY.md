@@ -1,6 +1,6 @@
 # Accessibility
 
-**English** | [Deutsch](ACCESSIBILITY.de.md)
+**English** · [Deutsch](ACCESSIBILITY.de.md)
 
 This fork cares about making the web UI usable for everyone. It is checked
 with an automated tool and has been tried out with VoiceOver on macOS, but it

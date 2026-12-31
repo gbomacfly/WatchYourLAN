@@ -1,6 +1,6 @@
 # Verhaltenskodex
 
-[English](CODE_OF_CONDUCT.md) | **Deutsch**
+[English](CODE_OF_CONDUCT.md) · **Deutsch**
 
 > Diese Übersetzung dient dem Verständnis. Im Zweifel gilt die [englische Fassung](CODE_OF_CONDUCT.md).
 

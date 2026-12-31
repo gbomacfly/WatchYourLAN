@@ -1,6 +1,6 @@
 # Barrierefreiheit
 
-[English](ACCESSIBILITY.md) | **Deutsch**
+[English](ACCESSIBILITY.md) · **Deutsch**
 
 Die Weboberfläche dieses Forks soll für alle benutzbar sein. Sie wird mit
 einem automatischen Werkzeug geprüft und wurde mit VoiceOver unter macOS

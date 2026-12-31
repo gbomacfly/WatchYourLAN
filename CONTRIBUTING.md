@@ -1,6 +1,6 @@
 # Contributing to WatchYourLAN (fork)
 
-**English** | [Deutsch](CONTRIBUTING.de.md)
+**English** · [Deutsch](CONTRIBUTING.de.md)
 
 Thanks for considering a contribution! This is a fork of
 [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN) - please
@@ -13,6 +13,7 @@ sending it here.
   regardless of what language an issue discussion happens in.
 - Every user-facing change (bugfix or feature) gets a
   [CHANGELOG.md](CHANGELOG.md) entry under a new `## [Fork x.y.z]` heading,
+  the same in German in [CHANGELOG.de.md](CHANGELOG.de.md),
   and a version bump in both `frontend/package.json` ("version") and
   `backend/internal/web/public/version` (`VERSION=x.y.z`) - the GitHub
   Actions Docker build reads the latter to tag the published image.
@@ -84,7 +85,7 @@ does, via `tonistiigi/xx` + `golang:alpine`.
    related issue.
 4. The `CI` GitHub Action runs `go vet`/`go test` for the backend and a
    type-check/build for the frontend. Docker images are only built and
-   published from `main` and `v*` tags, not from PRs.
+   published from `v*` tags, not from `main` or PRs.
 
 ## Reporting bugs / requesting features
 

@@ -1,6 +1,6 @@
 # Zu WatchYourLAN (Fork) beitragen
 
-[English](CONTRIBUTING.md) | **Deutsch**
+[English](CONTRIBUTING.md) · **Deutsch**
 
 Danke, dass du mithelfen möchtest! Dies ist ein Fork von
 [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Überlege
@@ -12,7 +12,7 @@ bitte auch, ob eine Korrektur oder Funktion besser dort aufgehoben ist.
   Englisch.** In Issues und Discussions kannst du auch Deutsch schreiben.
 - Jede für Nutzer sichtbare Änderung bekommt einen Eintrag in
   [CHANGELOG.md](CHANGELOG.md) unter einer neuen Überschrift
-  `## [Fork x.y.z]`. Erhöhe außerdem die Version in `frontend/package.json`
+  `## [Fork x.y.z]` und denselben auf Deutsch in [CHANGELOG.de.md](CHANGELOG.de.md). Erhöhe außerdem die Version in `frontend/package.json`
   ("version") und in `backend/internal/web/public/version`
   (`VERSION=x.y.z`). Aus der zweiten Datei liest der Docker-Build den Tag für
   das Image.
@@ -80,8 +80,8 @@ Der Build funktioniert über `tonistiigi/xx` + `golang:alpine` für `amd64`,
 3. Öffne einen Pull Request und beschreibe auf Englisch, *was* sich ändert und
    *warum*. Verlinke passende Issues.
 4. Die GitHub-Action `CI` führt für das Backend `go vet` und `go test` aus und
-   prüft und baut das Frontend. Docker-Images entstehen nur aus `main` und
-   `v*`-Tags, nicht aus PRs.
+   prüft und baut das Frontend. Docker-Images entstehen nur aus
+   `v*`-Tags, nicht aus `main` oder Pull Requests.
 
 ## Fehler melden und Funktionen vorschlagen
 

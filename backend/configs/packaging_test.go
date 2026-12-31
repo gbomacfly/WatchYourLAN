@@ -3,6 +3,8 @@ package configs
 import (
 	"encoding/xml"
 	"os"
+	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -57,5 +59,21 @@ func TestHomeAssistantAppHasCurrentVersion(t *testing.T) {
 	}
 	if !strings.Contains(string(changelog), "\n## "+version+"\n") {
 		t.Errorf("CHANGELOG.md needs an entry for %s", version)
+	}
+}
+
+// Every version has to be in the English and in the German changelog.
+func TestChangelogsHaveSameVersions(t *testing.T) {
+	heading := regexp.MustCompile(`(?m)^## .*$`)
+	var versions [2][]string
+	for i, name := range []string{"CHANGELOG.md", "CHANGELOG.de.md"} {
+		text, err := os.ReadFile("../../" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		versions[i] = heading.FindAllString(string(text), -1)
+	}
+	if !slices.Equal(versions[0], versions[1]) {
+		t.Errorf("CHANGELOG.md and CHANGELOG.de.md have different versions")
 	}
 }

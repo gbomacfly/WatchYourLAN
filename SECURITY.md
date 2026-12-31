@@ -1,6 +1,6 @@
 # Security Policy
 
-**English** | [Deutsch](SECURITY.de.md)
+**English** · [Deutsch](SECURITY.de.md)
 
 ## Supported Versions
 
