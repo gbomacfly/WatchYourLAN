@@ -40,6 +40,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
 
+      - name: Add a checksum file for every download
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/release-checksums.sh "$GITHUB_REF_NAME"
+
       - name: Add the release notes
         if: github.ref_type == 'tag'
         env:

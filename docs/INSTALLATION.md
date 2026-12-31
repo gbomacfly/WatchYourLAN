@@ -70,6 +70,16 @@ sudo systemctl enable --now watchyourlan
 
 Then open `http://<your-server>:8840` and [set the interface](#set-the-interface). To update, install the new `.rpm` file the same way. The running service then restarts by itself, and your data stays. `dnf` reports that it skipped the OpenPGP check, because the packages are not signed.
 
+### Verify a download
+
+Every file of a release has a second one with its SHA-256 checksum, ending in `.sha256`. Download both to the same folder and run, for example:
+
+```sh
+sha256sum -c watchyourlan_*_linux_amd64.deb.sha256
+```
+
+If the file is complete and unchanged, its name is shown with `OK`. The checksums of all files together are in `checksums.txt`. The package source and Docker check this by themselves.
+
 ## Home Assistant
 
 With Home Assistant OS, you can run WatchYourLAN as an app (formerly called add-on):

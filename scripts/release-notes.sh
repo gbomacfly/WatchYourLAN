@@ -22,5 +22,5 @@ $notes
 
 ---
 
-[Installation](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html) · [All changes](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md)
+[Installation](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html) · [Verify a download](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#verify-a-download) · [All changes](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md)
 END
