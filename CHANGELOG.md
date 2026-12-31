@@ -10,6 +10,8 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 ### Added
 - Unraid: WatchYourLAN is available in Community Applications and can be installed through **Apps**.
+### Changed
+- Releases no longer contain `checksums.txt`. Every download still has its own `.sha256` file.
 
 ## [Fork 2.26.0] - 2026-12-31
 ### Added

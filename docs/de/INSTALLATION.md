@@ -87,7 +87,7 @@ Zu jeder Datei eines Releases gibt es eine zweite mit ihrer SHA-256-Prüfsumme, 
 sha256sum -c watchyourlan_*_linux_amd64.deb.sha256
 ```
 
-Ist die Datei vollständig und unverändert, erscheint ihr Name mit `OK`. Alle Prüfsummen zusammen stehen in `checksums.txt`. Die Paketquelle und Docker prüfen das von selbst.
+Ist die Datei vollständig und unverändert, erscheint ihr Name mit `OK`. Die Paketquelle und Docker prüfen das von selbst.
 
 ## Home Assistant
 

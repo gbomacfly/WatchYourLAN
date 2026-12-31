@@ -107,7 +107,7 @@ archives:
       format: zip
 
 checksum:
-  name_template: "checksums.txt"
+  name_template: "checksums.txt" # scripts/release-checksums.sh turns it into one file per download
 
 release:
   replace_existing_artifacts: true # lets a failed run be re-run for the same tag
