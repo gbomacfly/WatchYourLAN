@@ -41,8 +41,8 @@ Füge die Paketquelle hinzu, dann installiere und starte WatchYourLAN:
 
 ```sh
 sudo mkdir -p /etc/apt/keyrings
-sudo wget -O /etc/apt/keyrings/watchyourlan.gpg https://gbomacfly.github.io/WatchYourLAN/apt/watchyourlan.gpg
-echo "deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] https://gbomacfly.github.io/WatchYourLAN/apt stable main" | sudo tee /etc/apt/sources.list.d/watchyourlan.list
+sudo wget -O /etc/apt/keyrings/gbomacfly.asc https://gbomacfly.github.io/apt/gbomacfly.asc
+sudo wget -O /etc/apt/sources.list.d/gbomacfly.sources https://gbomacfly.github.io/apt/gbomacfly.sources
 sudo apt update
 sudo apt install watchyourlan
 sudo systemctl enable --now watchyourlan
@@ -57,6 +57,12 @@ Der Dienst startet nach der Installation nicht von selbst, weil die Weboberfläc
 Der Dienst speichert seine Daten in `/etc/watchyourlan/`. Beim Entfernen des Pakets bleiben sie erhalten.
 
 Hast du WatchYourLAN schon aus einer heruntergeladenen `.deb`-Datei installiert, füge einfach die Paketquelle hinzu. Deine Daten und Einstellungen bleiben, wie sie sind.
+
+Die [Paketquelle](https://github.com/gbomacfly/apt) enthält auch [groovelint](https://github.com/gbomacfly/groovelint) und [rbtop](https://github.com/gbomacfly/rbtop). Die frühere Adresse `https://gbomacfly.github.io/WatchYourLAN/apt` funktioniert weiter und bekommt alle Updates von WatchYourLAN. Zum Umsteigen fügst du die neue wie oben hinzu und löschst die alte:
+
+```sh
+sudo rm /etc/apt/sources.list.d/watchyourlan.list /etc/apt/keyrings/watchyourlan.gpg
+```
 
 ## Andere Linux-Pakete
 
@@ -132,8 +138,8 @@ YES=1 BRIDGE=vmbr0 IP=192.168.1.50/24 GATEWAY=192.168.1.1 bash -c "$(wget -qO- h
    ```sh
    apt update && apt install -y wget
    mkdir -p /etc/apt/keyrings
-   wget -O /etc/apt/keyrings/watchyourlan.gpg https://gbomacfly.github.io/WatchYourLAN/apt/watchyourlan.gpg
-   echo "deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] https://gbomacfly.github.io/WatchYourLAN/apt stable main" > /etc/apt/sources.list.d/watchyourlan.list
+   wget -O /etc/apt/keyrings/gbomacfly.asc https://gbomacfly.github.io/apt/gbomacfly.asc
+   wget -O /etc/apt/sources.list.d/gbomacfly.sources https://gbomacfly.github.io/apt/gbomacfly.sources
    apt update
    apt install watchyourlan
    systemctl enable --now watchyourlan

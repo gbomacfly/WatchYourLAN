@@ -9,7 +9,7 @@
 
 set -Eeuo pipefail
 
-readonly APT_URL=https://gbomacfly.github.io/WatchYourLAN/apt
+readonly APT_URL=https://gbomacfly.github.io/apt
 readonly TITLE="WatchYourLAN"
 
 created=
@@ -180,8 +180,8 @@ in_ct "set -e
   apt-get upgrade -yq
   apt-get install -yq --no-install-recommends ca-certificates curl gawk
   mkdir -p /etc/apt/keyrings
-  curl -fsSL $APT_URL/watchyourlan.gpg -o /etc/apt/keyrings/watchyourlan.gpg
-  echo 'deb [signed-by=/etc/apt/keyrings/watchyourlan.gpg] $APT_URL stable main' > /etc/apt/sources.list.d/watchyourlan.list
+  curl -fsSL $APT_URL/gbomacfly.asc -o /etc/apt/keyrings/gbomacfly.asc
+  curl -fsSL $APT_URL/gbomacfly.sources -o /etc/apt/sources.list.d/gbomacfly.sources
   apt-get update -q
   apt-get install -yq watchyourlan
   systemctl enable -q --now watchyourlan" >/dev/null
