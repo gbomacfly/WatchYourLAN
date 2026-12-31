@@ -5,11 +5,13 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'CHANGELOG*.md'
       - '.github/workflows/ci.yml'
   pull_request:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'CHANGELOG*.md'
       - '.github/workflows/ci.yml'
 
 permissions:

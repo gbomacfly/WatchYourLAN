@@ -13,6 +13,7 @@ sending it here.
   regardless of what language an issue discussion happens in.
 - Every user-facing change (bugfix or feature) gets a
   [CHANGELOG.md](CHANGELOG.md) entry under a new `## [Fork x.y.z]` heading,
+  the same in German in [CHANGELOG.de.md](CHANGELOG.de.md),
   and a version bump in both `frontend/package.json` ("version") and
   `backend/internal/web/public/version` (`VERSION=x.y.z`) - the GitHub
   Actions Docker build reads the latter to tag the published image.

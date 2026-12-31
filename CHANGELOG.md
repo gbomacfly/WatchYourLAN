@@ -1,4 +1,7 @@
-# Change Log
+# Changelog
+
+**English** · [Deutsch](CHANGELOG.de.md)
+
 All notable changes to this project will be documented in this file.
 
 > [!NOTE]

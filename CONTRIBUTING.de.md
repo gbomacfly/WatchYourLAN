@@ -12,7 +12,7 @@ bitte auch, ob eine Korrektur oder Funktion besser dort aufgehoben ist.
   Englisch.** In Issues und Discussions kannst du auch Deutsch schreiben.
 - Jede für Nutzer sichtbare Änderung bekommt einen Eintrag in
   [CHANGELOG.md](CHANGELOG.md) unter einer neuen Überschrift
-  `## [Fork x.y.z]`. Erhöhe außerdem die Version in `frontend/package.json`
+  `## [Fork x.y.z]` und denselben auf Deutsch in [CHANGELOG.de.md](CHANGELOG.de.md). Erhöhe außerdem die Version in `frontend/package.json`
   ("version") und in `backend/internal/web/public/version`
   (`VERSION=x.y.z`). Aus der zweiten Datei liest der Docker-Build den Tag für
   das Image.
