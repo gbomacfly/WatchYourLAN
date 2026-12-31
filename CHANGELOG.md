@@ -7,10 +7,16 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
-## [Unreleased]
+## [Fork 2.24.0] - 2026-12-31
+### Added
+- FRITZ! repeaters and mesh devices with a derived MAC address are recognized and shown as **FRITZ! (probably)**.
+- The field for the Shoutrrr URL explains how to get notifications with ntfy, and links to all other services.
 ### Changed
+- **Random or virtual address** instead of `(Unknown: locally administered)`, for example for phones. The device page explains it.
 - Debian and Ubuntu: the package source is now `https://gbomacfly.github.io/apt`, together with groovelint and rbtop.
 - Docker: `latest` now only changes with a release, no longer with every change on `main`.
+### Fixed
+- The links to the documentation of Shoutrrr led to a page that no longer exists.
 ### Deprecated
 - The former package source, `https://gbomacfly.github.io/WatchYourLAN/apt`, will be shut down with a later version. Until then, it still gets all updates. [How to change](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html)
 

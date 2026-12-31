@@ -22,7 +22,7 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `PORT` | Port der Weboberfläche | 8840 |
 | `COLOR` | `light`, `dark` oder `system` (richtet sich nach dem Betriebssystem) | system (in der docker-compose.yml dieses Forks) |
 | `UI_LANGUAGE` | Sprache der Weboberfläche: `en`, `de` oder `auto` (richtet sich nach dem Browser, bei anderen Sprachen Englisch) | auto |
-| `SHOUTRRR_URL` | Adresse für Benachrichtigungen über [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr). Beispiele für Discord, E-Mail, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram und andere stehen in der [Shoutrrr-Dokumentation](https://nicholas-fedor.github.io/shoutrrr/). | |
+| `SHOUTRRR_URL` | Adresse für Benachrichtigungen über [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr). Beispiele für Discord, E-Mail, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram und andere stehen in der [Shoutrrr-Dokumentation](https://shoutrrr.nickfedor.com/latest/services/overview/). | |
 | `GUI_URL` | Adresse der Weboberfläche für den Link in Benachrichtigungen, zum Beispiel `https://wyl.example.com`. Ist sie leer, wird die IP-Adresse des Geräts verwendet. | |
 
 ## Scan-Einstellungen

@@ -2,6 +2,7 @@ import { createMemo, createResource, For, onMount, Show } from "solid-js";
 import { apiGetIfaces, basePath } from "../functions/api";
 import { getHosts } from "../functions/atstart";
 import { appConfig, bkpHosts, hostsLoaded } from "../functions/exports";
+import { hardware } from "../functions/hosts";
 import { t } from "../functions/i18n";
 import { AddressState, Network, networksOf, summary, toAddress } from "../functions/networks";
 import { cardBodyClass, cardClass, cardHeaderClass, secondaryBtnClass } from "../components/Config/formStyles";
@@ -71,7 +72,7 @@ function NetworkCard(props: { network: Network }) {
                 const used = () => props.network.used.get(n);
                 const state = () => used()?.state ?? "free";
                 const cell = () => "h-7 rounded border flex items-center justify-center " + cellClass[state()];
-                const name = () => used()?.host?.Name || used()?.host?.Hw || t("noName");
+                const name = () => used()?.host?.Name || hardware(used()?.host) || t("noName");
                 const title = () => toAddress(n) + ": " +
                   (used()?.host ? name() + ", " + t(state() === "online" ? "online" : "offline") : t(state() === "self" ? "ipSelf" : "ipFree"));
                 return (

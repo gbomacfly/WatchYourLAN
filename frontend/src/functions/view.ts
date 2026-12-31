@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { reconcile } from "solid-js/store";
 import { bkpHosts, Host, setAllHosts } from "./exports";
-import { otherAddresses } from "./hosts";
+import { hardware, otherAddresses } from "./hosts";
 
 // Which hosts the lists show, and in which order. bkpHosts always holds all hosts, allHosts
 // only what is left after applying the filters, the search and the sorting below. This is
@@ -64,7 +64,7 @@ function matchesFilters(host: Host) {
 function matchesSearch(host: Host) {
   const text = searchText().trim().toLowerCase();
   return text === "" ||
-    [host.Name, host.Iface, host.IP, ...otherAddresses(host), host.Mac, host.Hw, host.Date].some(value => value.toLowerCase().includes(text));
+    [host.Name, host.Iface, host.IP, ...otherAddresses(host), host.Mac, host.Hw, hardware(host), host.Date].some(value => value.toLowerCase().includes(text));
 }
 
 function compare(a: Host, b: Host, field: SortField): number {

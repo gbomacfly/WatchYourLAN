@@ -17,6 +17,14 @@ To pin your own file instead (e.g. fully offline setups), see the commented-out 
 
 Once a fresher database is in place, updated vendor names show up on the **next scan** for both new and already-known hosts - you no longer need to delete a host to see its Hardware field refresh (that used to be required upstream, see below).
 
+## What does "Random or virtual address" mean?
+
+The device made up its MAC address itself, so the address doesn't tell the vendor. Phones do this to protect your privacy, virtual machines, containers and some repeaters do it as well. Give such devices a name, or set your own vendor name as described below.
+
+FRITZ! repeaters derive such addresses from their real one. WatchYourLAN recognizes this and shows **FRITZ! (probably)**. In rare cases, about one in a thousand, a random address of another device looks the same.
+
+The API, the database and notifications contain the original text, `(Unknown: locally administered)`.
+
 ## Allow custom MAC vendor overrides
 Issues [#169](https://github.com/aceberg/WatchYourLAN/issues/169), [#185](https://github.com/aceberg/WatchYourLAN/issues/185)
 

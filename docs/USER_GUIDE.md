@@ -77,11 +77,15 @@ Networks with more than 1022 addresses only show the free ranges. Networks that 
 
 ## Notifications
 
-WatchYourLAN can tell you about new devices through [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/), which supports Telegram, Discord, email, Gotify, ntfy and many more.
+WatchYourLAN can tell you about new devices through [Shoutrrr](https://shoutrrr.nickfedor.com/latest/services/overview/), which supports Telegram, Discord, email, Gotify, ntfy and many more.
 
 1. Open **Configuration** and enter your service's address in **Shoutrrr URL**.
 2. Click **Save**.
 3. Click **Test notification** to check it.
+
+The easiest way is [ntfy](https://ntfy.sh), without an account: Install the app on your phone and subscribe to a topic with a name that is hard to guess, because anyone who knows it can read along. If your topic is `my-topic`, the Shoutrrr URL is `ntfy://ntfy.sh/my-topic`.
+
+For all other services, the [Shoutrrr documentation](https://shoutrrr.nickfedor.com/latest/services/overview/) shows what the URL looks like. You can also put it together in the [playground](https://shoutrrr.nickfedor.com/latest/playground/).
 
 The message contains a link to the page of the new device. It uses the IP address of the device WatchYourLAN runs on. If you open the web GUI at a different address, for example behind a reverse proxy, enter it in **Address of this page**. In Home Assistant, there is only a link if you enter an address, and it always leads to that address.
 

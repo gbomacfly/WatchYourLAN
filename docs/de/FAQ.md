@@ -18,6 +18,14 @@ Wenn du eine eigene Datei verwenden willst, zum Beispiel ganz ohne Internet, sie
 
 Neue Herstellernamen erscheinen beim **nächsten Scan**, auch bei bereits bekannten Geräten. Du musst ein Gerät dafür nicht löschen.
 
+## Was bedeutet „Zufällige oder virtuelle Adresse“?
+
+Das Gerät hat sich seine MAC-Adresse selbst gegeben, sie verrät also keinen Hersteller. Handys machen das zum Schutz deiner Privatsphäre, virtuelle Maschinen, Container und manche Repeater ebenso. Gib solchen Geräten einen Namen, oder lege wie unten beschrieben einen eigenen Herstellernamen fest.
+
+FRITZ!-Repeater leiten solche Adressen von ihrer echten ab. WatchYourLAN erkennt das und zeigt **FRITZ! (vermutlich)**. In seltenen Fällen, etwa einem von tausend, sieht die zufällige Adresse eines anderen Geräts genauso aus.
+
+In der API, der Datenbank und in Benachrichtigungen steht der ursprüngliche Text `(Unknown: locally administered)`.
+
 ## Eigene Herstellernamen festlegen
 
 Upstream-Issues [#169](https://github.com/aceberg/WatchYourLAN/issues/169), [#185](https://github.com/aceberg/WatchYourLAN/issues/185)

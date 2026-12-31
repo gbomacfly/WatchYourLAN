@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.24.0" date="2026-12-31">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Recognizes FRITZ! repeaters with a derived address, and explains how to get notifications on your phone.</p>
+        <p xml:lang="de">Erkennt FRITZ!-Repeater mit abgeleiteter Adresse und erklärt, wie du Benachrichtigungen aufs Handy bekommst.</p>
+      </description>
+    </release>
     <release version="2.23.0" date="2026-12-30">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

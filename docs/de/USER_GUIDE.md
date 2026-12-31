@@ -78,11 +78,15 @@ Bei Netzen mit mehr als 1022 Adressen siehst du nur die freien Bereiche. Netze, 
 
 ## Benachrichtigungen
 
-WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://nicholas-fedor.github.io/shoutrrr/) melden. Damit gehen Telegram, Discord, E-Mail, Gotify, ntfy und viele andere Dienste.
+WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://shoutrrr.nickfedor.com/latest/services/overview/) melden. Damit gehen Telegram, Discord, E-Mail, Gotify, ntfy und viele andere Dienste.
 
 1. Öffne **Konfiguration** und trage die Adresse deines Dienstes bei **Shoutrrr-URL** ein.
 2. Klicke auf **Speichern**.
 3. Prüfe mit **Testbenachrichtigung**, ob es klappt.
+
+Am einfachsten geht es mit [ntfy](https://ntfy.sh), ohne Konto: Installiere die App auf dem Handy und abonniere ein Thema mit einem schwer zu erratenden Namen, denn wer ihn kennt, kann mitlesen. Heißt dein Thema `mein-thema`, ist die Shoutrrr-URL `ntfy://ntfy.sh/mein-thema`.
+
+Für alle anderen Dienste zeigt die [Shoutrrr-Dokumentation](https://shoutrrr.nickfedor.com/latest/services/overview/) (Englisch), wie die URL aussieht. Du kannst sie dir auch im [Playground](https://shoutrrr.nickfedor.com/latest/playground/) zusammenstellen.
 
 Die Nachricht enthält einen Link zur Seite des neuen Geräts. Darin steht die IP-Adresse des Rechners, auf dem WatchYourLAN läuft. Öffnest du die Weboberfläche unter einer anderen Adresse, zum Beispiel hinter einem Reverse Proxy, trage sie bei **Adresse dieser Seite** ein. In Home Assistant gibt es nur einen Link, wenn du eine Adresse einträgst, und er führt immer genau dorthin.
 

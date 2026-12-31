@@ -50,5 +50,7 @@ export function rich(key: TextKey, parts: Record<string, () => JSX.Element>): JS
   return texts[lang()][key].split(/\{(\w+)\}/).map((part, i) => i % 2 === 1 ? parts[part]() : part);
 }
 
+export const shoutrrrDocs = "https://shoutrrr.nickfedor.com/latest/services/overview/";
+
 export const docsUrl = (page: string) =>
   "https://gbomacfly.github.io/WatchYourLAN/" + (lang() === "de" ? "de/" : "") + page;

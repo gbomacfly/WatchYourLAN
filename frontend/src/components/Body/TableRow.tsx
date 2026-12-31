@@ -3,7 +3,7 @@ import { t } from "../../functions/i18n";
 import { createSignal, Show } from "solid-js";
 import { editNames, selectedIDs, setSelectedIDs } from "../../functions/exports";
 import { columnClass } from "./columns";
-import { otherAddresses, updateHost } from "../../functions/hosts";
+import { hardware, otherAddresses, updateHost } from "../../functions/hosts";
 import { stripeClass, stripeColor } from "../../functions/ifaceColors";
 import IfaceName from "../IfaceName";
 
@@ -93,7 +93,7 @@ function TableRow(_props: any) {
         </Show>
       </td>
       <td class={columnClass.mac + " px-3.5 py-2 font-mono text-slate-500 dark:text-slate-400"}>{_props.host.Mac}</td>
-      <td class={columnClass.hardware + " px-3.5 py-2 text-slate-500 dark:text-slate-400 max-w-[13rem] truncate"} title={_props.host.Hw}>{_props.host.Hw}</td>
+      <td class={columnClass.hardware + " px-3.5 py-2 text-slate-500 dark:text-slate-400 max-w-[13rem] truncate"} title={hardware(_props.host)}>{hardware(_props.host)}</td>
       <td class={columnClass.date + " px-3.5 py-2 text-slate-500 dark:text-slate-400"}>{_props.host.Date}</td>
       <td class="px-2 sm:px-3.5 py-2">
         <button

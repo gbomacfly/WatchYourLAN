@@ -1,4 +1,4 @@
-import { t } from "../../functions/i18n";
+import { rich, shoutrrrDocs, t } from "../../functions/i18n";
 import { TextKey } from "../../functions/texts";
 import { For, Show } from "solid-js";
 import { apiPath, apiTestNotify } from "../../functions/api"
@@ -50,7 +50,11 @@ function Basic() {
           </div>
           <div>
             <label class={labelClass} for="shout">{t("shoutrrrUrl")}</label>
-            <textarea id="shout" name="shout" class={inputClass + " w-full"} rows="3" wrap="soft">{appConfig().ShoutURL}</textarea>
+            <textarea id="shout" name="shout" class={inputClass + " w-full"} rows="3" wrap="soft" spellcheck={false} aria-describedby="shout-help" placeholder="ntfy://ntfy.sh/my-topic">{appConfig().ShoutURL}</textarea>
+            <p id="shout-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{rich("shoutrrrHint", {
+              example: () => <code>ntfy://ntfy.sh/my-topic</code>,
+              link: () => <a href={shoutrrrDocs} target="_blank" class="text-brand-600 dark:text-brand-400 underline hover:no-underline">{t("shoutrrrHintLink")}</a>,
+            })}</p>
           </div>
           <div>
             <label class={labelClass} for="guiurl">{t("guiUrl")}</label>

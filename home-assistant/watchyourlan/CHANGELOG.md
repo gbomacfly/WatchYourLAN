@@ -2,6 +2,11 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.24.0
+
+- FRITZ! repeaters with a derived MAC address are recognized, and random addresses, for example of phones, are named as such.
+- The configuration explains how to get notifications with ntfy. The links to Shoutrrr work again.
+
 ## 2.23.0
 
 - Devices with several IP addresses show all of them, and **Free IPs** no longer lists them as free.

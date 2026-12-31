@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/gbomacfly/WatchYourLAN/internal/macvendor"
 	"github.com/gbomacfly/WatchYourLAN/internal/models"
 )
 
@@ -60,7 +61,7 @@ func parseOutput(text, iface string) []models.Host {
 
 		host := models.Host{Iface: iface, IP: fields[0], Mac: fields[1], Date: date, Now: 1}
 		if len(fields) > 2 {
-			host.Hw = fields[2]
+			host.Hw = macvendor.Detect(host.Mac, fields[2])
 		}
 		foundHosts = append(foundHosts, host)
 	}

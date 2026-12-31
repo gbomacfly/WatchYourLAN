@@ -3,7 +3,7 @@ import { t } from "../../functions/i18n";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { apiDelHost, apiSetTags, apiWOL, basePath } from "../../functions/api";
 import { cardBodyClass, cardClass, cardHeaderClass, inputClass } from "../Config/formStyles";
-import { otherAddresses, updateHost } from "../../functions/hosts";
+import { hardware, isLocalAddress, otherAddresses, updateHost } from "../../functions/hosts";
 import { tags as allTags } from "../../functions/exports";
 
 import { saveLater } from "../../functions/saveLater";
@@ -314,7 +314,10 @@ function HostCard(_props: any) {
         <Row label={t("mac")}>
           <span class="font-mono">{_props.host.Mac}</span>
         </Row>
-        <Row label={t("hardware")}>{_props.host.Hw}</Row>
+        <Row label={t("hardware")}>{hardware(_props.host)}</Row>
+        <Show when={isLocalAddress(_props.host)}>
+          <p class="py-2 text-xs text-slate-500 dark:text-slate-400">{t("hwLocalHint")}</p>
+        </Show>
         <Row label={t("date")}>{_props.host.Date}</Row>
         <Row label={t("tags")}>
           <TagsEditor host={_props.host}></TagsEditor>

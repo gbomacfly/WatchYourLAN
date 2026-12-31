@@ -13,12 +13,13 @@ func TestParseOutput(t *testing.T) {
 		"192.168.1.5\t02:42:ac:11:00:02\t(Unknown: locally administered)\r\n" +
 		"192.168.1.6\t02:42:ac:11:00:03\n" +
 		"192.168.1.7\n" +
+		"192.168.1.8\t7a:42:7f:00:00:01\t(Unknown: locally administered)\n" +
 		"\n" +
 		"3 packets received by filter, 0 packets dropped by kernel\n"
 
 	hosts := parseOutput(text, "eth0")
-	if len(hosts) != 3 {
-		t.Fatalf("got %d hosts, want 3: %v", len(hosts), hosts)
+	if len(hosts) != 4 {
+		t.Fatalf("got %d hosts, want 4: %v", len(hosts), hosts)
 	}
 	if h := hosts[0]; h.IP != "192.168.1.1" || h.Mac != "3c:37:12:4a:10:01" || h.Hw != "AVM GmbH" || h.Iface != "eth0" || h.Now != 1 {
 		t.Errorf("unexpected host %+v", h)
@@ -27,6 +28,9 @@ func TestParseOutput(t *testing.T) {
 		t.Errorf("unexpected vendor %q", hw)
 	}
 	if hw := hosts[2].Hw; hw != "" {
+		t.Errorf("unexpected vendor %q", hw)
+	}
+	if hw := hosts[3].Hw; hw != "FRITZ! (probably)" {
 		t.Errorf("unexpected vendor %q", hw)
 	}
 }

@@ -21,7 +21,7 @@ Environment variables win: if one is set, it replaces changes made in the GUI af
 | `PORT` | Port for web GUI | 8840 |
 | `COLOR` | `light`, `dark` or `system` (follows the browser's OS-level preference) | system (in this fork's docker-compose.yml) |
 | `UI_LANGUAGE` | Language of the web GUI: `en`, `de` or `auto` (follows the browser, English if it uses another language) | auto |
-| `SHOUTRRR_URL` | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://nicholas-fedor.github.io/shoutrrr/) | |
+| `SHOUTRRR_URL` | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://shoutrrr.nickfedor.com/latest/services/overview/) | |
 | `GUI_URL` | Address of the web GUI for the link in notifications (Example: `https://wyl.example.com`). If empty, the IP address of the device is used. | |
 
 ## Scan settings
