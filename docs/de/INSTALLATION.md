@@ -87,7 +87,7 @@ Zu jeder Datei eines Releases gibt es eine zweite mit ihrer SHA-256-Prüfsumme, 
 sha256sum -c watchyourlan_*_linux_amd64.deb.sha256
 ```
 
-Ist die Datei vollständig und unverändert, erscheint ihr Name mit `OK`. Alle Prüfsummen zusammen stehen in `checksums.txt`. Die Paketquelle und Docker prüfen das von selbst.
+Ist die Datei vollständig und unverändert, erscheint ihr Name mit `OK`. Die Paketquelle und Docker prüfen das von selbst.
 
 ## Home Assistant
 
@@ -175,17 +175,18 @@ Auf TrueNAS-Versionen mit Docker-Apps (ab 24.10) kannst du WatchYourLAN als eige
 
 ## Unraid
 
-Für Unraid gibt es eine [Vorlage](https://github.com/gbomacfly/unraid-templates):
+WatchYourLAN gibt es bei [Community Applications](https://ca.unraid.net/apps/watchyourlan-gbomacfly-1wrcytp0dyb36x):
 
-1. Öffne das Terminal von Unraid und lade die Vorlage herunter:
-
-   ```sh
-   wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.xml https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/watchyourlan-gbomacfly.xml
-   ```
-
-2. Öffne **Docker > Add Container** und wähle bei **Template** den Eintrag **WatchYourLAN-gbomacfly**.
+1. Öffne **Apps** und suche nach `WatchYourLAN-gbomacfly`. Der Eintrag **WatchYourLAN** ohne den Zusatz ist das ursprüngliche Projekt.
+2. Klicke auf **Install**.
 3. Prüfe **Interfaces**. Meist ist es `br0`, ohne Bridging `bond0` oder `eth0`. Mehrere trennst du mit Leerzeichen.
 4. Klicke auf **Apply** und öffne `http://<unraid-ip>:8840`.
+
+Fehlt bei dir der Reiter **Apps**, lade die [Vorlage](https://github.com/gbomacfly/unraid-templates) im Terminal von Unraid herunter. Öffne danach **Docker > Add Container**, wähle bei **Template** den Eintrag **WatchYourLAN-gbomacfly** und mache mit Schritt 3 weiter:
+
+```sh
+wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.xml https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/watchyourlan-gbomacfly.xml
+```
 
 Der Netzwerktyp muss auf **Host** bleiben. Läuft schon das ursprüngliche WatchYourLAN, stoppe es vorher, denn beide benutzen Port 8840. Fragen kannst du im [Unraid-Forum](https://forums.unraid.net/topic/201771-docker-watchyourlan-fork-netzwerkscanner-mit-weboberfl%C3%A4che-tester-gesucht/) stellen.
 
