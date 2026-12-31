@@ -14,7 +14,7 @@
 > [!NOTE]
 > **Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN)**, weil sich im ursprünglichen Projekt zuletzt wenig getan hat. Das ursprüngliche Design und der größte Teil des Codes stammen von [aceberg](https://github.com/aceberg). Dieser Fork baut darauf auf und will es nicht ersetzen.
 >
-> Neu sind hier unter anderem eine überarbeitete Oberfläche auf Deutsch und Englisch mit hellem und dunklem Design, die auch am Handy funktioniert, mehrere Tags pro Gerät, Portscans mit gespeicherten Ergebnissen, eigene Herstellernamen, eine automatisch aktualisierte Herstellerdatenbank und eigene Docker-Images auf `ghcr.io` und Docker Hub. Alles Weitere steht im [Changelog](CHANGELOG.md) (englisch).
+> Neu sind hier unter anderem eine überarbeitete Oberfläche auf Deutsch und Englisch mit hellem und dunklem Design, die auch am Handy funktioniert, mehrere Tags pro Gerät, Portscans mit gespeicherten Ergebnissen, eigene Herstellernamen, eine automatisch aktualisierte Herstellerdatenbank und eigene Docker-Images auf `ghcr.io` und Docker Hub. Alles Weitere steht im [Changelog](CHANGELOG.de.md).
 >
 > Bitte unterstütze auch den ursprünglichen Autor: [aceberg#donate](https://github.com/aceberg#donate).
 

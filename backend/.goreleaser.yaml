@@ -122,7 +122,7 @@ brews:
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     directory: Formula
-    homepage: "https://github.com/gbomacfly/WatchYourLAN"
+    homepage: "https://gbomacfly.github.io/WatchYourLAN/"
     description: "Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN"
     license: "MIT"
     dependencies:
