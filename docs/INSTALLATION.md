@@ -116,10 +116,12 @@ At the end, WatchYourLAN is running, the interface is set, and the script shows 
 
 | Task | Command on the host |
 | ---- | ------------------- |
-| Update | `pct exec <ID> -- bash -c "apt update && apt upgrade -y"` |
+| Update | `pct exec <ID> -- update` |
 | Open a console | `pct enter <ID>` |
 | Show the log | `pct exec <ID> -- journalctl -u watchyourlan -n 30` |
 | Delete it with all data | `pct stop <ID>; pct destroy <ID>` |
+
+Older containers do not have the command `update` yet. For them, use `pct exec <ID> -- bash -c "apt update && apt upgrade -y"`.
 
 The root account of the container has no password, so use `pct enter` instead of the console in the web interface.
 
@@ -169,6 +171,50 @@ On TrueNAS versions with Docker apps (24.10 or newer), you can install WatchYour
    ```
 
 4. Click **Save**. When the app is running, open `http://<truenas-ip>:8840` and [choose the interface](#set-the-interface).
+
+## Unraid
+
+There is a [template](https://github.com/gbomacfly/unraid-templates) for Unraid:
+
+1. Open the terminal of Unraid and download the template:
+
+   ```sh
+   wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.xml https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/watchyourlan-gbomacfly.xml
+   ```
+
+2. Open **Docker > Add Container** and choose **WatchYourLAN-gbomacfly** under **Template**.
+3. Check **Interfaces**. It is usually `br0`, or `bond0` or `eth0` if bridging is off. Several are separated by spaces.
+4. Click **Apply** and open `http://<unraid-ip>:8840`.
+
+The network type must stay on **Host**. If the original WatchYourLAN is running, stop it first, because both use port 8840. Questions are welcome in the [Unraid forum](https://forums.unraid.net/topic/201771-docker-watchyourlan-fork-netzwerkscanner-mit-weboberfl%C3%A4che-tester-gesucht/).
+
+## Synology, CasaOS, ZimaOS, OpenMediaVault and Portainer
+
+These systems take a Docker Compose file. This one works without an `.env` file. Adjust the time zone and replace `/path/to/watchyourlan` with a folder for the data:
+
+```yaml
+services:
+  watchyourlan:
+    image: ghcr.io/gbomacfly/watchyourlan:latest
+    container_name: watchyourlan
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: "Europe/Berlin"
+    volumes:
+      - /path/to/watchyourlan:/data/WatchYourLAN
+```
+
+| System | Where to paste it | Example for the folder |
+| ------ | ----------------- | ---------------------- |
+| Synology (Container Manager, DSM 7.2 or newer) | **Project > Create**, with **Create docker-compose.yml** as the source | `/volume1/docker/watchyourlan` |
+| CasaOS, ZimaOS | **App Store > Custom Install > Import** | `/DATA/AppData/watchyourlan` |
+| OpenMediaVault (compose plugin) | **Services > Compose > Files > Add**, then select the file and click **Up** | a folder on your data drive |
+| Portainer | **Stacks > Add stack > Web editor**, then **Deploy the stack** | `/opt/watchyourlan` |
+
+On Synology, create the folder in File Station first. Names of buttons can differ slightly between versions. These systems have not been tested one by one, so [reports](https://github.com/gbomacfly/WatchYourLAN/discussions) are welcome.
+
+Then open `http://<your-server>:8840` and [choose the interface](#set-the-interface). The network mode must stay `host`.
 
 ## Homebrew on Linux
 
@@ -230,7 +276,7 @@ docker compose pull
 docker compose up -d
 ```
 
-On Debian and Ubuntu with the package source, WatchYourLAN is updated together with the system, for example with `sudo apt update && sudo apt upgrade`. On TrueNAS, update the image of the app. Otherwise install the package from the new release, or run `brew upgrade watchyourlan`.
+On Debian and Ubuntu with the package source, WatchYourLAN is updated together with the system, for example with `sudo apt update && sudo apt upgrade`. On TrueNAS, update the image of the app. On Unraid, click **Check for Updates** on the Docker page. Otherwise install the package from the new release, or run `brew upgrade watchyourlan`.
 
 ## Adding a login
 

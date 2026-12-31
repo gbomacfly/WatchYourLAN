@@ -77,6 +77,10 @@ Creates a container with WatchYourLAN. Run it in the shell of the host, see the 
 bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
 ```
 
+## Unraid, TrueNAS, Synology and others
+
+There are instructions for [Unraid](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#unraid), [TrueNAS](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#truenas) and [Synology, CasaOS, ZimaOS, OpenMediaVault and Portainer](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#synology-casaos-zimaos-openmediavault-and-portainer).
+
 ## Install on Linux
 
 <details>

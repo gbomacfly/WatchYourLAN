@@ -19,7 +19,7 @@ docker run -d --name watchyourlan --restart unless-stopped \
   gbomacfly/watchyourlan
 ```
 
-Then open `http://<host>:8840`. Set `IFACES` to the network interface to scan ([how to find it](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#set-the-interface)), several are separated by spaces. `--network host` is required, because `arp-scan` needs the interface itself. There is also a [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml).
+Then open `http://<host>:8840`. Set `IFACES` to the network interface to scan ([how to find it](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#set-the-interface)), several are separated by spaces. `--network host` is required, because `arp-scan` needs the interface itself. There is also a [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml), and there are instructions for [Unraid, TrueNAS, Synology and others](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#unraid).
 
 **There is no login.** Everybody who can reach the port can use WatchYourLAN. Limit access with a firewall or put a login in front of it.
 
@@ -44,7 +44,7 @@ License: MIT.
 
 Dies ist ein gepflegter Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Das ursprüngliche Design und der größte Teil des Codes stammen von [aceberg](https://github.com/aceberg).
 
-Der Startbefehl steht oben, danach `http://<host>:8840` öffnen. Trag bei `IFACES` die Netzwerkschnittstelle ein, die gescannt werden soll, mehrere mit Leerzeichen getrennt. `--network host` ist nötig, weil `arp-scan` direkt auf die Schnittstelle zugreift. Es gibt auch eine [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml).
+Der Startbefehl steht oben, danach `http://<host>:8840` öffnen. Trag bei `IFACES` die Netzwerkschnittstelle ein, die gescannt werden soll, mehrere mit Leerzeichen getrennt. `--network host` ist nötig, weil `arp-scan` direkt auf die Schnittstelle zugreift. Es gibt auch eine [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml) und Anleitungen für [Unraid, TrueNAS, Synology und andere](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#unraid).
 
 **Es gibt keine Anmeldung.** Wer den Port erreicht, kann WatchYourLAN benutzen. Beschränke den Zugriff mit einer Firewall oder schalte eine Anmeldung davor.
 

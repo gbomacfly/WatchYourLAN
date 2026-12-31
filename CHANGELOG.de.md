@@ -7,6 +7,11 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 > [!NOTE]
 > Dies ist [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Die Einträge bis einschließlich `v2.1.4` sind die Geschichte des ursprünglichen Projekts. Alles unter **Fork** gilt nur für dieses Repo.
 
+## [Unreleased]
+### Neu
+- Doku: Installation auf Unraid, Synology, CasaOS, ZimaOS, OpenMediaVault und Portainer.
+- Proxmox VE: Mit dem Skript erstellte Container haben den Befehl `update` und das Tag `network`.
+
 ## [Fork 2.24.0] - 2026-12-31
 ### Neu
 - FRITZ!-Repeater und Mesh-Geräte mit einer abgeleiteten MAC-Adresse werden erkannt und als **FRITZ! (vermutlich)** angezeigt.

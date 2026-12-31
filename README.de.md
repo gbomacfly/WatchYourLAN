@@ -63,6 +63,10 @@ Erstellt einen Container mit WatchYourLAN. Führe es in der Shell des Hosts aus,
 bash -c "$(wget -qO- https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/scripts/proxmox-lxc.sh)"
 ```
 
+## Unraid, TrueNAS, Synology und andere
+
+Es gibt Anleitungen für [Unraid](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#unraid), [TrueNAS](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#truenas) und [Synology, CasaOS, ZimaOS, OpenMediaVault und Portainer](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#synology-casaos-zimaos-openmediavault-und-portainer).
+
 ## Linux-Pakete
 
 Zu jedem [Release](https://github.com/gbomacfly/WatchYourLAN/releases/latest) gibt es `.deb`, `.rpm`, `.apk` und `.tar.gz` für `386`, `amd64`, `arm` (`v5`/`v6`/`v7`) und `arm64`. Sie werden automatisch gebaut. Klappt eines auf deinem System nicht, öffne bitte ein [Issue](https://github.com/gbomacfly/WatchYourLAN/issues).

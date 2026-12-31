@@ -117,10 +117,12 @@ Am Ende läuft WatchYourLAN, die Schnittstelle ist eingestellt, und das Skript z
 
 | Aufgabe | Befehl auf dem Host |
 | ------- | ------------------- |
-| Aktualisieren | `pct exec <ID> -- bash -c "apt update && apt upgrade -y"` |
+| Aktualisieren | `pct exec <ID> -- update` |
 | Konsole öffnen | `pct enter <ID>` |
 | Log anzeigen | `pct exec <ID> -- journalctl -u watchyourlan -n 30` |
 | Mit allen Daten löschen | `pct stop <ID>; pct destroy <ID>` |
+
+Ältere Container kennen den Befehl `update` noch nicht. Nimm dort `pct exec <ID> -- bash -c "apt update && apt upgrade -y"`.
 
 Der root-Zugang des Containers hat kein Passwort. Nimm deshalb `pct enter` statt der Konsole in der Weboberfläche.
 
@@ -170,6 +172,50 @@ Auf TrueNAS-Versionen mit Docker-Apps (ab 24.10) kannst du WatchYourLAN als eige
    ```
 
 4. Klicke auf **Save**. Sobald die App läuft, öffne `http://<truenas-ip>:8840` und [wähle die Schnittstelle](#schnittstelle-einstellen).
+
+## Unraid
+
+Für Unraid gibt es eine [Vorlage](https://github.com/gbomacfly/unraid-templates):
+
+1. Öffne das Terminal von Unraid und lade die Vorlage herunter:
+
+   ```sh
+   wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.xml https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/watchyourlan-gbomacfly.xml
+   ```
+
+2. Öffne **Docker > Add Container** und wähle bei **Template** den Eintrag **WatchYourLAN-gbomacfly**.
+3. Prüfe **Interfaces**. Meist ist es `br0`, ohne Bridging `bond0` oder `eth0`. Mehrere trennst du mit Leerzeichen.
+4. Klicke auf **Apply** und öffne `http://<unraid-ip>:8840`.
+
+Der Netzwerktyp muss auf **Host** bleiben. Läuft schon das ursprüngliche WatchYourLAN, stoppe es vorher, denn beide benutzen Port 8840. Fragen kannst du im [Unraid-Forum](https://forums.unraid.net/topic/201771-docker-watchyourlan-fork-netzwerkscanner-mit-weboberfl%C3%A4che-tester-gesucht/) stellen.
+
+## Synology, CasaOS, ZimaOS, OpenMediaVault und Portainer
+
+Diese Systeme nehmen eine Docker-Compose-Datei an. Diese hier kommt ohne `.env`-Datei aus. Passe die Zeitzone an und ersetze `/path/to/watchyourlan` durch einen Ordner für die Daten:
+
+```yaml
+services:
+  watchyourlan:
+    image: ghcr.io/gbomacfly/watchyourlan:latest
+    container_name: watchyourlan
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: "Europe/Berlin"
+    volumes:
+      - /path/to/watchyourlan:/data/WatchYourLAN
+```
+
+| System | Wo du sie einfügst | Beispiel für den Ordner |
+| ------ | ------------------ | ----------------------- |
+| Synology (Container Manager, ab DSM 7.2) | **Projekt > Erstellen**, als Quelle **docker-compose.yml erstellen** | `/volume1/docker/watchyourlan` |
+| CasaOS, ZimaOS | **App Store > Custom Install > Import** | `/DATA/AppData/watchyourlan` |
+| OpenMediaVault (Compose-Plugin) | **Dienste > Compose > Dateien > Hinzufügen**, dann die Datei auswählen und **Up** klicken | ein Ordner auf deiner Datenplatte |
+| Portainer | **Stacks > Add stack > Web editor**, dann **Deploy the stack** | `/opt/watchyourlan` |
+
+Auf Synology legst du den Ordner vorher in der File Station an. Die Namen der Schaltflächen können je nach Version etwas abweichen. Diese Systeme sind nicht einzeln getestet, [Rückmeldungen](https://github.com/gbomacfly/WatchYourLAN/discussions) sind willkommen.
+
+Öffne danach `http://<dein-server>:8840` und [wähle die Schnittstelle](#schnittstelle-einstellen). Der Netzwerkmodus muss `host` bleiben.
 
 ## Homebrew unter Linux
 
@@ -231,7 +277,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Unter Debian und Ubuntu mit der Paketquelle wird WatchYourLAN zusammen mit dem System aktualisiert, zum Beispiel mit `sudo apt update && sudo apt upgrade`. Auf TrueNAS aktualisierst du das Image der App. Sonst installierst du das Paket aus dem neuen Release oder führst `brew upgrade watchyourlan` aus.
+Unter Debian und Ubuntu mit der Paketquelle wird WatchYourLAN zusammen mit dem System aktualisiert, zum Beispiel mit `sudo apt update && sudo apt upgrade`. Auf TrueNAS aktualisierst du das Image der App. Auf Unraid klickst du auf der Docker-Seite auf **Check for Updates**. Sonst installierst du das Paket aus dem neuen Release oder führst `brew upgrade watchyourlan` aus.
 
 ## Login davorschalten
 

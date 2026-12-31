@@ -152,6 +152,7 @@ pct create "$CTID" "$TEMPLATE_STORAGE:vztmpl/$template" \
   --rootfs "$STORAGE:$DISK" \
   --net0 "$net" \
   --onboot 1 \
+  --tags network \
   --description "WatchYourLAN, network scanner. https://github.com/gbomacfly/WatchYourLAN" >/dev/null
 created=1
 pct start "$CTID"
@@ -186,6 +187,19 @@ in_ct "set -e
   apt-get install -yq watchyourlan
   systemctl enable -q --now watchyourlan" >/dev/null
 
+# "update" as a single command, as known from the Proxmox VE Helper-Scripts. It is in /usr/bin,
+# because pct exec does not search /usr/local/bin.
+in_ct "cat >/usr/bin/update <<'EOF'
+#!/bin/sh
+# Updates WatchYourLAN and the Debian system of this container
+set -e
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get upgrade -y
+dpkg-query -W -f 'WatchYourLAN \${Version}\n' watchyourlan
+EOF
+chmod 755 /usr/bin/update"
+
 info "Starting the first scan"
 # The service first downloads the vendor database, so it may take a moment to answer
 in_ct "for i in \$(seq 45); do
@@ -214,7 +228,7 @@ cat <<EOF
 
   Web GUI:  http://$address:8840
   Console:  pct enter $CTID
-  Update:   pct exec $CTID -- bash -c "apt update && apt upgrade -y"
+  Update:   pct exec $CTID -- update
 
 The web GUI has no login, so do not make port 8840 reachable from the internet.
 EOF
