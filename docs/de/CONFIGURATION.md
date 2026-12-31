@@ -21,7 +21,7 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `HOST` | Adresse, auf der WatchYourLAN lauscht | 0.0.0.0 |
 | `PORT` | Port der Weboberfläche | 8840 |
 | `COLOR` | `light`, `dark` oder `system` (richtet sich nach dem Betriebssystem) | system (in der docker-compose.yml dieses Forks) |
-| `UI_LANGUAGE` | Sprache der Weboberfläche: `en`, `de` oder `auto` (richtet sich nach dem Browser, bei anderen Sprachen Englisch) | auto |
+| `UI_LANGUAGE` | Sprache der Weboberfläche: `en`, `de` oder `auto` (richtet sich nach dem Browser, bei anderen Sprachen Englisch). Benachrichtigungen haben dieselbe Sprache, bei `auto` Englisch | auto |
 | `SHOUTRRR_URL` | Adresse für Benachrichtigungen über [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr). Beispiele für Discord, E-Mail, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram und andere stehen in der [Shoutrrr-Dokumentation](https://shoutrrr.nickfedor.com/latest/services/overview/). | |
 | `GUI_URL` | Adresse der Weboberfläche für den Link in Benachrichtigungen, zum Beispiel `https://wyl.example.com`. Ist sie leer, wird die IP-Adresse des Geräts verwendet. | |
 
@@ -94,7 +94,7 @@ mac_vendors: BC:24:11=Proxmox VM;02:42=Docker
 pg_connect: ""
 port: "8840"
 prometheus_enable: false
-shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
+shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?DisableTLS=yes"
 timeout: 60
 trim_hist: 48
 trim_offline: 0

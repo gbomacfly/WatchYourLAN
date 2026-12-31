@@ -6,8 +6,8 @@ import "strings"
 // GUI translates it.
 const Fritz = "FRITZ! (probably)"
 
-// arp-scan prints this if the address is not from a vendor, but was made up by the device
-const locallyAdministered = "(Unknown: locally administered)"
+// LocallyAdministered is what arp-scan prints if the address is not from a vendor, but was made up by the device. The web GUI translates it.
+const LocallyAdministered = "(Unknown: locally administered)"
 
 // The prefixes registered for AVM / FRITZ! Technology
 var fritzPrefixes = []string{
@@ -24,7 +24,7 @@ var fritzPrefixes = []string{
 // byte, for example 74:42:7f becomes 7a:42:7f. A random address looks like that in one of
 // about a thousand cases, so the name says "probably".
 func Detect(mac, vendor string) string {
-	if vendor != locallyAdministered {
+	if vendor != LocallyAdministered {
 		return vendor
 	}
 

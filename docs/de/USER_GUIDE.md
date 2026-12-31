@@ -97,9 +97,31 @@ Braucht dein Mailserver keine Anmeldung, zum Beispiel ein Relay im eigenen Netz,
 - `&usestarttls=no` sendet ohne Verschlüsselung.
 - `&skiptlsverify=yes` verschlüsselt, prüft aber das Zertifikat nicht.
 
+WatchYourLAN meldet sich beim Mailserver mit dem Namen des Rechners, auf dem es läuft. Erwartet dein Mailserver einen anderen, hänge `&clienthost=wyl.example.com` an.
+
 Für alle anderen Dienste zeigt die [Shoutrrr-Dokumentation](https://shoutrrr.nickfedor.com/latest/services/overview/) (Englisch), wie die URL aussieht. Du kannst sie dir auch im [Playground](https://shoutrrr.nickfedor.com/latest/playground/) zusammenstellen.
 
-Die Nachricht enthält einen Link zur Seite des neuen Geräts. Darin steht die IP-Adresse des Rechners, auf dem WatchYourLAN läuft. Öffnest du die Weboberfläche unter einer anderen Adresse, zum Beispiel hinter einem Reverse Proxy, trage sie bei **Adresse dieser Seite** ein. In Home Assistant gibt es nur einen Link, wenn du eine Adresse einträgst, und er führt immer genau dorthin.
+So sieht eine Benachrichtigung aus:
+
+```
+Neues Gerät im Netz: Drucker (192.168.1.50)
+
+Name: Drucker
+IP-Adresse: 192.168.1.50
+MAC-Adresse: 00:11:22:33:44:55
+Hersteller: Brother
+Schnittstelle: br0
+
+Ansehen: http://192.168.1.10:8840/host/12
+
+WatchYourLAN auf server
+```
+
+Die erste Zeile ist der Titel, bei E-Mail der Betreff. Willst du einen eigenen, immer gleichen Titel, ergänze die URL um `title=Mein Titel`, als erste Angabe nach `?`, sonst nach `&`. Bei E-Mail geht auch `subject=Mein Betreff`.
+
+Benachrichtigungen haben die Sprache, die unter **Konfiguration > Sprache** eingestellt ist. Bei **Automatisch** sind sie auf Englisch, weil es dann keinen Browser gibt, nach dem sie sich richten könnten.
+
+Der Link führt zur Seite des neuen Geräts. Darin steht die IP-Adresse des Rechners, auf dem WatchYourLAN läuft. Öffnest du die Weboberfläche unter einer anderen Adresse, zum Beispiel hinter einem Reverse Proxy, trage sie bei **Adresse dieser Seite** ein. In Home Assistant gibt es nur einen Link, wenn du eine Adresse einträgst, und er führt immer genau dorthin.
 
 ## Eigene Herstellernamen
 

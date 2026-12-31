@@ -7,6 +7,14 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 > [!NOTE]
 > Dies ist [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Die Einträge bis einschließlich `v2.1.4` sind die Geschichte des ursprünglichen Projekts. Alles unter **Fork** gilt nur für dieses Repo.
 
+## [Fork 2.26.0] - 2026-12-31
+### Neu
+- Benachrichtigungen haben einen Titel, bei E-Mail den Betreff, zum Beispiel `Neues Gerät im Netz: Drucker (192.168.1.50)`. Ein Titel oder Betreff in der Shoutrrr-URL hat weiterhin Vorrang.
+- Benachrichtigungen gibt es auf Deutsch und Englisch, je nach Sprache der Weboberfläche. Bei **Automatisch** sind sie auf Englisch.
+### Geändert
+- Benachrichtigungen zeigen Name, IP-Adresse, MAC-Adresse, Hersteller und Schnittstelle in eigenen Zeilen. Wertest du den Text automatisch aus, musst du das anpassen. Das Log ist unverändert.
+- E-Mail: WatchYourLAN meldet sich beim Mailserver mit dem Namen des Rechners statt mit `localhost`. Mit `clienthost` in der Shoutrrr-URL legst du einen anderen fest.
+
 ## [Fork 2.25.0] - 2026-12-31
 ### Neu
 - **Testbenachrichtigung** zeigt, ob die Nachricht gesendet wurde oder warum nicht. Bei Mailservern ohne gültiges Zertifikat steht auch dabei, wie du das löst.

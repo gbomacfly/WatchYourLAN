@@ -34,7 +34,7 @@ func TestTest(t *testing.T) {
 	if err := Test(); err != nil {
 		t.Errorf("working service: %v", err)
 	}
-	if !strings.Contains(body, "test notification") {
+	if !strings.Contains(body, "Notifications from WatchYourLAN work.") {
 		t.Errorf("the service got %q", body)
 	}
 

@@ -1,6 +1,7 @@
 package notify
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -21,7 +22,11 @@ func Unknown(host models.Host) {
 	msg := fmt.Sprintf("Unknown host found. Name: '%s', IP: '%s', MAC: '%s', Hw: '%s', Iface: '%s'", host.Name, host.IP, host.Mac, host.Hw, host.Iface)
 
 	slog.Warn(msg)
-	_ = shout(msg, host.ID) // shout already logs the error
+
+	// shout already logs the error
+	_ = shout(func(t texts, link, hostname string) message {
+		return t.newHostMessage(host, link, hostname)
+	}, host.ID)
 }
 
 // ErrNoURL - there is nowhere to send notifications to
@@ -30,34 +35,32 @@ var ErrNoURL = errors.New("no Shoutrrr URL is set")
 // Test Shoutrrr notification. Returns why it could not be sent.
 func Test() error {
 
-	msg := "test notification"
-	slog.Info("Sending " + msg)
+	slog.Info("Sending test notification")
 
 	if conf.AppConfig.ShoutURL == "" {
 		return ErrNoURL
 	}
 
-	return shout(msg, 0)
+	return shout(texts.testMessage, 0)
 }
 
-// shout - send msg to Shoutrrr, with a link to the host or, if the ID is 0, to the web GUI
-func shout(msg string, hostID int) error {
+// shout - send a message to Shoutrrr, with a link to the host or, if the ID is 0, to the web GUI
+func shout(build func(t texts, link, hostname string) message, hostID int) error {
 
-	hostname, _ := os.Hostname()
-	wyl := "WatchYourLAN on '" + hostname + "': "
-
-	if conf.AppConfig.ShoutURL != "" {
-		if link := server().Link(hostID); link != "" {
-			msg += "\n" + link
-		}
-		err := shoutrrr.Send(conf.AppConfig.ShoutURL, wyl+msg)
-		if err != nil {
-			slog.Error("Notification failed (shoutrrr)", "error", err)
-			return err
-		}
+	if conf.AppConfig.ShoutURL == "" {
+		return nil
 	}
 
-	return nil
+	hostname, _ := os.Hostname()
+	msg := build(textsFor(conf.AppConfig.Language), server().Link(hostID), hostname)
+	text, params := msg.forService(conf.AppConfig.ShoutURL)
+
+	err := shoutrrr.SendContext(context.Background(), conf.AppConfig.ShoutURL, text, params)
+	if err != nil {
+		slog.Error("Notification failed (shoutrrr)", "error", err)
+	}
+
+	return err
 }
 
 func server() guiurl.Server {

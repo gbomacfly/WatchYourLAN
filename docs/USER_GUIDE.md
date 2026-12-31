@@ -96,9 +96,31 @@ Leave out `user:password@` if your mail server needs no login, for example with 
 - `&usestarttls=no` sends without encryption.
 - `&skiptlsverify=yes` encrypts, but does not check the certificate.
 
+WatchYourLAN introduces itself to the mail server with the name of the device it runs on. If your mail server expects a different one, add `&clienthost=wyl.example.com`.
+
 For all other services, the [Shoutrrr documentation](https://shoutrrr.nickfedor.com/latest/services/overview/) shows what the URL looks like. You can also put it together in the [playground](https://shoutrrr.nickfedor.com/latest/playground/).
 
-The message contains a link to the page of the new device. It uses the IP address of the device WatchYourLAN runs on. If you open the web GUI at a different address, for example behind a reverse proxy, enter it in **Address of this page**. In Home Assistant, there is only a link if you enter an address, and it always leads to that address.
+A notification looks like this:
+
+```
+New device in the network: Printer (192.168.1.50)
+
+Name: Printer
+IP address: 192.168.1.50
+MAC address: 00:11:22:33:44:55
+Vendor: Brother
+Interface: br0
+
+View: http://192.168.1.10:8840/host/12
+
+WatchYourLAN on server
+```
+
+The first line is the title, for email the subject. For a title of your own that is always the same, add `title=My title` to the URL, for the first option after `?`, for all others after `&`. For email, `subject=My subject` works as well.
+
+Notifications are in the language set under **Configuration > Language**. With **Automatic**, they are in English, because there is no browser to follow.
+
+The link leads to the page of the new device. It uses the IP address of the device WatchYourLAN runs on. If you open the web GUI at a different address, for example behind a reverse proxy, enter it in **Address of this page**. In Home Assistant, there is only a link if you enter an address, and it always leads to that address.
 
 ## Custom vendor names
 

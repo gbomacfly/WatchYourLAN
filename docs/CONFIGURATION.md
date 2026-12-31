@@ -20,7 +20,7 @@ Environment variables win: if one is set, it replaces changes made in the GUI af
 | `HOST` | Listen address | 0.0.0.0 |
 | `PORT` | Port for web GUI | 8840 |
 | `COLOR` | `light`, `dark` or `system` (follows the browser's OS-level preference) | system (in this fork's docker-compose.yml) |
-| `UI_LANGUAGE` | Language of the web GUI: `en`, `de` or `auto` (follows the browser, English if it uses another language) | auto |
+| `UI_LANGUAGE` | Language of the web GUI: `en`, `de` or `auto` (follows the browser, English if it uses another language). Notifications use the same language, and English with `auto` | auto |
 | `SHOUTRRR_URL` | WatchYourLAN uses [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to send notifications. It is already integrated, just needs a correct URL. Examples for Discord, Email, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram, Generic Webhook and etc are [here](https://shoutrrr.nickfedor.com/latest/services/overview/) | |
 | `GUI_URL` | Address of the web GUI for the link in notifications (Example: `https://wyl.example.com`). If empty, the IP address of the device is used. | |
 
@@ -92,7 +92,7 @@ mac_vendors: BC:24:11=Proxmox VM;02:42=Docker
 pg_connect: ""
 port: "8840"
 prometheus_enable: false
-shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?title=Unknown host detected&DisableTLS=yes"
+shoutrrr_url: "gotify://192.168.0.1:8083/AwQqpAae.rrl5Ob/?DisableTLS=yes"
 timeout: 60
 trim_hist: 48
 trim_offline: 0

@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.26.0" date="2026-12-31">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>Notifications have a title and are easier to read, in English and German.</p>
+        <p xml:lang="de">Benachrichtigungen haben einen Titel und sind besser lesbar, auf Deutsch und Englisch.</p>
+      </description>
+    </release>
     <release version="2.25.0" date="2026-12-31">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

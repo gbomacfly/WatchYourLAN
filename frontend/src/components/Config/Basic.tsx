@@ -47,11 +47,12 @@ function Basic() {
           </div>
           <div>
             <label class={labelClass} for="language">{t("language")}</label>
-            <select id="language" name="language" class={selectClass}>
+            <select id="language" name="language" class={selectClass} aria-describedby="language-help">
               <option value="auto" selected={!["en", "de"].includes(appConfig().Language)}>{t("languageAuto")}</option>
               <option value="en" lang="en" selected={appConfig().Language === "en"}>English</option>
               <option value="de" lang="de" selected={appConfig().Language === "de"}>Deutsch</option>
             </select>
+            <p id="language-help" class="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("languageHint")}</p>
           </div>
           <div>
             <label class={labelClass} for="color">{t("colorMode")}</label>

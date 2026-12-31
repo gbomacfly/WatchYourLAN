@@ -2,6 +2,11 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.26.0
+
+- Notifications have a title and are easier to read, in English or German.
+- Email: the mail server gets the name of the device instead of `localhost`.
+
 ## 2.25.0
 
 - **Test notification** shows whether the notification was sent, or why not.
