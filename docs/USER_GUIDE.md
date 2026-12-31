@@ -81,9 +81,20 @@ WatchYourLAN can tell you about new devices through [Shoutrrr](https://shoutrrr.
 
 1. Open **Configuration** and enter your service's address in **Shoutrrr URL**.
 2. Click **Save**.
-3. Click **Test notification** to check it.
+3. Click **Test notification** to check it. If it fails, the page shows the reason.
 
 The easiest way is [ntfy](https://ntfy.sh), without an account: Install the app on your phone and subscribe to a topic with a name that is hard to guess, because anyone who knows it can read along. If your topic is `my-topic`, the Shoutrrr URL is `ntfy://ntfy.sh/my-topic`.
+
+For email, the URL looks like this:
+
+```
+smtp://user:password@mail.example.com:587/?fromaddress=wyl@example.com&toaddresses=me@example.com
+```
+
+Leave out `user:password@` if your mail server needs no login, for example with a relay in your own network. If the user name or password contains special characters, write them percent-encoded, for example `%40` for `@`. Many mail servers in a home network have no valid certificate, then sending fails with an error about the certificate. Add one of these to the end of the URL:
+
+- `&usestarttls=no` sends without encryption.
+- `&skiptlsverify=yes` encrypts, but does not check the certificate.
 
 For all other services, the [Shoutrrr documentation](https://shoutrrr.nickfedor.com/latest/services/overview/) shows what the URL looks like. You can also put it together in the [playground](https://shoutrrr.nickfedor.com/latest/playground/).
 

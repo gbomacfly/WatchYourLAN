@@ -158,7 +158,7 @@ curl -d '{"Ifaces": "eth0"}' http://0.0.0.0:8840/api/ifaces
 GET /api/notify_test
 ```
 
-Sendet eine Testbenachrichtigung.
+Sendet eine Testbenachrichtigung. Klappt das nicht, kommt `{"error": "..."}` mit dem Grund zurück, mit Status 500, oder 400, wenn keine Shoutrrr-URL eingestellt ist.
 
 
 ```http

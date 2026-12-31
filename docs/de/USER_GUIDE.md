@@ -82,9 +82,20 @@ WatchYourLAN kann dir neue Geräte über [Shoutrrr](https://shoutrrr.nickfedor.c
 
 1. Öffne **Konfiguration** und trage die Adresse deines Dienstes bei **Shoutrrr-URL** ein.
 2. Klicke auf **Speichern**.
-3. Prüfe mit **Testbenachrichtigung**, ob es klappt.
+3. Prüfe mit **Testbenachrichtigung**, ob es klappt. Wenn nicht, zeigt die Seite den Grund an.
 
 Am einfachsten geht es mit [ntfy](https://ntfy.sh), ohne Konto: Installiere die App auf dem Handy und abonniere ein Thema mit einem schwer zu erratenden Namen, denn wer ihn kennt, kann mitlesen. Heißt dein Thema `mein-thema`, ist die Shoutrrr-URL `ntfy://ntfy.sh/mein-thema`.
+
+Für E-Mail sieht die URL so aus:
+
+```
+smtp://benutzer:passwort@mail.example.com:587/?fromaddress=wyl@example.com&toaddresses=ich@example.com
+```
+
+Braucht dein Mailserver keine Anmeldung, zum Beispiel ein Relay im eigenen Netz, lass `benutzer:passwort@` weg. Sonderzeichen in Benutzername oder Passwort schreibst du prozentkodiert, zum Beispiel `%40` für `@`. Viele Mailserver im Heimnetz haben kein gültiges Zertifikat, dann schlägt das Senden mit einem Fehler zum Zertifikat fehl. Hänge in dem Fall eines davon an die URL an:
+
+- `&usestarttls=no` sendet ohne Verschlüsselung.
+- `&skiptlsverify=yes` verschlüsselt, prüft aber das Zertifikat nicht.
 
 Für alle anderen Dienste zeigt die [Shoutrrr-Dokumentation](https://shoutrrr.nickfedor.com/latest/services/overview/) (Englisch), wie die URL aussieht. Du kannst sie dir auch im [Playground](https://shoutrrr.nickfedor.com/latest/playground/) zusammenstellen.
 

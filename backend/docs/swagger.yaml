@@ -540,7 +540,7 @@ paths:
       - system
   /notify_test:
     get:
-      description: Trigger a test notification to verify notification settings
+      description: 'Trigger a test notification to verify notification settings. If it cannot be sent, the answer says why.'
       produces:
       - application/json
       responses:
@@ -548,6 +548,18 @@ paths:
           description: OK
           schema:
             type: string
+        '400':
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        '500':
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
       summary: Send test notification
       tags:
       - system

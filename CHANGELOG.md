@@ -7,10 +7,14 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
-## [Unreleased]
+## [Fork 2.25.0] - 2026-12-31
 ### Added
+- **Test notification** shows whether the notification was sent, or why not. For mail servers without a valid certificate, it also says how to solve that.
+- The field for the Shoutrrr URL and the user guide show what the URL for email looks like.
 - Docs: how to install on Unraid, Synology, CasaOS, ZimaOS, OpenMediaVault and Portainer.
 - Proxmox VE: containers created by the script have the command `update` and the tag `network`.
+### Changed
+- API: `/api/notify_test` returns an error if the notification could not be sent, instead of always `OK`.
 
 ## [Fork 2.24.0] - 2026-12-31
 ### Added

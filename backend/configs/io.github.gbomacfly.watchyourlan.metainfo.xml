@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.25.0" date="2026-12-31">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>The test notification shows whether it was sent or why not, and email is explained.</p>
+        <p xml:lang="de">Die Testbenachrichtigung zeigt, ob sie gesendet wurde oder warum nicht, und E-Mail ist erklärt.</p>
+      </description>
+    </release>
     <release version="2.24.0" date="2026-12-31">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

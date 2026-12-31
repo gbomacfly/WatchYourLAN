@@ -150,7 +150,7 @@ curl -d '{"Ifaces": "eth0"}' http://0.0.0.0:8840/api/ifaces
 GET /api/notify_test
 ```
 
-Send test notification.
+Send test notification. If it cannot be sent, the answer is `{"error": "..."}` with the reason, and status 500, or 400 if no Shoutrrr URL is set.
 
 
 ```http

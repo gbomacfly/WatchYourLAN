@@ -1,6 +1,7 @@
 package api
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -49,13 +50,22 @@ func getConfig(c *gin.Context) {
 
 // notifyTest godoc
 // @Summary      Send test notification
-// @Description  Trigger a test notification to verify notification settings
+// @Description  Trigger a test notification to verify notification settings. If it cannot be sent, the answer says why.
 // @Tags         system
 // @Produce      json
 // @Success      200  {string}  string  "OK"
+// @Failure      400  {object}  map[string]string
+// @Failure      500  {object}  map[string]string
 // @Router       /notify_test [get]
 func notifyTest(c *gin.Context) {
-	notify.Test()
+	if err := notify.Test(); err != nil {
+		status := http.StatusInternalServerError
+		if errors.Is(err, notify.ErrNoURL) {
+			status = http.StatusBadRequest
+		}
+		c.JSON(status, gin.H{"error": err.Error()})
+		return
+	}
 	c.IndentedJSON(http.StatusOK, "OK")
 }
 

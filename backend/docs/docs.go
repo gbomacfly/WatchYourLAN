@@ -526,7 +526,7 @@ const docTemplate = `{
         },
         "/notify_test": {
             "get": {
-                "description": "Trigger a test notification to verify notification settings",
+                "description": "Trigger a test notification to verify notification settings. If it cannot be sent, the answer says why.",
                 "produces": [
                     "application/json"
                 ],
@@ -539,6 +539,24 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
                         }
                     }
                 }

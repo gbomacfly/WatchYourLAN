@@ -2,6 +2,11 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.25.0
+
+- **Test notification** shows whether the notification was sent, or why not.
+- The configuration and the user guide explain how to get notifications by email.
+
 ## 2.24.0
 
 - FRITZ! repeaters with a derived MAC address are recognized, and random addresses, for example of phones, are named as such.

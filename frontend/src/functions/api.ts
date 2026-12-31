@@ -77,10 +77,17 @@ export const apiGetVersion = async () => {
   return res;
 };
 
-export const apiTestNotify = async () => {
+// Returns why the notification could not be sent, or an empty string if it was sent.
+export const apiTestNotify = async (): Promise<string> => {
 
   const url = apiPath+'/api/notify_test';
-  await fetch(url);
+  const res = await fetch(url);
+  if (res.ok) {
+    return "";
+  }
+  const answer = await res.json().catch(() => undefined);
+
+  return answer?.error || "HTTP " + res.status;
 };
 
 // Changes only the given fields and returns the updated host.
