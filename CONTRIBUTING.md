@@ -1,6 +1,6 @@
 # Contributing to WatchYourLAN (fork)
 
-**English** | [Deutsch](CONTRIBUTING.de.md)
+**English** · [Deutsch](CONTRIBUTING.de.md)
 
 Thanks for considering a contribution! This is a fork of
 [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN) - please
@@ -84,7 +84,7 @@ does, via `tonistiigi/xx` + `golang:alpine`.
    related issue.
 4. The `CI` GitHub Action runs `go vet`/`go test` for the backend and a
    type-check/build for the frontend. Docker images are only built and
-   published from `main` and `v*` tags, not from PRs.
+   published from `v*` tags, not from `main` or PRs.
 
 ## Reporting bugs / requesting features
 

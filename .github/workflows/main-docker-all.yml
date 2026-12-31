@@ -1,15 +1,10 @@
 name: Build and Push to GHCR and Docker Hub
 
+# Only a version tag publishes, as in groovelint and rbtop, so "latest" is always a release.
 on:
   push:
-    branches: [ "main" ]
     tags:
       - 'v*'
-    paths:
-      - 'Dockerfile'
-      - 'backend/**'
-      - 'frontend/**'
-      - '.github/workflows/main-docker-all.yml'
   workflow_dispatch:
 
 env:
@@ -26,49 +21,50 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Get version tag from env file
         run: |
           VERSION=$(grep -m1 '^VERSION=' backend/internal/web/public/version | cut -d= -f2 | tr -d '\r\n')
           echo "Resolved VERSION=$VERSION"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $VERSION"
+            exit 1
+          fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Resolve image tags
         run: |
           TAGS="${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ env.VERSION }}
-          docker.io/${{ env.DOCKERHUB_IMAGE }}:${{ env.VERSION }}"
-          if [ "${{ github.ref_type }}" = "branch" ]; then
-            TAGS="$TAGS
+          docker.io/${{ env.DOCKERHUB_IMAGE }}:${{ env.VERSION }}
           ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:latest
           docker.io/${{ env.DOCKERHUB_IMAGE }}:latest"
-          fi
           echo "IMAGE_TAGS<<EOF" >> "$GITHUB_ENV"
           echo "$TAGS" >> "$GITHUB_ENV"
           echo "EOF" >> "$GITHUB_ENV"
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
       - name: Set up Docker Buildx
         id: buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Login to GHCR
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Login to Docker Hub
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: linux/amd64,linux/arm/v7,linux/arm64

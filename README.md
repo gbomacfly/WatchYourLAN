@@ -2,9 +2,14 @@
     <img src="https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/logo.png" width="20" />
 </a>WatchYourLAN</h1>
 
-**English** | [Deutsch](README.de.md)
+**English** · [Deutsch](README.de.md)
 
-[![Docker](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/main-docker-all.yml/badge.svg)](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/main-docker-all.yml)
+[![CI](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/ci.yml/badge.svg)](https://github.com/gbomacfly/WatchYourLAN/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/gbomacfly/WatchYourLAN)](https://github.com/gbomacfly/WatchYourLAN/releases)
+[![Docker](https://img.shields.io/badge/ghcr.io-watchyourlan-blue.svg?logo=docker&logoColor=white)](https://github.com/gbomacfly/WatchYourLAN/pkgs/container/watchyourlan)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-gbomacfly%2Fwatchyourlan-blue.svg?logo=docker&logoColor=white)](https://hub.docker.com/r/gbomacfly/watchyourlan)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://gbomacfly.github.io/WatchYourLAN/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > [!NOTE]
 > **This is a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN)**, created because the original project has seen very little activity lately. All credit for the original design and the vast majority of the codebase goes to [aceberg](https://github.com/aceberg) — this fork builds on that work rather than replacing it.
@@ -107,6 +112,13 @@ The full documentation is at **[gbomacfly.github.io/WatchYourLAN](https://gbomac
 
 > [!NOTE]
 > The web GUI is fully offline-capable - no CDN or external assets are loaded at runtime.
+
+## Contributing
+
+- [Contributing](CONTRIBUTING.md)
+- [Report a security problem](SECURITY.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## API & Integrations
 

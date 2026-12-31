@@ -1,6 +1,6 @@
 # Sicherheitsrichtlinie
 
-[English](SECURITY.md) | **Deutsch**
+[English](SECURITY.md) · **Deutsch**
 
 ## Unterstützte Versionen
 

@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 ### Changed
 - Debian and Ubuntu: the package source is now `https://gbomacfly.github.io/apt`, together with groovelint and rbtop.
+- Docker: `latest` now only changes with a release, no longer with every change on `main`.
 ### Deprecated
 - The former package source, `https://gbomacfly.github.io/WatchYourLAN/apt`, will be shut down with a later version. Until then, it still gets all updates. [How to change](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html)
 
