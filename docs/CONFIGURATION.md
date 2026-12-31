@@ -105,3 +105,5 @@ use_db: sqlite
 | Option | Description | Default |
 | ------ | ----------- | ------- |
 | `-d` | Path to the config folder | `/data/WatchYourLAN` |
+
+The Linux packages and Homebrew also install a man page, in English and German: `man watchyourlan`.

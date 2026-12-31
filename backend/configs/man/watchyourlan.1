@@ -1,0 +1,178 @@
+.TH WATCHYOURLAN 1 "2026-12-31" "WatchYourLAN" "User Commands"
+.SH NAME
+watchyourlan \- network IP scanner with web GUI
+.SH SYNOPSIS
+.B watchyourlan
+.RB [ \-d
+.IR folder ]
+.SH DESCRIPTION
+.B watchyourlan
+regularly scans your network with
+.BR arp\-scan (1),
+lists all devices and notifies you about new ones. It records when devices were
+online, scans ports and exports data to InfluxDB2 and Prometheus.
+.PP
+It is meant to run as a background service. The packages for Debian, Ubuntu and
+Fedora contain one, which does not start by itself:
+.PP
+.RS
+.nf
+sudo systemctl enable \-\-now watchyourlan
+.fi
+.RE
+.PP
+Then open
+.I http://localhost:8840
+and choose the network interface on the
+.B Configuration
+page. Scanning needs root privileges.
+.PP
+.B The web GUI has no login.
+Everyone who can reach its port can use it, so do not make it reachable from the
+internet.
+.SH OPTIONS
+.TP
+.BI \-d " folder"
+Folder for the configuration and the database. The default is
+.IR /data/WatchYourLAN .
+The service uses
+.IR /etc/watchyourlan .
+.TP
+.B \-h
+Show a short help and exit.
+.SH CONFIGURATION
+There are three ways to set options: on the
+.B Configuration
+page of the web GUI, in the file
+.I config_v2.yaml
+with names in lower case, and as environment variables with names in upper case.
+Environment variables take precedence.
+.PP
+After changing the file, restart the service with
+.BR "sudo systemctl restart watchyourlan" .
+.SS Basics
+.TP
+.B HOST
+Address to listen on. Default: 0.0.0.0
+.TP
+.B PORT
+Port of the web GUI. Default: 8840
+.TP
+.B COLOR
+.BR light ", " dark " or " system .
+Default: dark
+.TP
+.B UI_LANGUAGE
+Language of the web GUI and of notifications:
+.BR en ", " de " or " auto .
+With
+.BR auto ,
+the web GUI follows the browser, and notifications are in English. Default: auto
+.TP
+.B SHOUTRRR_URL
+Where to send notifications, for example
+.IR ntfy://ntfy.sh/my\-topic .
+.TP
+.B GUI_URL
+Address of the web GUI for the link in notifications. If empty, the IP address of
+this device is used.
+.TP
+.B TZ
+Time zone, for example Europe/Berlin. Only as an environment variable.
+.SS Scanning
+.TP
+.B IFACES
+Interfaces to scan, separated by spaces, for example eth0.
+.TP
+.B TIMEOUT
+Seconds between scans, at least 60. Default: 120
+.TP
+.B ARP_ARGS
+More arguments for
+.BR arp\-scan (1),
+for example
+.BR "\-r 1" .
+.TP
+.BR ARP_STRS ", " ARP_STRS_JOINED
+Complete arguments for
+.BR arp\-scan (1),
+one scan each, for example for VLANs. The first is a list in the file, the second
+a text separated by commas.
+.TP
+.B IFACE_COLORS
+Colors of the interfaces, for example br0=#2563eb;br1=#16a34a
+.TP
+.B MAC_VENDORS
+Your own vendor names for MAC prefixes, for example BC:24:11=Proxmox VM;02:42=Docker
+.TP
+.B LOG_LEVEL
+.BR debug ", " info ", " warn " or " error .
+Default: info
+.SS Data
+.TP
+.B TRIM_HIST
+Hours to keep the history. Default: 48
+.TP
+.B TRIM_OFFLINE
+Remove devices after this many days offline, 0 means never. Known devices and
+devices with tags are always kept. Default: 0
+.TP
+.B USE_DB
+.BR sqlite " or " postgres .
+Default: sqlite
+.TP
+.B PG_CONNECT
+Address of the PostgreSQL database.
+.SS Export
+.TP
+.B INFLUX_ENABLE
+Export to InfluxDB2:
+.BR true " or " false .
+Default: false
+.TP
+.BR INFLUX_ADDR ", " INFLUX_BUCKET ", " INFLUX_ORG ", " INFLUX_TOKEN
+Address with port, bucket, organization and token of InfluxDB2.
+.TP
+.B INFLUX_SKIP_TLS
+Do not check the certificate of InfluxDB2. Default: false
+.TP
+.B PROMETHEUS_ENABLE
+Provide data for Prometheus at
+.IR /metrics .
+Default: false
+.SH FILES
+.TP
+.I /etc/watchyourlan/config_v2.yaml
+Configuration of the service. It can contain passwords and tokens.
+.TP
+.I /etc/watchyourlan/scan.db
+Database of the service with devices and history. Removing the package keeps both.
+.SH EXAMPLES
+Show the log of the service:
+.PP
+.RS
+.nf
+journalctl \-u watchyourlan \-f
+.fi
+.RE
+.PP
+Run it without the service, on another port and with its own folder:
+.PP
+.RS
+.nf
+sudo env PORT=8841 IFACES=eth0 watchyourlan \-d /tmp/watchyourlan
+.fi
+.RE
+.SH SEE ALSO
+.BR arp\-scan (1),
+.BR systemctl (1),
+.BR journalctl (1)
+.PP
+Documentation:
+.I https://gbomacfly.github.io/WatchYourLAN/
+.PP
+Report bugs:
+.I https://github.com/gbomacfly/WatchYourLAN/issues
+.SH AUTHORS
+WatchYourLAN was written by aceberg. This is the fork by gbomacfly, under the MIT
+license.

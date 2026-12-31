@@ -77,3 +77,32 @@ func TestChangelogsHaveSameVersions(t *testing.T) {
 		t.Errorf("CHANGELOG.md and CHANGELOG.de.md have different versions")
 	}
 }
+
+// Both man pages explain every option from the documentation.
+func TestManPagesHaveAllOptions(t *testing.T) {
+	docs, err := os.ReadFile("../../docs/CONFIGURATION.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := regexp.MustCompile("(?m)^\\| (`.*?`) \\|(.*)$").FindAllStringSubmatch(string(docs), -1)
+	if len(rows) == 0 {
+		t.Fatal("no options found in CONFIGURATION.md")
+	}
+
+	for _, name := range []string{"man/watchyourlan.1", "man/watchyourlan.de.1"} {
+		page, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, row := range rows {
+			if strings.Contains(row[2], "DEPRECATED") {
+				continue
+			}
+			for _, option := range strings.Fields(strings.ReplaceAll(row[1], "`", "")) {
+				if !strings.Contains(string(page), strings.ReplaceAll(option, "-", `\-`)) {
+					t.Errorf("%s does not explain %s", name, option)
+				}
+			}
+		}
+	}
+}

@@ -3,6 +3,9 @@ data/
 tmp/
 /oui/
 
+# Made from the man pages for the packages
+/backend/configs/man/*.gz
+
 # Local secrets/config, use .env.example as template
 .env
 

@@ -107,3 +107,5 @@ use_db: sqlite
 | Option | Beschreibung | Standard |
 | ------ | ------------ | -------- |
 | `-d` | Pfad zum Konfigurationsordner | `/data/WatchYourLAN` |
+
+Die Linux-Pakete und Homebrew installieren auch eine Manpage auf Deutsch und Englisch: `man watchyourlan`.
