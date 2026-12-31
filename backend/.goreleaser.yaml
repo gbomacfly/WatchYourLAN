@@ -120,7 +120,7 @@ brews:
     repository:
       owner: gbomacfly
       name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    skip_upload: true # scripts/push-tap.sh pushes it, with a deploy key
     directory: Formula
     homepage: "https://gbomacfly.github.io/WatchYourLAN/"
     description: "Lightweight network IP scanner with web GUI - fork of aceberg/WatchYourLAN"

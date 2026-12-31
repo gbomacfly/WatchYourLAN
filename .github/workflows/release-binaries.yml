@@ -38,7 +38,6 @@ jobs:
           workdir: backend
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
 
       - name: Add a checksum file for every download
         if: github.ref_type == 'tag'
@@ -51,6 +50,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+
+      # Last, so that trouble with the tap cannot hold up the release itself
+      - name: Update the Homebrew tap
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAP_KEY: ${{ secrets.TAP_KEY }}
+        run: scripts/push-tap.sh "$GITHUB_REF_NAME"
 
   # The packages are in the release, the package source gbomacfly/apt gets them from there.
   # Without the secret APT_KEY, nothing happens.
