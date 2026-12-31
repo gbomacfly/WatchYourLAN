@@ -174,17 +174,18 @@ On TrueNAS versions with Docker apps (24.10 or newer), you can install WatchYour
 
 ## Unraid
 
-There is a [template](https://github.com/gbomacfly/unraid-templates) for Unraid:
+WatchYourLAN is available in [Community Applications](https://ca.unraid.net/apps/watchyourlan-gbomacfly-1wrcytp0dyb36x):
 
-1. Open the terminal of Unraid and download the template:
-
-   ```sh
-   wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.xml https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/watchyourlan-gbomacfly.xml
-   ```
-
-2. Open **Docker > Add Container** and choose **WatchYourLAN-gbomacfly** under **Template**.
+1. Open **Apps** and search for `WatchYourLAN-gbomacfly`. The entry **WatchYourLAN** without the addition is the original project.
+2. Click **Install**.
 3. Check **Interfaces**. It is usually `br0`, or `bond0` or `eth0` if bridging is off. Several are separated by spaces.
 4. Click **Apply** and open `http://<unraid-ip>:8840`.
+
+If you don't have the **Apps** tab, download the [template](https://github.com/gbomacfly/unraid-templates) in the terminal of Unraid. Then open **Docker > Add Container**, choose **WatchYourLAN-gbomacfly** under **Template** and continue with step 3:
+
+```sh
+wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.xml https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/watchyourlan-gbomacfly.xml
+```
 
 The network type must stay on **Host**. If the original WatchYourLAN is running, stop it first, because both use port 8840. Questions are welcome in the [Unraid forum](https://forums.unraid.net/topic/201771-docker-watchyourlan-fork-netzwerkscanner-mit-weboberfl%C3%A4che-tester-gesucht/).
 

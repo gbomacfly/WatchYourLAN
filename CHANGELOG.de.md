@@ -7,6 +7,10 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 > [!NOTE]
 > Dies ist [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Die Einträge bis einschließlich `v2.1.4` sind die Geschichte des ursprünglichen Projekts. Alles unter **Fork** gilt nur für dieses Repo.
 
+## [Unreleased]
+### Neu
+- Unraid: WatchYourLAN gibt es bei Community Applications und lässt sich über **Apps** installieren.
+
 ## [Fork 2.26.0] - 2026-12-31
 ### Neu
 - Benachrichtigungen haben einen Titel, bei E-Mail den Betreff, zum Beispiel `Neues Gerät im Netz: Drucker (192.168.1.50)`. Ein Titel oder Betreff in der Shoutrrr-URL hat weiterhin Vorrang.
