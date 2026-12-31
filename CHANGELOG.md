@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Unreleased]
+### Changed
+- Debian and Ubuntu: the package source is now `https://gbomacfly.github.io/apt`, together with groovelint and rbtop.
+### Deprecated
+- The former package source, `https://gbomacfly.github.io/WatchYourLAN/apt`, will be shut down with a later version. Until then, it still gets all updates. [How to change](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html)
+
 ## [Fork 2.23.0] - 2026-12-30
 ### Added
 - Devices with several IP addresses: the overview shows how many there are, the device page lists them, and the search finds them. The API returns them as `Addresses`.

@@ -58,7 +58,9 @@ Der Dienst speichert seine Daten in `/etc/watchyourlan/`. Beim Entfernen des Pak
 
 Hast du WatchYourLAN schon aus einer heruntergeladenen `.deb`-Datei installiert, füge einfach die Paketquelle hinzu. Deine Daten und Einstellungen bleiben, wie sie sind.
 
-Die [Paketquelle](https://github.com/gbomacfly/apt) enthält auch [groovelint](https://github.com/gbomacfly/groovelint) und [rbtop](https://github.com/gbomacfly/rbtop). Die frühere Adresse `https://gbomacfly.github.io/WatchYourLAN/apt` funktioniert weiter und bekommt alle Updates von WatchYourLAN. Zum Umsteigen fügst du die neue wie oben hinzu und löschst die alte:
+Die [Paketquelle](https://github.com/gbomacfly/apt) enthält auch [groovelint](https://github.com/gbomacfly/groovelint) und [rbtop](https://github.com/gbomacfly/rbtop).
+
+**Bitte umsteigen, wenn du die frühere Adresse nutzt**, `https://gbomacfly.github.io/WatchYourLAN/apt`: Sie wird mit einer späteren Version abgeschaltet. Bis dahin bekommt sie weiter alle Updates von WatchYourLAN. Füge die neue Paketquelle wie oben hinzu und lösche die alte:
 
 ```sh
 sudo rm /etc/apt/sources.list.d/watchyourlan.list /etc/apt/keyrings/watchyourlan.gpg
