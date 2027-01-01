@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 ### Added
 - Unraid: WatchYourLAN is available in Community Applications and can be installed through **Apps**.
+- Man page in English and German: `man watchyourlan`. It is part of the Linux packages and Homebrew.
 ### Changed
 - Releases no longer contain `checksums.txt`. Every download still has its own `.sha256` file.
 

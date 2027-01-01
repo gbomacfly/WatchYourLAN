@@ -1,0 +1,182 @@
+.TH WATCHYOURLAN 1 "2026-12-31" "WatchYourLAN" "Dienstprogramme für Benutzer"
+.SH BEZEICHNUNG
+watchyourlan \- Netzwerkscanner mit Weboberfläche
+.SH ÜBERSICHT
+.B watchyourlan
+.RB [ \-d
+.IR Ordner ]
+.SH BESCHREIBUNG
+.B watchyourlan
+durchsucht regelmäßig dein Netzwerk mit
+.BR arp\-scan (1),
+zeigt alle Geräte an und benachrichtigt dich über neue. Es merkt sich, wann
+Geräte online waren, prüft Ports und exportiert Daten nach InfluxDB2 und
+Prometheus.
+.PP
+Es ist dafür gedacht, als Dienst im Hintergrund zu laufen. Die Pakete für Debian,
+Ubuntu und Fedora enthalten einen, der nicht von selbst startet:
+.PP
+.RS
+.nf
+sudo systemctl enable \-\-now watchyourlan
+.fi
+.RE
+.PP
+Öffne dann
+.I http://localhost:8840
+und wähle auf der Seite
+.B Konfiguration
+die Netzwerkschnittstelle aus. Das Scannen braucht Root-Rechte.
+.PP
+.B Die Weboberfläche hat keine Anmeldung.
+Wer den Port erreicht, kann sie benutzen. Mache sie deshalb nicht aus dem Internet
+erreichbar.
+.SH OPTIONEN
+.TP
+.BI \-d " Ordner"
+Ordner für Konfiguration und Datenbank. Vorgabe ist
+.IR /data/WatchYourLAN .
+Der Dienst benutzt
+.IR /etc/watchyourlan .
+.TP
+.B \-h
+Gibt eine kurze Hilfe aus und beendet sich.
+.SH KONFIGURATION
+Optionen lassen sich auf drei Arten setzen: auf der Seite
+.B Konfiguration
+der Weboberfläche, in der Datei
+.I config_v2.yaml
+mit klein geschriebenen Namen und als Umgebungsvariablen mit groß geschriebenen
+Namen. Umgebungsvariablen haben Vorrang.
+.PP
+Hast du die Datei geändert, starte den Dienst mit
+.B sudo systemctl restart watchyourlan
+neu.
+.SS Allgemein
+.TP
+.B HOST
+Adresse, unter der die Weboberfläche erreichbar ist. Vorgabe: 0.0.0.0
+.TP
+.B PORT
+Port der Weboberfläche. Vorgabe: 8840
+.TP
+.B COLOR
+.BR light ", " dark " oder " system .
+Vorgabe: dark
+.TP
+.B UI_LANGUAGE
+Sprache der Weboberfläche und der Benachrichtigungen:
+.BR en ", " de " oder " auto .
+Bei
+.B auto
+richtet sich die Weboberfläche nach dem Browser, Benachrichtigungen sind auf
+Englisch. Vorgabe: auto
+.TP
+.B SHOUTRRR_URL
+Wohin Benachrichtigungen gehen, zum Beispiel
+.IR ntfy://ntfy.sh/mein\-thema .
+.TP
+.B GUI_URL
+Adresse der Weboberfläche für den Link in Benachrichtigungen. Ohne Angabe wird die
+IP-Adresse dieses Rechners benutzt.
+.TP
+.B TZ
+Zeitzone, zum Beispiel Europe/Berlin. Nur als Umgebungsvariable.
+.SS Scannen
+.TP
+.B IFACES
+Zu durchsuchende Schnittstellen, mit Leerzeichen getrennt, zum Beispiel eth0.
+.TP
+.B TIMEOUT
+Sekunden zwischen zwei Scans, mindestens 60. Vorgabe: 120
+.TP
+.B ARP_ARGS
+Weitere Argumente für
+.BR arp\-scan (1),
+zum Beispiel
+.BR "\-r 1" .
+.TP
+.BR ARP_STRS ", " ARP_STRS_JOINED
+Vollständige Argumente für
+.BR arp\-scan (1),
+je eines pro Scan, zum Beispiel für VLANs. Die erste Option ist eine Liste in der
+Datei, die zweite ein Text mit Kommas als Trennzeichen.
+.TP
+.B IFACE_COLORS
+Farben der Schnittstellen, zum Beispiel br0=#2563eb;br1=#16a34a
+.TP
+.B MAC_VENDORS
+Eigene Herstellernamen für MAC-Präfixe, zum Beispiel BC:24:11=Proxmox VM;02:42=Docker
+.TP
+.B LOG_LEVEL
+.BR debug ", " info ", " warn " oder " error .
+Vorgabe: info
+.SS Daten
+.TP
+.B TRIM_HIST
+Wie viele Stunden der Verlauf aufbewahrt wird. Vorgabe: 48
+.TP
+.B TRIM_OFFLINE
+Entfernt Geräte, die so viele Tage offline waren, 0 heißt nie. Bekannte Geräte und
+Geräte mit Tags bleiben immer erhalten. Vorgabe: 0
+.TP
+.B USE_DB
+.BR sqlite " oder " postgres .
+Vorgabe: sqlite
+.TP
+.B PG_CONNECT
+Adresse der PostgreSQL-Datenbank.
+.SS Export
+.TP
+.B INFLUX_ENABLE
+Export nach InfluxDB2:
+.BR true " oder " false .
+Vorgabe: false
+.TP
+.BR INFLUX_ADDR ", " INFLUX_BUCKET ", " INFLUX_ORG ", " INFLUX_TOKEN
+Adresse mit Port, Bucket, Organisation und Token von InfluxDB2.
+.TP
+.B INFLUX_SKIP_TLS
+Prüft das Zertifikat von InfluxDB2 nicht. Vorgabe: false
+.TP
+.B PROMETHEUS_ENABLE
+Stellt Daten für Prometheus unter
+.I /metrics
+bereit. Vorgabe: false
+.SH DATEIEN
+.TP
+.I /etc/watchyourlan/config_v2.yaml
+Konfiguration des Dienstes. Sie kann Passwörter und Tokens enthalten.
+.TP
+.I /etc/watchyourlan/scan.db
+Datenbank des Dienstes mit Geräten und Verlauf. Beide Dateien bleiben erhalten,
+wenn du das Paket entfernst.
+.SH BEISPIELE
+Das Log des Dienstes ansehen:
+.PP
+.RS
+.nf
+journalctl \-u watchyourlan \-f
+.fi
+.RE
+.PP
+Ohne den Dienst starten, auf einem anderen Port und mit eigenem Ordner:
+.PP
+.RS
+.nf
+sudo env PORT=8841 IFACES=eth0 watchyourlan \-d /tmp/watchyourlan
+.fi
+.RE
+.SH SIEHE AUCH
+.BR arp\-scan (1),
+.BR systemctl (1),
+.BR journalctl (1)
+.PP
+Dokumentation:
+.I https://gbomacfly.github.io/WatchYourLAN/de/
+.PP
+Fehler melden:
+.I https://github.com/gbomacfly/WatchYourLAN/issues
+.SH AUTOREN
+WatchYourLAN stammt von aceberg. Dies ist der Fork von gbomacfly, unter der
+MIT-Lizenz.
