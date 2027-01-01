@@ -102,7 +102,7 @@ It runs on `amd64` and `aarch64` devices. The settings and database are part of 
 
 ### Devices as entities
 
-The [WatchYourLAN integration](https://github.com/gbomacfly/ha-watchyourlan) shows your devices as entities in Home Assistant: a device tracker for each device, sensors for the number of devices, an event for new devices and a button to scan. You install it with HACS, no matter how WatchYourLAN itself is installed. If it runs as an app in Home Assistant, turn on **Direct access without login** first.
+The [WatchYourLAN integration](https://github.com/gbomacfly/ha-watchyourlan) shows your devices as entities in Home Assistant: a device tracker for each device, sensors for the number of devices, an event for new devices and a button to scan. You install it through the Marketplace of Home Assistant, no matter how WatchYourLAN itself is installed. If it runs as an app in Home Assistant, turn on **Direct access without login** first.
 
 ## Proxmox VE
 
