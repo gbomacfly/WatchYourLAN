@@ -7,7 +7,7 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 > [!NOTE]
 > Dies ist [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Die Einträge bis einschließlich `v2.1.4` sind die Geschichte des ursprünglichen Projekts. Alles unter **Fork** gilt nur für dieses Repo.
 
-## [Unreleased]
+## [Fork 2.27.0] - 2027-01-01
 ### Neu
 - Unraid: WatchYourLAN gibt es bei Community Applications und lässt sich über **Apps** installieren.
 - Manpage auf Deutsch und Englisch: `man watchyourlan`. Sie ist in den Linux-Paketen und bei Homebrew dabei.

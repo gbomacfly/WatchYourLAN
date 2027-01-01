@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.27.0" date="2027-01-01">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>There is now a man page in English and German.</p>
+        <p xml:lang="de">Es gibt jetzt eine Manpage auf Deutsch und Englisch.</p>
+      </description>
+    </release>
     <release version="2.26.0" date="2026-12-31">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

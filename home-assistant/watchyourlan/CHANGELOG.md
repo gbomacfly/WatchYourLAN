@@ -2,6 +2,10 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.27.0
+
+- No changes for Home Assistant. This version adds a man page to the Linux packages.
+
 ## 2.26.0
 
 - Notifications have a title and are easier to read, in English or German.

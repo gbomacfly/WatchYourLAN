@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
-## [Unreleased]
+## [Fork 2.27.0] - 2027-01-01
 ### Added
 - Unraid: WatchYourLAN is available in Community Applications and can be installed through **Apps**.
 - Man page in English and German: `man watchyourlan`. It is part of the Linux packages and Homebrew.
