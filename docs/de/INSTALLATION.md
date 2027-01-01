@@ -101,6 +101,10 @@ WatchYourLAN ist durch das Login von Home Assistant geschützt und lässt sich n
 
 Es läuft auf Geräten mit `amd64` und `aarch64`. Einstellungen und Datenbank sind Teil der Backups von Home Assistant.
 
+### Geräte als Entitäten
+
+Die [WatchYourLAN-Integration](https://github.com/gbomacfly/ha-watchyourlan/blob/main/README.de.md) zeigt deine Geräte als Entitäten in Home Assistant: einen Geräte-Tracker je Gerät, Sensoren für die Anzahl der Geräte, ein Ereignis bei neuen Geräten und einen Knopf zum Scannen. Du installierst sie mit HACS, egal wie WatchYourLAN selbst installiert ist. Läuft es als App in Home Assistant, schalte vorher **Direkter Zugriff ohne Login** ein.
+
 ## Proxmox VE
 
 Ein Skript erstellt einen kleinen Debian-Container (LXC) mit WatchYourLAN, ganz ohne Docker. Wähle in der Weboberfläche von Proxmox VE deinen Knoten, öffne die **Shell** und führe aus:

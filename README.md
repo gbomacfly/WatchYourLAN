@@ -69,6 +69,8 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 
 WatchYourLAN is also available as an app (add-on) for Home Assistant OS, see the [instructions](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#home-assistant).
 
+The [integration](https://github.com/gbomacfly/ha-watchyourlan) brings the devices into Home Assistant as entities: who is at home, how many devices are online, and an event for each new device. It works with every installation of WatchYourLAN.
+
 ## Proxmox VE
 
 Creates a container with WatchYourLAN. Run it in the shell of the host, see the [instructions](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#proxmox-ve):
