@@ -145,6 +145,7 @@ These are built against upstream `aceberg/WatchYourLAN` and haven't been verifie
   <summary>Expand</summary>
 
 - [aceberg](https://github.com/aceberg) for the original WatchYourLAN, which this fork is built on
+- [MAM59](https://forums.unraid.net/profile/143871-mam59/) from the Unraid forum for testing on Unraid and many ideas, such as cleaning up the list, better notifications and the address map for large networks
 - All go packages listed in [dependencies](https://github.com/gbomacfly/WatchYourLAN/network/dependencies)
 - Favicon and logo: [Access point icons created by Freepik - Flaticon](https://www.flaticon.com/free-icons/access-point)
 - [Tailwind CSS](https://tailwindcss.com/)
