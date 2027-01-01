@@ -15,7 +15,7 @@ Almost all settings are in the web GUI of WatchYourLAN. They are explained in th
 
 Off by default: WatchYourLAN can only be opened in Home Assistant. Other devices get an error message on port 8840.
 
-Turn it on if you need the port, for example for Prometheus or the API. Then everyone in your network can open `http://<home-assistant>:8840` and change settings without a login. Never make this port reachable from the internet. Restart the app after changing the option.
+Turn it on if you need the port, for example for Prometheus, the API or the [integration](https://github.com/gbomacfly/ha-watchyourlan) that shows your devices as entities. Then everyone in your network can open `http://<home-assistant>:8840` and change settings without a login. Never make this port reachable from the internet. Restart the app after changing the option.
 
 ## Good to know
 

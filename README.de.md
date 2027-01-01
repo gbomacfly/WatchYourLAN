@@ -55,6 +55,8 @@ Dasselbe Image liegt auf Docker Hub als `gbomacfly/watchyourlan`. Für Docker Co
 
 WatchYourLAN gibt es auch als App (Add-on) für Home Assistant OS, siehe [Anleitung](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#home-assistant).
 
+Die [Integration](https://github.com/gbomacfly/ha-watchyourlan/blob/main/README.de.md) bringt die Geräte als Entitäten nach Home Assistant: wer zu Hause ist, wie viele Geräte online sind, und ein Ereignis bei jedem neuen Gerät. Sie funktioniert mit jeder Installation von WatchYourLAN.
+
 ## Proxmox VE
 
 Erstellt einen Container mit WatchYourLAN. Führe es in der Shell des Hosts aus, siehe [Anleitung](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#proxmox-ve):
