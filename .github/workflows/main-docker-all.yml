@@ -72,3 +72,13 @@ jobs:
           tags: ${{ env.IMAGE_TAGS }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Writes the new version into the app in gbomacfly/ha-apps
+  home-assistant:
+    if: github.ref_type == 'tag'
+    needs: build
+    permissions:
+      contents: read
+    uses: gbomacfly/ha-apps/.github/workflows/announce.yml@main
+    secrets:
+      HA_APPS_KEY: ${{ secrets.HA_APPS_KEY }}

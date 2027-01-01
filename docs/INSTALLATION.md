@@ -92,13 +92,19 @@ If the file is complete and unchanged, its name is shown with `OK`. The package 
 
 With Home Assistant OS, you can run WatchYourLAN as an app (formerly called add-on):
 
-1. [Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN). Or open **Settings > Apps > Install app**, choose **Repositories** in the menu at the top right and add `https://github.com/gbomacfly/WatchYourLAN`.
+1. [Add the repository with the apps to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2Fha-apps). Or open **Settings > Apps > Install app**, choose **Repositories** in the menu at the top right and add `https://github.com/gbomacfly/ha-apps`.
 2. Install **WatchYourLAN** and start it.
 3. Click **Open Web UI** and [choose the interface](#set-the-interface). To have WatchYourLAN in the sidebar, turn on **Show in sidebar**.
 
 WatchYourLAN is protected by the login of Home Assistant and can only be opened there. If you need port 8840, for example for Prometheus or the API, turn on **Direct access without login** in the configuration of the app. Then everyone in your network can use it without a login.
 
 It runs on `amd64` and `aarch64` devices. The settings and database are part of the Home Assistant backups.
+
+### The app from the old address
+
+The app used to be in the repository `https://github.com/gbomacfly/WatchYourLAN`. If you installed it from there, you don't have to do anything for now: it still gets updates. The [changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md) will say so in advance before that ends.
+
+For Home Assistant, the app from the new address is a different one with its own, empty database. Names, history and settings are not moved. Don't run both at the same time, because they use the same port.
 
 ### Devices as entities
 

@@ -7,6 +7,10 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 > [!NOTE]
 > Dies ist [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Die Einträge bis einschließlich `v2.1.4` sind die Geschichte des ursprünglichen Projekts. Alles unter **Fork** gilt nur für dieses Repo.
 
+## Unveröffentlicht
+### Geändert
+- Home Assistant: Die App hat eine neue Adresse, `https://github.com/gbomacfly/ha-apps`. Hast du sie von der alten installiert, bekommt sie weiterhin Updates, siehe [Anleitung](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#die-app-von-der-alten-adresse).
+
 ## [Fork 2.28.0] - 2027-01-01
 ### Neu
 - **Freie IPs** zeigt die Karte aller Adressen auch bei großen Netzen, immer 256 Adressen auf einmal. Bisher gab es bei Netzen mit mehr als 1022 Adressen nur die Liste der freien Bereiche. Danke, [MAM59](https://forums.unraid.net/profile/143871-mam59/)!

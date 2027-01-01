@@ -93,13 +93,19 @@ Ist die Datei vollständig und unverändert, erscheint ihr Name mit `OK`. Die Pa
 
 Mit Home Assistant OS kannst du WatchYourLAN als App betreiben (früher Add-on genannt):
 
-1. [Füge dieses Repository zu Home Assistant hinzu](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN). Oder öffne in den Einstellungen die Apps, klicke auf **App installieren**, wähle oben rechts im Menü **Repositories** und füge `https://github.com/gbomacfly/WatchYourLAN` hinzu.
+1. [Füge das Repository mit den Apps zu Home Assistant hinzu](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2Fha-apps). Oder öffne in den Einstellungen die Apps, klicke auf **App installieren**, wähle oben rechts im Menü **Repositories** und füge `https://github.com/gbomacfly/ha-apps` hinzu.
 2. Installiere **WatchYourLAN** und starte es.
 3. Öffne auf der Seite der App die Benutzeroberfläche und [wähle die Schnittstelle](#schnittstelle-einstellen). Dort kannst du WatchYourLAN auch in der Seitenleiste anzeigen lassen.
 
 WatchYourLAN ist durch das Login von Home Assistant geschützt und lässt sich nur dort öffnen. Brauchst du Port 8840, zum Beispiel für Prometheus oder die API, schalte in der Konfiguration der App **Direkter Zugriff ohne Login** ein. Dann kann es jeder in deinem Netz ohne Login benutzen.
 
 Es läuft auf Geräten mit `amd64` und `aarch64`. Einstellungen und Datenbank sind Teil der Backups von Home Assistant.
+
+### Die App von der alten Adresse
+
+Früher lag die App im Repository `https://github.com/gbomacfly/WatchYourLAN`. Hast du sie von dort installiert, musst du vorerst nichts tun: Sie bekommt weiterhin Updates. Bevor das endet, steht es rechtzeitig im [Changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.de.md).
+
+Die App von der neuen Adresse ist für Home Assistant eine andere, mit eigener, leerer Datenbank. Namen, Verlauf und Einstellungen werden nicht übernommen. Lass nicht beide gleichzeitig laufen, denn sie verwenden denselben Port.
 
 ### Geräte als Entitäten
 
