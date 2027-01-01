@@ -74,7 +74,9 @@ Scanne nur Geräte, bei denen du das darfst.
 - Geräte, die **offline** sind, zählen als belegt, weil sie ihre Adresse vielleicht wieder brauchen. Alte entfernst du mit **Aufräumen**.
 - Dein Router kann eine freie Adresse trotzdem von sich aus vergeben. Nimm für feste Adressen eine außerhalb seines DHCP-Bereichs.
 
-Bei Netzen mit mehr als 1022 Adressen siehst du nur die freien Bereiche. Netze, die nur über `ARP_STRS` gescannt werden, erscheinen hier nicht.
+Bei Netzen mit mehr als 1022 Adressen zeigt die Karte 256 Adressen auf einmal. Den Bereich wählst du über der Karte aus. Hat das Netz mehr als 64 solche Bereiche, zum Beispiel `10.0.0.0/8`, stehen nur die mit Geräten in der Liste. Für einen anderen gibst du irgendeine Adresse daraus ein.
+
+Netze, die nur über `ARP_STRS` gescannt werden, erscheinen hier nicht.
 
 ## Benachrichtigungen
 

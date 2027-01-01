@@ -2,6 +2,10 @@
 
 All changes are in the [full changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md).
 
+## 2.28.0
+
+- **Free IPs** shows the map of all addresses for large networks too, with 256 addresses at a time.
+
 ## 2.27.0
 
 - No changes for Home Assistant. This version adds a man page to the Linux packages.

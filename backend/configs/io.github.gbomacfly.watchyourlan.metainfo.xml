@@ -50,6 +50,13 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.28.0" date="2027-01-01">
+      <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
+      <description>
+        <p>The map of all addresses is also available for large networks.</p>
+        <p xml:lang="de">Die Karte aller Adressen gibt es auch für große Netze.</p>
+      </description>
+    </release>
     <release version="2.27.0" date="2027-01-01">
       <url type="details">https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md</url>
       <description>

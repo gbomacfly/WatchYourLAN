@@ -34,6 +34,28 @@ export const summary = (network: Network) => {
   };
 };
 
+// Large networks are shown in parts of 256 addresses, numbered by everything before the last dot
+export const partSize = 256;
+export const partOf = (n: number) => Math.floor(n / partSize);
+
+// The parts to choose from with the number of taken addresses. Networks with a huge number of
+// parts only offer the ones with devices and the current one.
+export const maxParts = 64;
+export const partCount = (network: Network) => partOf(network.last) - partOf(network.first) + 1;
+
+export function partsOf(network: Network, current: number): [number, number][] {
+  const taken = new Map<number, number>([[current, 0]]);
+  if (partCount(network) <= maxParts) {
+    for (let part = partOf(network.first); part <= partOf(network.last); part++) {
+      taken.set(part, 0);
+    }
+  }
+  for (const n of network.used.keys()) {
+    taken.set(partOf(n), (taken.get(partOf(n)) ?? 0) + 1);
+  }
+  return [...taken].sort(([a], [b]) => a - b);
+}
+
 // The networks of the given interfaces with the addresses that are taken and free. Devices
 // that are offline still count as taken: they probably want their address back.
 export function networksOf(ifaces: Iface[], hosts: Host[]): Network[] {

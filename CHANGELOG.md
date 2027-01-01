@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 > [!NOTE]
 > This is [gbomacfly/WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN), a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Entries from `v2.1.4` and earlier are upstream's original history. Everything under **Fork** below is specific to this repo.
 
+## [Fork 2.28.0] - 2027-01-01
+### Added
+- **Free IPs** shows the map of all addresses for large networks too, with 256 addresses at a time. Before, networks with more than 1022 addresses only had the list of free ranges.
+
 ## [Fork 2.27.0] - 2027-01-01
 ### Added
 - Unraid: WatchYourLAN is available in Community Applications and can be installed through **Apps**.

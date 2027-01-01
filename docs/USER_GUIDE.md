@@ -73,7 +73,9 @@ Only scan devices that you are allowed to scan.
 - Devices that are **offline** count as taken, because they may want their address back. Remove old ones with **Clean up**.
 - Your router can still hand out a free address by itself. For fixed addresses, choose one outside of its DHCP range.
 
-Networks with more than 1022 addresses only show the free ranges. Networks that are only scanned with `ARP_STRS` don't show up here.
+In networks with more than 1022 addresses, the map shows 256 addresses at a time. Choose the range above the map. If the network has more than 64 such ranges, for example `10.0.0.0/8`, the list only contains the ones with devices. To see another one, enter any address in it.
+
+Networks that are only scanned with `ARP_STRS` don't show up here.
 
 ## Notifications
 
