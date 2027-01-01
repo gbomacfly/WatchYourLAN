@@ -51,7 +51,7 @@ Dasselbe Image liegt auf Docker Hub als `gbomacfly/watchyourlan`. Für Docker Co
 
 ## Home Assistant
 
-[![Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2FWatchYourLAN)
+[![Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2Fha-apps)
 
 WatchYourLAN gibt es auch als App (Add-on) für Home Assistant OS, siehe [Anleitung](https://gbomacfly.github.io/WatchYourLAN/de/INSTALLATION.html#home-assistant).
 

@@ -1,4 +1,5 @@
 # Lets Home Assistant use this repository as an app repository. The app is in home-assistant/.
+# New installations use gbomacfly/ha-apps, this one stays for those who have it already.
 name: "WatchYourLAN"
 url: "https://github.com/gbomacfly/WatchYourLAN"
 maintainer: "gbomacfly"
