@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Fork 2.28.0] - 2027-01-01
 ### Added
-- **Free IPs** shows the map of all addresses for large networks too, with 256 addresses at a time. Before, networks with more than 1022 addresses only had the list of free ranges.
+- **Free IPs** shows the map of all addresses for large networks too, with 256 addresses at a time. Before, networks with more than 1022 addresses only had the list of free ranges. Thanks [MAM59](https://forums.unraid.net/profile/143871-mam59/)!
 
 ## [Fork 2.27.0] - 2027-01-01
 ### Added
@@ -20,7 +20,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Fork 2.26.0] - 2026-12-31
 ### Added
-- Notifications have a title, for email the subject, for example `New device in the network: Printer (192.168.1.50)`. A title or subject in the Shoutrrr URL still takes precedence.
+- Notifications have a title, for email the subject, for example `New device in the network: Printer (192.168.1.50)`. A title or subject in the Shoutrrr URL still takes precedence. Thanks [MAM59](https://forums.unraid.net/profile/143871-mam59/) for the suggestion!
 - Notifications are available in English and German, depending on the language of the web GUI. With **Automatic**, they are in English.
 ### Changed
 - Notifications show name, IP address, MAC address, vendor and interface on separate lines. If you process the text automatically, you need to adjust that. The log is unchanged.
@@ -101,7 +101,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Fork 2.18.0] - 2026-12-30
 ### Added
-- **Clean up** button in the overview: removes all devices that are offline, after asking. Known devices and devices with tags are kept.
+- **Clean up** button in the overview: removes all devices that are offline, after asking. Known devices and devices with tags are kept. Thanks [MAM59](https://forums.unraid.net/profile/143871-mam59/) for the idea!
 - Remove offline devices automatically after a number of days, in the configuration or with `TRIM_OFFLINE`. Off by default.
 - API: `POST /api/cleanup`.
 

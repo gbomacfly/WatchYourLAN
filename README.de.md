@@ -111,6 +111,7 @@ Diese Projekte sind für das ursprüngliche `aceberg/WatchYourLAN` gebaut und ni
 ## Dank
 
 - [aceberg](https://github.com/aceberg) für das ursprüngliche WatchYourLAN
+- [MAM59](https://forums.unraid.net/profile/143871-mam59/) aus dem Unraid-Forum für das Testen unter Unraid und viele Ideen, zum Beispiel das Aufräumen der Liste, bessere Benachrichtigungen und die Adresskarte für große Netze
 - Alle Go-Pakete aus den [Abhängigkeiten](https://github.com/gbomacfly/WatchYourLAN/network/dependencies)
 - Favicon und Logo: [Access point icons created by Freepik - Flaticon](https://www.flaticon.com/free-icons/access-point)
 - [Tailwind CSS](https://tailwindcss.com/)

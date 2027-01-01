@@ -9,7 +9,7 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 
 ## [Fork 2.28.0] - 2027-01-01
 ### Neu
-- **Freie IPs** zeigt die Karte aller Adressen auch bei großen Netzen, immer 256 Adressen auf einmal. Bisher gab es bei Netzen mit mehr als 1022 Adressen nur die Liste der freien Bereiche.
+- **Freie IPs** zeigt die Karte aller Adressen auch bei großen Netzen, immer 256 Adressen auf einmal. Bisher gab es bei Netzen mit mehr als 1022 Adressen nur die Liste der freien Bereiche. Danke, [MAM59](https://forums.unraid.net/profile/143871-mam59/)!
 
 ## [Fork 2.27.0] - 2027-01-01
 ### Neu
@@ -20,7 +20,7 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 
 ## [Fork 2.26.0] - 2026-12-31
 ### Neu
-- Benachrichtigungen haben einen Titel, bei E-Mail den Betreff, zum Beispiel `Neues Gerät im Netz: Drucker (192.168.1.50)`. Ein Titel oder Betreff in der Shoutrrr-URL hat weiterhin Vorrang.
+- Benachrichtigungen haben einen Titel, bei E-Mail den Betreff, zum Beispiel `Neues Gerät im Netz: Drucker (192.168.1.50)`. Ein Titel oder Betreff in der Shoutrrr-URL hat weiterhin Vorrang. Danke an [MAM59](https://forums.unraid.net/profile/143871-mam59/) für die Anregung!
 - Benachrichtigungen gibt es auf Deutsch und Englisch, je nach Sprache der Weboberfläche. Bei **Automatisch** sind sie auf Englisch.
 ### Geändert
 - Benachrichtigungen zeigen Name, IP-Adresse, MAC-Adresse, Hersteller und Schnittstelle in eigenen Zeilen. Wertest du den Text automatisch aus, musst du das anpassen. Das Log ist unverändert.
@@ -101,7 +101,7 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei.
 
 ## [Fork 2.18.0] - 2026-12-30
 ### Neu
-- Knopf **Aufräumen** in der Übersicht: entfernt nach einer Rückfrage alle Geräte, die offline sind. Bekannte Geräte und Geräte mit Tags bleiben.
+- Knopf **Aufräumen** in der Übersicht: entfernt nach einer Rückfrage alle Geräte, die offline sind. Bekannte Geräte und Geräte mit Tags bleiben. Danke an [MAM59](https://forums.unraid.net/profile/143871-mam59/) für die Idee!
 - Offline-Geräte nach einer Anzahl von Tagen automatisch entfernen, in der Konfiguration oder mit `TRIM_OFFLINE`. Standardmäßig aus.
 - API: `POST /api/cleanup`.
 
