@@ -5,7 +5,7 @@ lang: de
 
 ## IFACES
 
-`IFACES` ist Pflicht, es sei denn, du nutzt nur `ARP_STRS`. Du kannst es in der Weboberfläche, in der Konfigurationsdatei oder als Umgebungsvariable setzen. Es ist eine Liste von Netzwerkschnittstellen, mit Leerzeichen getrennt:
+WatchYourLAN braucht `IFACES`, es sei denn, du nutzt nur `ARP_STRS`. Normalerweise wählst du die Schnittstellen in der Weboberfläche, es geht aber auch mit der Konfigurationsdatei oder einer Umgebungsvariable. Es ist eine Liste von Netzwerkschnittstellen, mit Leerzeichen getrennt:
 
 ```sh
 IFACES: "enp4s0 wlxf4ec3892dd51"

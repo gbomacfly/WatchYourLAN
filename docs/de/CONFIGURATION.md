@@ -20,7 +20,7 @@ Umgebungsvariablen haben Vorrang: Ist eine gesetzt, ersetzt sie nach einem Neust
 | `TZ` | Zeitzone, damit die Uhrzeiten stimmen | Europe/Berlin (in der docker-compose.yml dieses Forks) |
 | `HOST` | Adresse, auf der WatchYourLAN lauscht | 0.0.0.0 |
 | `PORT` | Port der Weboberfläche | 8840 |
-| `COLOR` | `light`, `dark` oder `system` (richtet sich nach dem Betriebssystem) | system (in der docker-compose.yml dieses Forks) |
+| `COLOR` | `light`, `dark` oder `system` (richtet sich nach dem Betriebssystem) | dark (system in der docker-compose.yml) |
 | `UI_LANGUAGE` | Sprache der Weboberfläche: `en`, `de` oder `auto` (richtet sich nach dem Browser, bei anderen Sprachen Englisch). Benachrichtigungen haben dieselbe Sprache, bei `auto` Englisch | auto |
 | `SHOUTRRR_URL` | Adresse für Benachrichtigungen über [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr). Beispiele für Discord, E-Mail, Gotify, Matrix, Ntfy, Pushover, Slack, Telegram und andere stehen in der [Shoutrrr-Dokumentation](https://shoutrrr.nickfedor.com/latest/services/overview/). | |
 | `GUI_URL` | Adresse der Weboberfläche für den Link in Benachrichtigungen, zum Beispiel `https://wyl.example.com`. Ist sie leer, wird die IP-Adresse des Geräts verwendet. | |

@@ -20,6 +20,8 @@
     <ul>
       <li>Online history of each device</li>
       <li xml:lang="de">Online-Verlauf für jedes Gerät</li>
+      <li>Map of the free IP addresses in your network</li>
+      <li xml:lang="de">Karte der freien IP-Adressen in deinem Netz</li>
       <li>Port scan, tags and Wake-on-LAN</li>
       <li xml:lang="de">Portscan, Tags und Wake-on-LAN</li>
       <li>Export to InfluxDB2 and Prometheus</li>

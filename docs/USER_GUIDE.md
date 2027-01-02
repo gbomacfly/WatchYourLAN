@@ -67,6 +67,8 @@ Only scan devices that you are allowed to scan.
 
 **Free IPs** shows which addresses in your network are not in use, for example to give a device a fixed address. For each scanned network, you see the free ranges and a map of all addresses. Click a taken address to open its device.
 
+![Free IPs with the free ranges and a map of all addresses](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-free-ips.png)
+
 - **Free** means that no device has been found at this address so far. Devices that are switched off or don't answer can still use it. Make sure before you assign an address.
 - Devices with several addresses take up all of them that answered in the last scan.
 - Only IPv4 is supported, because `arp-scan` can't find IPv6 addresses.

@@ -7,14 +7,14 @@ WatchYourLAN has no login of its own. Everyone who can reach its port can use it
 ## Docker Compose
 
 1. Download [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml) and [.env.example](https://github.com/gbomacfly/WatchYourLAN/blob/main/.env.example) into a new folder.
-2. Copy `.env.example` to `.env` and set `IFACES` to the network interface to scan, for example `eth0`. [How to find its name](#set-the-interface).
+2. Copy `.env.example` to `.env` and adjust the time zone.
 3. Start it:
 
    ```sh
    docker compose up -d
    ```
 
-4. Open `http://<your-server>:8840`.
+4. Open `http://<your-server>:8840` and [choose the interface](#set-the-interface).
 
 The database and config file are stored in `./data`, next to the compose file.
 
@@ -24,11 +24,12 @@ The database and config file are stored in `./data`, next to the compose file.
 docker run -d --name watchyourlan \
   --restart unless-stopped \
   --network host \
-  -e IFACES="eth0" \
   -e TZ="Europe/Berlin" \
   -v ./data:/data/WatchYourLAN \
   ghcr.io/gbomacfly/watchyourlan
 ```
+
+Then open `http://<your-server>:8840` and [choose the interface](#set-the-interface).
 
 The network mode must be `host`, because `arp-scan` needs direct access to the network interface.
 
@@ -108,7 +109,7 @@ For Home Assistant, the app from the new address is a different one with its own
 
 ### Devices as entities
 
-The [WatchYourLAN integration](https://github.com/gbomacfly/ha-watchyourlan) shows your devices as entities in Home Assistant: a device tracker for each device, sensors for the number of devices, an event for new devices and a button to scan. You install it through the Marketplace of Home Assistant, no matter how WatchYourLAN itself is installed. If it runs as an app in Home Assistant, turn on **Direct access without login** first.
+The [WatchYourLAN integration](https://github.com/gbomacfly/ha-watchyourlan) shows your devices as entities in Home Assistant: a device tracker for each device, its IP address, when it was last seen and its open ports, sensors for the number of devices, an event for new devices and a button to scan. You install it through the Marketplace of Home Assistant, no matter how WatchYourLAN itself is installed. If it runs as an app in Home Assistant, turn on **Direct access without login** first.
 
 ## Proxmox VE
 

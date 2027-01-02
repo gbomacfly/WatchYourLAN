@@ -4,9 +4,8 @@
 
 ## Unterstützte Versionen
 
-Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN),
-der direkt auf `main` entwickelt wird. Einen eigenen Zweig mit
-Langzeitunterstützung gibt es nicht. Sicherheitskorrekturen bekommt nur die
+Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN).
+Einen eigenen Zweig mit Langzeitunterstützung gibt es nicht. Sicherheitskorrekturen bekommt nur die
 neueste Version (das neueste Image `ghcr.io/gbomacfly/watchyourlan`
 beziehungsweise der neueste Versions-Tag, siehe [CHANGELOG.de.md](CHANGELOG.de.md)).
 Aktualisiere bitte nach Möglichkeit, bevor du ein Problem meldest.

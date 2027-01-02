@@ -43,7 +43,7 @@ been done and what is known to be missing.
   can't be focused while it is open.
 - The host table announces which column it is sorted by.
 
-As of 2.14.0, axe-core 4 reports no WCAG 2.2 A/AA or best-practice violations
+As of 2.28.0, axe-core 4 reports no WCAG 2.2 A/AA or best-practice violations
 on any page, in both themes, at desktop, tablet and phone width. Automated tools only
 find part of all possible problems.
 

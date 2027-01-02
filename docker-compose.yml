@@ -16,7 +16,7 @@ services:
     - .env
     environment:
       TZ: "${TZ:-Europe/Berlin}"   # optional, default: Europe/Berlin
-      IFACES: "${IFACES}"          # required: 1 or more interface, space separated
+      IFACES: "${IFACES:-}"        # optional, space separated, if empty you choose them in the web GUI
       HOST: "${HOST:-0.0.0.0}"           # optional, default: 0.0.0.0
       PORT: "${PORT:-8840}"              # optional, default: 8840
       TIMEOUT: "${TIMEOUT:-120}"         # optional, time in seconds, default: 120

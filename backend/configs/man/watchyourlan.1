@@ -10,7 +10,7 @@ watchyourlan \- network IP scanner with web GUI
 regularly scans your network with
 .BR arp\-scan (1),
 lists all devices and notifies you about new ones. It records when devices were
-online, scans ports and exports data to InfluxDB2 and Prometheus.
+online, shows free IP addresses, scans ports and exports data to InfluxDB2 and Prometheus.
 .PP
 It is meant to run as a background service. The packages for Debian, Ubuntu and
 Fedora contain one, which does not start by itself:
@@ -23,9 +23,7 @@ sudo systemctl enable \-\-now watchyourlan
 .PP
 Then open
 .I http://localhost:8840
-and choose the network interface on the
-.B Configuration
-page. Scanning needs root privileges.
+and choose the network interface. Scanning needs root privileges.
 .PP
 .B The web GUI has no login.
 Everyone who can reach its port can use it, so do not make it reachable from the

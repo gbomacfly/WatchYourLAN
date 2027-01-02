@@ -8,14 +8,14 @@ WatchYourLAN hat keinen eigenen Login. Wer den Port erreicht, kann es benutzen. 
 ## Docker Compose
 
 1. Lade [docker-compose.yml](https://github.com/gbomacfly/WatchYourLAN/blob/main/docker-compose.yml) und [.env.example](https://github.com/gbomacfly/WatchYourLAN/blob/main/.env.example) in einen neuen Ordner.
-2. Kopiere `.env.example` nach `.env` und trage bei `IFACES` die Netzwerkschnittstelle ein, die gescannt werden soll, zum Beispiel `eth0`. [So findest du den Namen](#schnittstelle-einstellen).
+2. Kopiere `.env.example` nach `.env` und passe die Zeitzone an.
 3. Starte den Container:
 
    ```sh
    docker compose up -d
    ```
 
-4. Öffne `http://<dein-server>:8840`.
+4. Öffne `http://<dein-server>:8840` und [wähle die Schnittstelle](#schnittstelle-einstellen).
 
 Datenbank und Konfigurationsdatei liegen in `./data` neben der Compose-Datei.
 
@@ -25,11 +25,12 @@ Datenbank und Konfigurationsdatei liegen in `./data` neben der Compose-Datei.
 docker run -d --name watchyourlan \
   --restart unless-stopped \
   --network host \
-  -e IFACES="eth0" \
   -e TZ="Europe/Berlin" \
   -v ./data:/data/WatchYourLAN \
   ghcr.io/gbomacfly/watchyourlan
 ```
+
+Öffne dann `http://<dein-server>:8840` und [wähle die Schnittstelle](#schnittstelle-einstellen).
 
 Der Netzwerkmodus muss `host` sein, weil `arp-scan` direkten Zugriff auf die Netzwerkschnittstelle braucht.
 
@@ -109,7 +110,7 @@ Die App von der neuen Adresse ist für Home Assistant eine andere, mit eigener, 
 
 ### Geräte als Entitäten
 
-Die [WatchYourLAN-Integration](https://github.com/gbomacfly/ha-watchyourlan/blob/main/README.de.md) zeigt deine Geräte als Entitäten in Home Assistant: einen Geräte-Tracker je Gerät, Sensoren für die Anzahl der Geräte, ein Ereignis bei neuen Geräten und einen Knopf zum Scannen. Du installierst sie über den Marketplace von Home Assistant, egal wie WatchYourLAN selbst installiert ist. Läuft es als App in Home Assistant, schalte vorher **Direkter Zugriff ohne Login** ein.
+Die [WatchYourLAN-Integration](https://github.com/gbomacfly/ha-watchyourlan/blob/main/README.de.md) zeigt deine Geräte als Entitäten in Home Assistant: einen Geräte-Tracker je Gerät, seine IP-Adresse, wann es zuletzt gesehen wurde und seine offenen Ports, Sensoren für die Anzahl der Geräte, ein Ereignis bei neuen Geräten und einen Knopf zum Scannen. Du installierst sie über den Marketplace von Home Assistant, egal wie WatchYourLAN selbst installiert ist. Läuft es als App in Home Assistant, schalte vorher **Direkter Zugriff ohne Login** ein.
 
 ## Proxmox VE
 
