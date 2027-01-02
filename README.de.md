@@ -30,6 +30,10 @@ Schlanker Netzwerkscanner mit Weboberfläche:
 ![Geräteliste im hellen Design](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light-de.png)
 ![Geräteliste im dunklen Design](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-dark-de.png)
 
+> [!WARNING]
+> **Die Änderungen in diesem Fork schreibt eine KI** (Claude, Anthropic), und **kein Mensch hat sie Zeile für Zeile geprüft.**
+> Für den ursprünglichen Code von aceberg gilt das nicht. Nutzung auf eigene Gefahr, siehe [LICENSE](LICENSE).
+
 ## Schnellstart
 
 ```sh

@@ -28,6 +28,6 @@ For special cases, see [VLANs and arp-scan arguments](VLAN_ARP_SCAN.md), the [AP
 
 ## About this fork
 
-This is a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). The original design and most of the code are by [aceberg](https://github.com/aceberg). The [changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md) lists what is different here.
+This is a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). The original design and most of the code are by [aceberg](https://github.com/aceberg). The [changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md) lists what is different here. The changes in this fork are written by an AI (Claude, Anthropic), and no human has reviewed them line by line. This does not apply to the original code.
 
 To help out, see [how to contribute](https://github.com/gbomacfly/WatchYourLAN/blob/main/CONTRIBUTING.md). Please report security problems [privately](https://github.com/gbomacfly/WatchYourLAN/blob/main/SECURITY.md).

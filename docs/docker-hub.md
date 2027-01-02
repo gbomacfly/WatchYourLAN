@@ -35,7 +35,7 @@ For Linux hosts, amd64, arm64 and arm/v7. The same image is at `ghcr.io/gbomacfl
 - [Documentation](https://gbomacfly.github.io/WatchYourLAN/), with all settings
 - [Changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.md)
 
-License: MIT.
+Changes in this fork are written by an AI (Claude, Anthropic) and have not been reviewed line by line by a human. License: MIT.
 
 ## Deutsch
 
@@ -51,4 +51,4 @@ Der Startbefehl steht oben, danach `http://<host>:8840` öffnen und die [Netzwer
 
 [Deutsche Dokumentation](https://gbomacfly.github.io/WatchYourLAN/de/) · [Changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.de.md)
 
-Lizenz: MIT.
+Die Änderungen in diesem Fork schreibt eine KI (Claude, Anthropic), kein Mensch hat sie Zeile für Zeile geprüft. Lizenz: MIT.

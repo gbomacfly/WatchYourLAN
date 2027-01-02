@@ -29,6 +29,6 @@ Für besondere Fälle gibt es die Seiten [VLANs und arp-scan](VLAN_ARP_SCAN.md),
 
 ## Über diesen Fork
 
-Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Das ursprüngliche Design und der größte Teil des Codes stammen von [aceberg](https://github.com/aceberg). Was hier anders ist, steht im [Changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.de.md).
+Dies ist ein Fork von [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN). Das ursprüngliche Design und der größte Teil des Codes stammen von [aceberg](https://github.com/aceberg). Was hier anders ist, steht im [Changelog](https://github.com/gbomacfly/WatchYourLAN/blob/main/CHANGELOG.de.md). Die Änderungen in diesem Fork schreibt eine KI (Claude, Anthropic), und kein Mensch hat sie Zeile für Zeile geprüft. Für den ursprünglichen Code gilt das nicht.
 
 Wenn du mithelfen möchtest, lies [wie du beitragen kannst](https://github.com/gbomacfly/WatchYourLAN/blob/main/CONTRIBUTING.de.md). Sicherheitsprobleme melde bitte [vertraulich](https://github.com/gbomacfly/WatchYourLAN/blob/main/SECURITY.de.md).
