@@ -25,8 +25,8 @@
       <li>Export to InfluxDB2 and Prometheus</li>
       <li xml:lang="de">Export nach InfluxDB2 und Prometheus</li>
     </ul>
-    <p>This is a fork of WatchYourLAN by aceberg.</p>
-    <p xml:lang="de">Dies ist ein Fork von WatchYourLAN von aceberg.</p>
+    <p>This is a fork of WatchYourLAN by aceberg. The changes in the fork are written by an AI.</p>
+    <p xml:lang="de">Dies ist ein Fork von WatchYourLAN von aceberg. Die Änderungen im Fork schreibt eine KI.</p>
   </description>
   <launchable type="desktop-id">io.github.gbomacfly.watchyourlan.desktop</launchable>
   <icon type="stock">watchyourlan</icon>
