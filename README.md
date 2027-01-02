@@ -27,6 +27,10 @@ Lightweight network IP scanner with web GUI. Features:
 ![Screenshot light mode](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light.png)
 ![Screenshot dark mode](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-dark.png)
 
+> [!WARNING]
+> **Changes in this fork are written by an AI** (Claude, Anthropic), and **no human has reviewed them line by line.**
+> This does not apply to aceberg's original code. Use at your own risk, see [LICENSE](LICENSE).
+
 ## Quick start
 
 <details>
