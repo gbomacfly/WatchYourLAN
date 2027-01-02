@@ -12,11 +12,13 @@ sending it here.
 - **Code, comments, commit messages and PR descriptions are in English**,
   regardless of what language an issue discussion happens in.
 - Every user-facing change (bugfix or feature) gets a
-  [CHANGELOG.md](CHANGELOG.md) entry under a new `## [Fork x.y.z]` heading,
-  the same in German in [CHANGELOG.de.md](CHANGELOG.de.md),
-  and a version bump in both `frontend/package.json` ("version") and
-  `backend/internal/web/public/version` (`VERSION=x.y.z`) - the GitHub
-  Actions Docker build reads the latter to tag the published image.
+  [CHANGELOG.md](CHANGELOG.md) entry and the same in German in
+  [CHANGELOG.de.md](CHANGELOG.de.md),
+  both under `## Unreleased`. The maintainer sets the version for a release.
+  It is in `backend/internal/web/public/version` (the Docker build reads it),
+  `frontend/package.json` and `package-lock.json`, both changelogs, the
+  `metainfo.xml` in `backend/configs/`, and `config.yaml` and `CHANGELOG.md`
+  in `home-assistant/watchyourlan/`. `go test ./configs/` checks most of them.
 - Keep PRs focused - one fix/feature per PR is easier to review than a
   grab-bag of unrelated changes.
 

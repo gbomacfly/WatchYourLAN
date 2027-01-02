@@ -11,14 +11,16 @@ WatchYourLAN is a lightweight network IP scanner with a web GUI. It regularly sc
 - Lists all devices in your network, with name, IP and MAC address and hardware vendor
 - Notifies you when an unknown device shows up
 - Records when each device was online or offline
+- Shows which IP addresses in your network are free
 - Scans devices for open TCP ports and reads service banners
 - Groups devices with tags
 - Wakes devices with Wake-on-LAN
 - Exports data to InfluxDB2 and Prometheus, for example for Grafana
+- Brings the devices into [Home Assistant](INSTALLATION.md#home-assistant) as entities
 
 ## Where to start
 
-1. [Install WatchYourLAN](INSTALLATION.md), with Docker or as a Linux package.
+1. [Install WatchYourLAN](INSTALLATION.md), with Docker, as a Linux package, or on Home Assistant, Proxmox VE, Unraid, TrueNAS and others.
 2. Read the [User Guide](USER_GUIDE.md) to find your way around the web GUI.
 3. Look up settings in the [Configuration](CONFIGURATION.md) reference.
 

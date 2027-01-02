@@ -11,11 +11,13 @@ bitte auch, ob eine Korrektur oder Funktion besser dort aufgehoben ist.
 - **Code, Kommentare, Commit-Nachrichten und PR-Beschreibungen sind auf
   Englisch.** In Issues und Discussions kannst du auch Deutsch schreiben.
 - Jede für Nutzer sichtbare Änderung bekommt einen Eintrag in
-  [CHANGELOG.md](CHANGELOG.md) unter einer neuen Überschrift
-  `## [Fork x.y.z]` und denselben auf Deutsch in [CHANGELOG.de.md](CHANGELOG.de.md). Erhöhe außerdem die Version in `frontend/package.json`
-  ("version") und in `backend/internal/web/public/version`
-  (`VERSION=x.y.z`). Aus der zweiten Datei liest der Docker-Build den Tag für
-  das Image.
+  [CHANGELOG.md](CHANGELOG.md) und denselben auf Deutsch in
+  [CHANGELOG.de.md](CHANGELOG.de.md), beide unter `## Unreleased`. Die Version
+  für ein Release setzt der Projektverantwortliche. Sie steht in
+  `backend/internal/web/public/version` (daraus liest sie der Docker-Build),
+  `frontend/package.json` und `package-lock.json`, beiden Changelogs, der
+  `metainfo.xml` in `backend/configs/` sowie `config.yaml` und `CHANGELOG.md`
+  in `home-assistant/watchyourlan/`. `go test ./configs/` prüft die meisten davon.
 - Halte PRs überschaubar: eine Korrektur oder Funktion pro PR.
 
 ## Aufbau des Projekts

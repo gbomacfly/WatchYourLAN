@@ -10,7 +10,7 @@ watchyourlan \- Netzwerkscanner mit Weboberfläche
 durchsucht regelmäßig dein Netzwerk mit
 .BR arp\-scan (1),
 zeigt alle Geräte an und benachrichtigt dich über neue. Es merkt sich, wann
-Geräte online waren, prüft Ports und exportiert Daten nach InfluxDB2 und
+Geräte online waren, zeigt freie IP-Adressen, prüft Ports und exportiert Daten nach InfluxDB2 und
 Prometheus.
 .PP
 Es ist dafür gedacht, als Dienst im Hintergrund zu laufen. Die Pakete für Debian,
@@ -24,9 +24,7 @@ sudo systemctl enable \-\-now watchyourlan
 .PP
 Öffne dann
 .I http://localhost:8840
-und wähle auf der Seite
-.B Konfiguration
-die Netzwerkschnittstelle aus. Das Scannen braucht Root-Rechte.
+und wähle die Netzwerkschnittstelle aus. Das Scannen braucht Root-Rechte.
 .PP
 .B Die Weboberfläche hat keine Anmeldung.
 Wer den Port erreicht, kann sie benutzen. Mache sie deshalb nicht aus dem Internet

@@ -14,15 +14,18 @@
 > [!NOTE]
 > **This is a fork of [aceberg/WatchYourLAN](https://github.com/aceberg/WatchYourLAN)**, created because the original project has seen very little activity lately. All credit for the original design and the vast majority of the codebase goes to [aceberg](https://github.com/aceberg) — this fork builds on that work rather than replacing it.
 >
-> Changes here so far: a Tailwind-based UI redesign (dark/light/system mode), multi-tag support for hosts, an auto-updating MAC vendor database for `arp-scan`, a few scan/data bugfixes, and a Docker/Compose setup built around this fork's own image, published to both `ghcr.io` and Docker Hub. See [CHANGELOG.md](CHANGELOG.md) for the full list.
+> New here are, among other things, a redesigned web GUI in English and German with a light and a dark mode that also works on phones, several tags per device, port scans with saved results, a map of free IP addresses, cleaning up offline devices, your own vendor names, a vendor database that updates itself, and packages for Docker, Linux, Home Assistant, Proxmox VE and Unraid. See the [changelog](CHANGELOG.md) for the full list.
 >
 > Please consider supporting the original author too: [aceberg#donate](https://github.com/aceberg#donate).
 
-Lightweight network IP scanner with web GUI. Features:
-- Send notification when new host is found
-- Monitor hosts online/offline history
-- Keep a list of all hosts in the network
-- Send data to `InfluxDB2` or `Prometheus` to make a `Grafana` dashboard
+Lightweight network IP scanner with web GUI:
+
+- Lists all devices in your network
+- Notifies you when a new device shows up, for example by email, Telegram or ntfy
+- Records when each device was online or offline
+- Shows which IP addresses are free
+- Finds open TCP ports and wakes devices with Wake-on-LAN
+- Sends data to Home Assistant, `InfluxDB2` or `Prometheus`, for example for a `Grafana` dashboard
 
 ![Screenshot light mode](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light.png)
 ![Screenshot dark mode](https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-dark.png)
@@ -32,21 +35,20 @@ Lightweight network IP scanner with web GUI. Features:
 <details>
   <summary>Expand</summary>
 
-Replace `$YOURTIMEZONE` with correct time zone and `$YOURIFACE` with the network interface you want to scan ([how to find it](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#set-the-interface)). Network mode must be `host` (arp-scan needs direct access to the physical interface). Set `$DOCKERDATAPATH` for container to save data:
-
 ```sh
-docker run --name watchyourlan \
-	-e "IFACES=$YOURIFACE" \
-	-e "TZ=$YOURTIMEZONE" \
-	--network="host" \
-	-v $DOCKERDATAPATH/watchyourlan:/data/WatchYourLAN \
-    ghcr.io/gbomacfly/watchyourlan
+docker run -d --name watchyourlan \
+  --restart unless-stopped \
+  --network host \
+  -e TZ="Europe/Berlin" \
+  -v ./data:/data/WatchYourLAN \
+  ghcr.io/gbomacfly/watchyourlan
 ```
+
+Then open http://localhost:8840 and [choose the network interface](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#set-the-interface) to scan. The network mode must be `host`, because `arp-scan` needs direct access to it.
+
 The same image is also published to Docker Hub as `gbomacfly/watchyourlan` - swap the image name above if you prefer pulling from there.
 
-Web GUI should be at http://localhost:8840
-
-Or use the [docker-compose.yml](docker-compose.yml) in this repo together with `.env.example` (copy it to `.env` and fill in your values).
+Or use the [docker-compose.yml](docker-compose.yml) in this repo together with `.env.example` (copy it to `.env` and adjust your values).
 
 </details>
 
@@ -69,7 +71,7 @@ Here is an example [docker-compose-auth.yml](docker-compose-auth.yml).
 
 WatchYourLAN is also available as an app (add-on) for Home Assistant OS, see the [instructions](https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html#home-assistant).
 
-The [integration](https://github.com/gbomacfly/ha-watchyourlan) brings the devices into Home Assistant as entities: who is at home, how many devices are online, and an event for each new device. It works with every installation of WatchYourLAN.
+The [integration](https://github.com/gbomacfly/ha-watchyourlan) brings the devices into Home Assistant as entities: who is at home, the IP address and open ports of each device, how many devices are online, and an event for each new device. It works with every installation of WatchYourLAN.
 
 ## Proxmox VE
 

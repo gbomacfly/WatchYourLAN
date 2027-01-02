@@ -18,7 +18,7 @@ body:
     attributes:
       label: Version
       description: Steht in der Konfiguration unter „Über“
-      placeholder: "2.14.2"
+      placeholder: "2.28.0"
     validations:
       required: true
   - type: dropdown
@@ -32,6 +32,10 @@ body:
         - apk-Paket
         - tar.gz-Archiv
         - Homebrew unter Linux
+        - App in Home Assistant
+        - Proxmox-VE-Skript
+        - Unraid
+        - TrueNAS
         - Selbst gebaut
     validations:
       required: true

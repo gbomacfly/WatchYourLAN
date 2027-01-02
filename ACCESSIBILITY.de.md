@@ -37,7 +37,7 @@ und was bekanntermaßen noch fehlt.
   erreicht die Tastatur die Seite dahinter nicht.
 - Die Geräteliste sagt an, nach welcher Spalte sie sortiert ist.
 
-Seit 2.14.0 findet axe-core 4 auf keiner Seite Verstöße gegen WCAG 2.2 A/AA
+In 2.28.0 findet axe-core 4 auf keiner Seite Verstöße gegen WCAG 2.2 A/AA
 oder gegen empfohlene Vorgehensweisen, in beiden Designs und in Desktop-,
 Tablet- und Handybreite. Automatische Werkzeuge finden aber nur einen Teil
 aller möglichen Probleme.

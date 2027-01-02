@@ -4,7 +4,7 @@ title: VLANs and arp-scan arguments
 
 ## IFACES
 
-`IFACES` is a required variable for WYL to work. It can be set through `GUI`, config file or environment variables.   
+WatchYourLAN needs `IFACES`, unless you only use `ARP_STRS`. Usually you choose the interfaces in the web GUI, but you can also use the config file or environment variables.   
 `IFACES` is a list of network interfaces to scan, space separated. For example 
 
 ```sh
